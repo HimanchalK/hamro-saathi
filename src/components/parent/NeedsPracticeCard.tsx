@@ -2,6 +2,7 @@
 // Responsibility: list of areas where the child needs more practice, shown to
 // the parent. Pure presentational, takes labelled rows.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { AlertCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -13,28 +14,29 @@ interface NeedsPracticeCardProps {
 }
 
 export function NeedsPracticeCard({ rows, className }: NeedsPracticeCardProps) {
+  const { t } = useLanguage();
   return (
     <Card className={cn("rounded-2xl bg-card", className)}>
       <CardContent className="p-5 sm:p-6 space-y-3">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
           <AlertCircle className="size-3.5" strokeWidth={1.5} />
-          Needs Practice · अभ्यास आवश्यक
+          {t.parent.needsPractice}
         </p>
 
         {rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No special weaknesses right now · हाल कुनै विशेष कमजोरी छैन।
+            {t.parent.noNeeds}
           </p>
         ) : (
           <ul className="space-y-2">
             {rows.map((r) => (
               <li
-                key={r.label}
+                key={r.activity}
                 className="flex items-center justify-between rounded-xl bg-muted/40 p-3"
               >
-                <span className="text-sm text-foreground">{r.label}</span>
+                <span className="text-sm text-foreground">{t.activities[r.activity]}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  {r.count} times · पटक
+                  {t.parent.timesMissed(r.count)}
                 </span>
               </li>
             ))}

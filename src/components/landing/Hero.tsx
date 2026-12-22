@@ -1,11 +1,15 @@
 // components/landing/Hero.tsx
+"use client";
+
+import { useLanguage } from "@/i18n/useLanguage";
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { DemoButton } from "@/components/landing/DemoButton";
 import { Sparkles, Users } from "lucide-react";
 
 export function Hero() {
+  const { language, t } = useLanguage();
   return (
     <section
       className="relative min-h-[90vh] flex items-center px-4 sm:px-6 lg:px-8"
@@ -17,50 +21,59 @@ export function Hero() {
           <div className="flex flex-col gap-3">
             <Image
               src="/logo.jpeg"
-              alt="Hamro Saathi logo"
+              alt=""
               width={56}
               height={56}
               priority
               className="mb-1 rounded-xl"
             />
-            <p className="text-sm font-medium tracking-wider uppercase text-primary">
-              हाम्रो साथी
+            <p
+              lang={language === "ne" ? "en" : "ne"}
+              className="text-sm font-medium text-primary"
+            >
+              {t.landing.otherName}
             </p>
             <h1
               id="hero-heading"
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1]"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-tight"
             >
-              Hamro Saathi
+              {t.landing.name}
             </h1>
             <p className="text-xl sm:text-2xl font-medium text-primary mt-1">
-              A Gentle Learning Companion
+              {t.landing.tagline}
             </p>
           </div>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md">
-            A calm, interest-based learning platform designed for children with
-            autism. Thoughtfully crafted activities that adapt to each
-            child&rsquo;s unique pace.
+            {t.landing.intro}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <Link href="/onboarding" prefetch aria-label="Start learning">
-              <Button size="lg" className="gap-2">
-                <Sparkles className="h-5 w-5" />
-                Start Learning
-              </Button>
+            <Link
+              href="/onboarding"
+              prefetch
+              className={buttonVariants({ size: "lg", className: "gap-2" })}
+            >
+              <Sparkles className="h-5 w-5" />
+              {t.landing.startLearning}
             </Link>
             <DemoButton />
-            <Link href="/parent" aria-label="For parents" prefetch>
-              <Button variant="secondary" size="lg" className="gap-2">
-                <Users className="h-5 w-5" />
-                For Parents
-              </Button>
+            <Link
+              href="/parent"
+              prefetch
+              className={buttonVariants({
+                variant: "secondary",
+                size: "lg",
+                className: "gap-2",
+              })}
+            >
+              <Users className="h-5 w-5" />
+              {t.landing.forParents}
             </Link>
           </div>
 
           <p className="text-xs text-muted-foreground mt-2">
-            Free to try · No sign-up · Progress stays on this device
+            {t.landing.note}
           </p>
         </div>
 

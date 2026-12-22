@@ -1,4 +1,5 @@
 // components/onboarding/ProgressIndicator.tsx
+import { useLanguage } from "@/i18n/useLanguage";
 import { cn } from "@/lib/utils";
 
 interface ProgressIndicatorProps {
@@ -10,14 +11,14 @@ export function ProgressIndicator({
   currentStep,
   totalSteps,
 }: ProgressIndicatorProps) {
+  const { t } = useLanguage();
   return (
     <div
       className="flex items-center justify-center gap-4 py-6"
-      aria-label="Onboarding progress"
     >
       {/* Step count text */}
       <p className="text-sm text-muted-foreground">
-        Step {currentStep} of {totalSteps}
+        {t.onboarding.step(currentStep, totalSteps)}
       </p>
 
       {/* Dots */}

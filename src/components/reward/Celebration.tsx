@@ -2,6 +2,7 @@
 // Responsibility: on-screen celebration overlay shown when a child earns a
 // reward. Gentle, brief, accessible, reduced-motion aware.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { Confetti } from "./Confetti";
@@ -23,6 +24,7 @@ export function Celebration({
   autoCloseMs = 3500,
   className,
 }: CelebrationProps) {
+  const { t } = useLanguage();
   useEffect(() => {
     if (!onClose || autoCloseMs <= 0) return;
     const t = setTimeout(onClose, autoCloseMs);
@@ -32,7 +34,7 @@ export function Celebration({
   return (
     <div
       role="alertdialog"
-      aria-live="assertive"
+      aria-modal="true"
       aria-label={title}
       className={cn(
         "fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/40 px-6 text-center backdrop-blur-[1px]",
@@ -51,11 +53,12 @@ export function Celebration({
       {onClose ? (
         <button
           type="button"
+          autoFocus
           onClick={onClose}
           className="mt-6 inline-flex h-12 min-w-48 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-base font-medium text-primary-foreground transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
         >
           <Star className="size-4" fill="currentColor" strokeWidth={1.5} />
-          जारी राख्नुहोस्
+          {t.common.continue}
         </button>
       ) : null}
     </div>

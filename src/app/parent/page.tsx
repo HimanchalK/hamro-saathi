@@ -1,6 +1,7 @@
 // app/(parent)/page.tsx
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -16,10 +17,12 @@ import { getParentInsights } from "@/services/analytics";
 import { DEMO_CHILD_ID } from "@/services/demo";
 import { getStreak } from "@/services/streak";
 import { useActiveChildId } from "@/hooks/useActiveChildId";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { DemoBanner } from "@/components/dashboard/DemoBanner";
 import type { Child, ProgressLesson } from "@/types";
 
 export default function ParentPage() {
+  const { t } = useLanguage();
   const router = useRouter();
   const childId = useActiveChildId();
   const [data, setData] = useState<{
@@ -54,7 +57,7 @@ export default function ParentPage() {
   if (loading) {
     return (
       <main className="container mx-auto max-w-5xl px-4 py-10">
-        <p className="text-muted-foreground">लोड हुँदैछ...</p>
+        <p className="text-muted-foreground">{t.common.loading}</p>
       </main>
     );
   }
@@ -62,57 +65,56 @@ export default function ParentPage() {
   if (!child) {
     return (
       <main className="container mx-auto max-w-5xl px-4 py-10 space-y-4">
-        <p className="text-lg font-medium">कुनै बालबालिका फेला परेन।</p>
+        <h1 className="text-lg font-medium">{t.parent.noChild}</h1>
         <p className="text-muted-foreground">
-          अभिभावक ड्यासबोर्ड हेर्नु अघि कृपया पहिले बालबालिकाको प्रोफाइल
-          बनाउनुहोस्।
+          {t.parent.noChildBody}
         </p>
         <button
           type="button"
           onClick={() => router.push("/onboarding")}
           className="inline-flex h-12 items-center gap-2 rounded-2xl border border-border px-4 text-sm"
         >
-          सुरु गर्नुहोस्
+          {t.common.start}
         </button>
       </main>
     );
   }
 
+  const isDemo = child.id === DEMO_CHILD_ID;
   const { weekly, summary, strengths, needsPractice } = getParentInsights(
     child.id,
   );
 
   return (
     <main className="container mx-auto max-w-5xl space-y-6 px-4 py-10">
-      {child.id === DEMO_CHILD_ID ? <DemoBanner view="parent" /> : null}
+      {isDemo ? <DemoBanner view="parent" /> : null}
 
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => router.push("/")}
           className="inline-flex h-12 items-center gap-2 rounded-2xl border border-border px-4 text-sm text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
-          aria-label="Back to home"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
-          Back to Home · गृहपृष्ठमा फर्कनुहोस्
+          {t.parent.toHome}
         </button>
+        <LanguageToggle />
       </div>
 
       <div className="space-y-2">
         <p className="text-sm uppercase tracking-wide text-primary">
-          Parent Dashboard · अभिभावक ड्यासबोर्ड
+          {t.parent.label}
         </p>
         <h1 className="text-2xl font-heading font-semibold text-foreground">
-          Your child&rsquo;s progress · तपाईंको बालबालिकाको प्रगति
+          {t.parent.title}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Based on the lessons finished on this device. Scores count answers
-          that were right on the first try.
+          {t.parent.basis}
         </p>
       </div>
 
       <ChildOverview
-        child={child}
+        child={isDemo ? { ...child, name: t.demo.childName } : child}
         completedLessons={completedLessons}
         totalLessons={totalLessons}
         currentStreak={getStreak(child.id)}
@@ -124,7 +126,7 @@ export default function ParentPage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Insights · इनसाइट्स</h2>
+        <h2 className="text-xl font-semibold">{t.parent.insights}</h2>
         <InsightsGrid summary={summary} />
       </section>
 

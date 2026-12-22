@@ -61,7 +61,8 @@
   --popover-foreground: var(--foreground);
 
   /* Brand */
-  --primary: oklch(0.64 0.11 200);
+  /* dark enough for 4.5:1 text contrast on the page and on tinted cards */
+  --primary: oklch(0.51 0.09 200);
   --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.94 0.025 145);
@@ -203,16 +204,17 @@ html[data-high-contrast="on"] {
 }
 
 html[data-colorblind-mode="on"] {
-  --primary: oklch(0.55 0.2 30);
+  --primary: oklch(0.5 0.18 30);
   --accent: oklch(0.7 0.18 200);
   --secondary: oklch(0.78 0.14 60);
+  --muted-foreground: oklch(0.45 0.02 230);
   --chart-1: oklch(0.55 0.2 30);
   --chart-2: oklch(0.7 0.18 200);
   --chart-3: oklch(0.78 0.14 60);
 }
 
 html[data-calm-mode="on"] {
-  --primary: oklch(0.7 0.06 200);
+  --primary: oklch(0.5 0.05 200);
   --accent: oklch(0.93 0.02 95);
 }
 
@@ -224,3 +226,9 @@ html[data-dyslexia-font="on"] body {
 
 html[data-mute-sounds="on"] audio { display: none; }
 
+
+/* See i18n/language.ts: wait for the right language before showing text. */
+html[data-language-pending] body { visibility: hidden; }
+
+/* Letter spacing breaks the connected headline of Devanagari. */
+html:lang(ne) :is(.tracking-tight, .tracking-wide, .tracking-wider) { letter-spacing: normal; }

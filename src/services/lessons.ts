@@ -4,6 +4,8 @@
 import counting from "@/data/counting.json";
 import matching from "@/data/matching.json";
 import sequencing from "@/data/sequencing.json";
+import { PICTURES } from "@/data/pictures";
+import { messages } from "@/i18n/messages";
 import { LESSONS } from "@/data/lessons";
 import type { Lesson, LessonItem } from "@/types/activity";
 
@@ -36,10 +38,14 @@ export async function getLessonItems(
         .filter((m) => m.theme === theme)
         .map((m, i) =>
           toItem(i, {
-            prompt_np: m.prompt_np,
+            prompt: {
+              ne: messages.ne.activity.matchPrompt,
+              en: messages.en.activity.matchPrompt,
+            },
             image_name: m.image,
             correct_answer: m.correct,
             options: m.options,
+            labels: PICTURES,
           }),
         );
     case "counting":
@@ -47,20 +53,28 @@ export async function getLessonItems(
         .filter((c) => c.theme === theme)
         .map((c, i) =>
           toItem(i, {
-            prompt_np: c.prompt_np,
+            prompt: {
+              ne: messages.ne.activity.countPrompt(c.target),
+              en: messages.en.activity.countPrompt(c.target),
+            },
             image_name: c.image,
             correct_answer: String(c.target),
             options: [],
+            labels: PICTURES,
           }),
         );
     case "sequencing":
-      return sequencing.map((s, i) =>
-        toItem(i, {
-          prompt_np: s.prompt_np,
-          image_name: s.images[0],
-          correct_answer: s.images.join(","),
-          options: s.images,
-        }),
-      );
+      return sequencing.map((s, i) => {
+        const images = s.steps.map((step) => step.image);
+        return toItem(i, {
+          prompt: s.prompt,
+          image_name: images[0],
+          correct_answer: images.join(","),
+          options: images,
+          labels: Object.fromEntries(
+            s.steps.map((step) => [step.image, step.label]),
+          ),
+        });
+      });
   }
 }

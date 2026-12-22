@@ -2,6 +2,7 @@
 // Responsibility: surfaces the most recently earned achievement next to the
 // learning list. Quiet reminder of progress already made.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ export function RecentAchievement({
   progress,
   className,
 }: RecentAchievementProps) {
+  const { language, t } = useLanguage();
   if (!achievement) return null;
 
   return (
@@ -31,14 +33,14 @@ export function RecentAchievement({
         </div>
         <div className="space-y-0.5">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            हालैको उपलब्धि
+            {t.dashboard.recentAchievement}
           </p>
           <p className="font-heading text-base font-medium text-foreground">
-            {achievement.title_np}
+            {achievement.title[language]}
           </p>
           {progress ? (
             <p className="text-sm text-muted-foreground">
-              {progress.progress} / {achievement.goal}
+              {t.activity.counted(progress.progress, achievement.goal)}
             </p>
           ) : null}
         </div>

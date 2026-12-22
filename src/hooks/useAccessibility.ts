@@ -13,41 +13,25 @@ import type { AccessibilitySettings } from "@/types";
 interface UseAccessibilityResult {
   settings: AccessibilitySettings;
   update: (next: Partial<AccessibilitySettings>) => void;
-  toggle: (key: keyof AccessibilitySettings) => void;
   reset: () => void;
 }
 
-const readInitial = (): AccessibilitySettings =>
-  typeof window === "undefined"
-    ? DEFAULT_ACCESSIBILITY
-    : getAccessibility();
-
 export function useAccessibility(): UseAccessibilityResult {
-  const [settings, setSettings] = useState<AccessibilitySettings>(readInitial);
+  // Start from the defaults so hydration matches the prerendered page, then
+  // load what is saved. Only a real change is ever written back.
+  const [settings, setSettings] = useState(DEFAULT_ACCESSIBILITY);
 
-  // re-apply settings when the hook mounts (handles SPA navigation)
   useEffect(() => {
-    Promise.resolve().then(() => {
-      setSettings(getAccessibility());
-    });
+    Promise.resolve().then(() => setSettings(getAccessibility()));
   }, []);
 
   const update = useCallback((next: Partial<AccessibilitySettings>) => {
-    setSettings((prev) => ({ ...prev, ...next }));
-  }, []);
-
-  // persist + apply side effects through a dedicated effect keyed on settings.
-  useEffect(() => {
-    setAccessibility(settings);
-  }, [settings]);
-
-  const toggle = useCallback((key: keyof AccessibilitySettings) => {
-    setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
+    setSettings(setAccessibility({ ...getAccessibility(), ...next }));
   }, []);
 
   const reset = useCallback(() => {
-    setSettings(DEFAULT_ACCESSIBILITY);
+    setSettings(setAccessibility(DEFAULT_ACCESSIBILITY));
   }, []);
 
-  return { settings, update, toggle, reset };
+  return { settings, update, reset };
 }

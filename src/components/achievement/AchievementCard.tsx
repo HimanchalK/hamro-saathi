@@ -2,6 +2,7 @@
 // Responsibility: a single achievement tile, showing locked/in-progress/
 // unlocked visual states plus a small progress ring toward the goal.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { Lock, Sparkles, Star, Trophy, Flame, Compass } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ export function AchievementCard({
   status,
   className,
 }: AchievementCardProps) {
+  const { language, t } = useLanguage();
   const Icon = ICONS[achievement.icon as keyof typeof ICONS] ?? Star;
   const unlocked = status === "unlocked";
 
@@ -42,7 +44,7 @@ export function AchievementCard({
       className={cn(
         "rounded-2xl ring-1",
         unlocked ? "ring-primary/20" : "ring-border",
-        status === "locked" && "opacity-70",
+        status === "locked" && "opacity-85",
         className,
       )}
     >
@@ -68,14 +70,14 @@ export function AchievementCard({
               unlocked ? "text-primary" : "text-muted-foreground",
             )}
           >
-            {unlocked ? "सकियो" : status === "in_progress" ? "प्रगति" : "बन्द"}
+            {t.dashboard.achievementStatus[status]}
           </span>
         </div>
 
         <div className="space-y-0.5">
-          <p className="font-medium text-foreground">{achievement.title_np}</p>
+          <p className="font-medium text-foreground">{achievement.title[language]}</p>
           <p className="text-sm text-muted-foreground">
-            {achievement.description_np}
+            {achievement.description[language]}
           </p>
         </div>
 
@@ -89,8 +91,8 @@ export function AchievementCard({
                 }}
               />
             </div>
-            <p className="text-xs text-muted-foreground" aria-live="polite">
-              {progress} / {achievement.goal}
+            <p className="text-xs text-muted-foreground">
+              {t.activity.counted(progress, achievement.goal)}
             </p>
           </div>
         )}

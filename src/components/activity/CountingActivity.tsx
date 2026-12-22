@@ -1,3 +1,4 @@
+import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
 import { LessonItem } from "@/types/activity";
 import { CountDisplay } from "@/components/activity/CountDisplay";
@@ -8,6 +9,7 @@ interface CountingActivityProps {
 }
 
 export function CountingActivity({ item, onAnswer }: CountingActivityProps) {
+  const { language, t } = useLanguage();
   const [count, setCount] = useState(0);
   const target = Number(item.correct_answer);
 
@@ -24,13 +26,19 @@ export function CountingActivity({ item, onAnswer }: CountingActivityProps) {
 
   return (
     <div className="flex flex-col items-center gap-8 flex-1 justify-center">
-      <p className="text-2xl text-center">{item.prompt_np}</p>
+      <h1 id="activity-prompt" className="text-2xl text-center">
+        {item.prompt[language]}
+      </h1>
 
       <CountDisplay count={count} target={target} />
 
       <button
+        type="button"
+        aria-label={t.activity.countAction(
+          item.labels[item.image_name][language],
+        )}
         onClick={handleTap}
-        className="active:scale-95 transition-transform"
+        className="rounded-2xl p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring active:scale-95 transition-transform"
       >
         <img
           src={`/images/${item.image_name}`}

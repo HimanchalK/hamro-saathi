@@ -1,10 +1,11 @@
 // components/onboarding/InterestSelector.tsx
+import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Car, PawPrint, ArrowRight } from "lucide-react";
 
-type Interest = "dinosaur" | "vehicle" | "animal";
+import type { Interest } from "@/types";
 
 interface InterestSelectorProps {
   selected: Interest | null;
@@ -12,30 +13,10 @@ interface InterestSelectorProps {
   onContinue: () => void;
 }
 
-const interests: {
-  id: Interest;
-  title: string;
-  subtitle: string;
-  icon: React.ElementType;
-}[] = [
-  {
-    id: "dinosaur",
-    title: "Dinosaurs",
-    subtitle: "Explore the prehistoric world",
-    icon: PawPrint,
-  },
-  {
-    id: "vehicle",
-    title: "Vehicles",
-    subtitle: "Cars, trucks, and things that go",
-    icon: Car,
-  },
-  {
-    id: "animal",
-    title: "Animals",
-    subtitle: "Meet creatures big and small",
-    icon: PawPrint,
-  },
+const INTERESTS: { id: Interest; icon: React.ElementType }[] = [
+  { id: "dinosaur", icon: PawPrint },
+  { id: "vehicle", icon: Car },
+  { id: "animal", icon: PawPrint },
 ];
 
 export function InterestSelector({
@@ -43,20 +24,21 @@ export function InterestSelector({
   onSelect,
   onContinue,
 }: InterestSelectorProps) {
+  const { t } = useLanguage();
   return (
     <div className="w-full space-y-6">
       <div className="space-y-2">
         <h2 className="text-xl font-medium text-foreground">
-          What do you like most?
+          {t.onboarding.interestTitle}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Pick one interest to start your learning adventure.
+          {t.onboarding.interestHint}
         </p>
       </div>
 
       {/* Interest cards grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {interests.map(({ id, title, subtitle, icon: Icon }) => (
+        {INTERESTS.map(({ id, icon: Icon }) => (
           <Card
             key={id}
             role="button"
@@ -88,8 +70,8 @@ export function InterestSelector({
                 <Icon className="h-8 w-8" />
               </div>
               <div>
-                <h3 className="font-medium text-foreground">{title}</h3>
-                <p className="text-sm text-muted-foreground">{subtitle}</p>
+                <h3 className="font-medium text-foreground">{t.interests[id]}</h3>
+                <p className="text-sm text-muted-foreground">{t.onboarding.interestBody[id]}</p>
               </div>
             </CardContent>
           </Card>
@@ -103,7 +85,7 @@ export function InterestSelector({
         size="lg"
         className="w-full sm:w-auto text-base"
       >
-        Continue
+        {t.common.continue}
         <ArrowRight className="ml-2 h-5 w-5" />
       </Button>
     </div>

@@ -1,4 +1,5 @@
 // components/dashboard/LessonCard.tsx
+import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -14,19 +15,19 @@ interface LessonCardProps {
 const statusConfig = {
   locked: {
     icon: Lock,
-    label: "Locked",
-    className: "opacity-60 pointer-events-none bg-muted/50",
+    label: "locked" as const,
+    className: "pointer-events-none bg-muted/50",
     badgeVariant: "outline" as const,
   },
   current: {
     icon: Play,
-    label: "Start",
+    label: "startLesson" as const,
     className: "cursor-pointer hover:shadow-md bg-card",
     badgeVariant: "default" as const,
   },
   completed: {
     icon: CheckCircle,
-    label: "Done · Play again",
+    label: "playAgain" as const,
     className: "cursor-pointer hover:shadow-md bg-primary/5",
     badgeVariant: "secondary" as const,
   },
@@ -38,6 +39,7 @@ export function LessonCard({
   status,
   onClick,
 }: LessonCardProps) {
+  const { t } = useLanguage();
   const config = statusConfig[status];
   const Icon = config.icon;
 
@@ -86,7 +88,7 @@ export function LessonCard({
           variant={config.badgeVariant}
           className="self-start text-xs font-normal rounded-full px-3 py-0.5"
         >
-          {config.label}
+          {t.dashboard[config.label]}
         </Badge>
       </CardContent>
     </Card>

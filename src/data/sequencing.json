@@ -1,12 +1,174 @@
 [
   {
-    "prompt_np": "दैनिक दिनचर्या मिलाउनुहोस्",
-    "images": [
-      "sequence/sequence1/sequence1.png",
-      "sequence/sequence1/sequence2.png",
-      "sequence/sequence1/sequence3.png",
-      "sequence/sequence1/sequence4.png",
-      "sequence/sequence1/sequence5.png"
+    "prompt": {
+      "ne": "दाँत माझ्ने क्रम मिलाउनुहोस्",
+      "en": "Put brushing teeth in order"
+    },
+    "steps": [
+      {
+        "image": "sequence/sequence4/sequence17.png",
+        "label": {
+          "ne": "ब्रस लिने",
+          "en": "Take the toothbrush"
+        }
+      },
+      {
+        "image": "sequence/sequence4/sequence18.png",
+        "label": {
+          "ne": "मन्जन लगाउने",
+          "en": "Put on toothpaste"
+        }
+      },
+      {
+        "image": "sequence/sequence4/sequence19.png",
+        "label": {
+          "ne": "दाँत माझ्ने",
+          "en": "Brush teeth"
+        }
+      },
+      {
+        "image": "sequence/sequence4/sequence20.png",
+        "label": {
+          "ne": "मुख कुल्ला गर्ने",
+          "en": "Rinse mouth"
+        }
+      }
+    ]
+  },
+  {
+    "prompt": {
+      "ne": "हात धुने क्रम मिलाउनुहोस्",
+      "en": "Put washing hands in order"
+    },
+    "steps": [
+      {
+        "image": "sequence/sequence3/sequence12.png",
+        "label": {
+          "ne": "हात फोहोर भयो",
+          "en": "Hands are dirty"
+        }
+      },
+      {
+        "image": "sequence/sequence3/sequence13.png",
+        "label": {
+          "ne": "धारा खोल्ने",
+          "en": "Turn on the tap"
+        }
+      },
+      {
+        "image": "sequence/sequence3/sequence14.png",
+        "label": {
+          "ne": "साबुनले माझ्ने",
+          "en": "Rub with soap"
+        }
+      },
+      {
+        "image": "sequence/sequence3/sequence15.png",
+        "label": {
+          "ne": "पानीले पखाल्ने",
+          "en": "Rinse with water"
+        }
+      },
+      {
+        "image": "sequence/sequence3/sequence16.png",
+        "label": {
+          "ne": "रुमालले पुछ्ने",
+          "en": "Dry with a towel"
+        }
+      }
+    ]
+  },
+  {
+    "prompt": {
+      "ne": "बिहानको काम मिलाउनुहोस्",
+      "en": "Put the morning routine in order"
+    },
+    "steps": [
+      {
+        "image": "sequence/sequence1/sequence1.png",
+        "label": {
+          "ne": "उठ्ने",
+          "en": "Wake up"
+        }
+      },
+      {
+        "image": "sequence/sequence1/sequence2.png",
+        "label": {
+          "ne": "दाँत माझ्ने",
+          "en": "Brush teeth"
+        }
+      },
+      {
+        "image": "sequence/sequence1/sequence3.png",
+        "label": {
+          "ne": "लुगा लगाउने",
+          "en": "Get dressed"
+        }
+      },
+      {
+        "image": "sequence/sequence1/sequence4.png",
+        "label": {
+          "ne": "खाजा खाने",
+          "en": "Eat breakfast"
+        }
+      },
+      {
+        "image": "sequence/sequence1/sequence5.png",
+        "label": {
+          "ne": "विद्यालय जाने",
+          "en": "Go to school"
+        }
+      }
+    ]
+  },
+  {
+    "prompt": {
+      "ne": "बिरुवा बढ्ने क्रम मिलाउनुहोस्",
+      "en": "Put the growing plant in order"
+    },
+    "steps": [
+      {
+        "image": "sequence/sequence2/sequence6.png",
+        "label": {
+          "ne": "बीउ रोप्ने",
+          "en": "Plant the seed"
+        }
+      },
+      {
+        "image": "sequence/sequence2/sequence7.png",
+        "label": {
+          "ne": "टुसा पलाउने",
+          "en": "The seed sprouts"
+        }
+      },
+      {
+        "image": "sequence/sequence2/sequence8.png",
+        "label": {
+          "ne": "पात आउने",
+          "en": "Leaves grow"
+        }
+      },
+      {
+        "image": "sequence/sequence2/sequence9.png",
+        "label": {
+          "ne": "कोपिला लाग्ने",
+          "en": "A bud forms"
+        }
+      },
+      {
+        "image": "sequence/sequence2/sequence10.png",
+        "label": {
+          "ne": "फूल फुल्ने",
+          "en": "The flower opens"
+        }
+      },
+      {
+        "image": "sequence/sequence2/sequence11.png",
+        "label": {
+          "ne": "फल लाग्ने",
+          "en": "Fruit grows"
+        }
+      }
     ]
   }
 ]

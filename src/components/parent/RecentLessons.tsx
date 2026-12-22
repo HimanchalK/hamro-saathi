@@ -2,8 +2,10 @@
 // Responsibility: scrollable list of the most recent lessons for a child.
 // Pure presentational; takes already-shaped data.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { CheckCircle, Play, Lock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatDate } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import type { RecentLesson } from "@/types/parent";
 
@@ -12,36 +14,18 @@ interface RecentLessonsProps {
   className?: string;
 }
 
-function formatDate(iso?: string | null): string {
-  if (!iso) return "—";
-  try {
-    return new Date(iso).toLocaleDateString("ne-NP", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return iso;
-  }
-}
-
-const ACTIVITY_LABEL: Record<RecentLesson["activity_type"], string> = {
-  matching: "Matching · म्याचिङ",
-  counting: "Counting · गणना",
-  sequencing: "Sequencing · अनुक्रम",
-};
-
 export function RecentLessons({ lessons, className }: RecentLessonsProps) {
+  const { language, t } = useLanguage();
   return (
     <Card className={cn("rounded-2xl bg-card", className)}>
       <CardContent className="p-5 sm:p-6 space-y-3">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Recent Lessons · हालका पाठहरू
+          {t.parent.recent}
         </p>
 
         {lessons.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No lessons yet · अहिले कुनै पाठ छैन।
+            {t.parent.noLessons}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -71,17 +55,17 @@ export function RecentLessons({ lessons, className }: RecentLessonsProps) {
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <p className="truncate text-sm font-medium text-foreground">
-                    {l.title_np}
+                    {l.title[language]}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {ACTIVITY_LABEL[l.activity_type]}
+                    {t.activities[l.activity_type]}
                     {typeof l.score === "number" && typeof l.total === "number"
-                      ? ` · ${l.score}/${l.total}`
+                      ? ` · ${t.activity.counted(l.score, l.total)}`
                       : ""}
                   </p>
                 </div>
                 <p className="text-xs text-muted-foreground tabular-nums">
-                  {formatDate(l.completedAt)}
+                  {l.completedAt ? formatDate(l.completedAt, language) : "—"}
                 </p>
               </li>
             ))}

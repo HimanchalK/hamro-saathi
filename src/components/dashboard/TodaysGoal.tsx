@@ -3,6 +3,7 @@
 // Shows completed-of-target lessons for today. Goal target is gentle (1 by
 // default) and predictable, not gamified.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { CheckCircle2, Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ export function TodaysGoal({
   goal = 1,
   className,
 }: TodaysGoalProps) {
+  const { t } = useLanguage();
   const met = completedToday >= goal;
 
   return (
@@ -33,11 +35,11 @@ export function TodaysGoal({
         <Circle className="size-6 text-muted-foreground" strokeWidth={1.5} />
       )}
       <div className="space-y-0.5">
-        <p className="font-medium text-foreground">आजको लक्ष्य</p>
+        <p className="font-medium text-foreground">{t.dashboard.goal}</p>
         <p className="text-sm text-muted-foreground">
           {met
-            ? "लक्ष्य पूरा भयो। राम्रो!"
-            : `${completedToday}/${goal} पाठ सकाउनुहोस्`}
+            ? t.dashboard.goalMet
+            : t.dashboard.goalLeft(completedToday, goal)}
         </p>
       </div>
     </div>

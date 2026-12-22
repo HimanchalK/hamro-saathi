@@ -3,12 +3,14 @@
 
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { startDemo } from "@/services/demo";
 
 export function DemoButton() {
+  const { t } = useLanguage();
   const router = useRouter();
 
   return (
@@ -22,7 +24,7 @@ export function DemoButton() {
       }}
     >
       <Play className="h-5 w-5" />
-      Try the Demo
+      {t.landing.tryDemo}
     </Button>
   );
 }

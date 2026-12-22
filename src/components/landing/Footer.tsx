@@ -1,0 +1,31 @@
+// components/landing/Footer.tsx
+// Responsibility: credit for the pictograms, which their licence requires.
+
+"use client";
+
+import { useLanguage } from "@/i18n/useLanguage";
+
+const LINK = "underline underline-offset-4 hover:text-foreground";
+
+export function Footer() {
+  const { t } = useLanguage();
+
+  return (
+    <footer className="border-t border-border px-4 py-8 sm:px-6 lg:px-8">
+      <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+        {t.landing.pictogramCredit}{" "}
+        <a href="https://arasaac.org" lang="en" className={LINK}>
+          ARASAAC
+        </a>
+        {" · "}
+        <a
+          href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          lang="en"
+          className={LINK}
+        >
+          CC BY-NC-SA
+        </a>
+      </p>
+    </footer>
+  );
+}

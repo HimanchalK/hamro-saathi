@@ -5,11 +5,14 @@
 
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useRouter } from "next/navigation";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { ArrowLeft } from "lucide-react";
 import { AccessibilitySettings } from "@/components/settings/AccessibilitySettings";
 
 export default function SettingsPage() {
+  const { t } = useLanguage();
   const router = useRouter();
 
   function handleBack() {
@@ -24,16 +27,16 @@ export default function SettingsPage() {
 
   return (
     <main className="container mx-auto max-w-2xl px-4 py-10 space-y-8">
-      <div>
+      <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={handleBack}
           className="inline-flex h-12 items-center gap-2 rounded-2xl border border-border px-4 text-sm text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
-          aria-label="Go back to previous screen"
         >
           <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
-          Back · फर्कनुहोस्
+          {t.common.back}
         </button>
+        <LanguageToggle />
       </div>
 
       <AccessibilitySettings />

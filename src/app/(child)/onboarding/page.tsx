@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -7,12 +8,13 @@ import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { ProgressIndicator } from "@/components/onboarding/ProgressIndicator";
 import { NameForm } from "@/components/onboarding/NameForm";
 import { InterestSelector } from "@/components/onboarding/InterestSelector";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
+import type { Interest } from "@/types";
 import { createChild } from "@/services/children";
 import { setActiveChildId } from "@/services/session";
 
-type Interest = "dinosaur" | "vehicle" | "animal";
-
 export default function OnboardingPage() {
+  const { t } = useLanguage();
   const router = useRouter();
 
   const [step, setStep] = useState(1);
@@ -46,17 +48,18 @@ export default function OnboardingPage() {
     } catch (error) {
       console.error(error);
 
-      alert("Unable to start learning. Please try again.");
+      alert(t.onboarding.failed);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center px-6 py-16">
+    <main className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 py-16">
+      <LanguageToggle />
       <WelcomeCard
-        title="Welcome to Hamro Saathi"
-        description="Let's set up your learning journey in just two simple steps."
+        title={t.onboarding.title}
+        description={t.onboarding.intro}
       >
         <ProgressIndicator currentStep={step} totalSteps={2} />
 
@@ -78,7 +81,7 @@ export default function OnboardingPage() {
 
         {loading && (
           <p className="mt-6 text-sm text-muted-foreground">
-            Creating your learning space...
+            {t.onboarding.creating}
           </p>
         )}
       </WelcomeCard>

@@ -1,4 +1,5 @@
 // components/onboarding/NameForm.tsx
+import { useLanguage } from "@/i18n/useLanguage";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -10,24 +11,28 @@ interface NameFormProps {
 }
 
 export function NameForm({ value, onChange, onContinue }: NameFormProps) {
+  const { t } = useLanguage();
   return (
     <div className="w-full space-y-5">
       <div className="space-y-2">
         <h2 className="text-xl font-medium text-foreground">
-          What&rsquo;s your name?
+          {t.onboarding.nameTitle}
         </h2>
         <p className="text-sm text-muted-foreground">
-          We&rsquo;ll use this to personalise your learning space.
+          {t.onboarding.nameHint}
         </p>
       </div>
 
       <Input
         type="text"
-        placeholder="Enter your name"
+        placeholder={t.onboarding.namePlaceholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="h-14 text-lg rounded-xl border-muted-foreground/20 bg-background px-5 focus-visible:ring-primary"
-        aria-label="Your name"
+        aria-label={t.onboarding.nameTitle}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) onContinue();
+        }}
         autoComplete="given-name"
       />
 
@@ -36,7 +41,7 @@ export function NameForm({ value, onChange, onContinue }: NameFormProps) {
         size="lg"
         className="w-full sm:w-auto text-base"
       >
-        Continue
+        {t.common.continue}
         <ArrowRight className="ml-2 h-5 w-5" />
       </Button>
     </div>

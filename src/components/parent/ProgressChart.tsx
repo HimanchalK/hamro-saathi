@@ -2,6 +2,7 @@
 // Responsibility: minimal inline bar chart rendered with design tokens only
 // (no charting library). Shows weekly activity out of total answers.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { WeeklyActivityPoint } from "@/types/parent";
@@ -11,15 +12,13 @@ interface ProgressChartProps {
   className?: string;
 }
 
-function dayLabel(iso: string): string {
-  const d = new Date(`${iso}T00:00`); // local midnight, not UTC
-  const daysNp = ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि"];
-  const daysEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const i = d.getDay();
-  return `${daysEn[i] ?? ""} · ${daysNp[i] ?? ""}`;
+// local midnight, not UTC
+function weekday(date: string): number {
+  return new Date(`${date}T00:00`).getDay();
 }
 
 export function ProgressChart({ points, className }: ProgressChartProps) {
+  const { t } = useLanguage();
   const maxTotal = Math.max(1, ...points.map((p) => p.total || 0));
 
   return (
@@ -27,16 +26,16 @@ export function ProgressChart({ points, className }: ProgressChartProps) {
       <CardContent className="p-5 sm:p-6 space-y-4">
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Weekly Progress · साप्ताहिक प्रगति
+            {t.parent.weeklyProgress}
           </p>
           <p className="text-lg font-heading font-medium text-foreground">
-            This Week · हालको हप्ता
+            {t.parent.last7Days}
           </p>
         </div>
 
         {points.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No data available yet · अहिले कुनै डाटा छैन।
+            {t.parent.noData}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -46,15 +45,12 @@ export function ProgressChart({ points, className }: ProgressChartProps) {
                 p.total > 0 ? Math.min(1, p.correct / p.total) : 0;
               return (
                 <li key={p.date} className="flex items-center gap-3">
-                  <span className="w-24 text-xs text-muted-foreground">
-                    {dayLabel(p.date)}
+                  <span className="w-14 text-xs text-muted-foreground">
+                    {t.parent.weekdays[weekday(p.date)]}
                   </span>
                   <div
-                    role="progressbar"
-                    aria-valuenow={p.correct}
-                    aria-valuemin={0}
-                    aria-valuemax={p.total}
-                    aria-label={`${p.correct} of ${p.total} correct · ${p.correct}/${p.total} सही`}
+                    role="img"
+                    aria-label={t.parent.correctOf(p.correct, p.total)}
                     className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-muted"
                   >
                     <div
@@ -67,7 +63,7 @@ export function ProgressChart({ points, className }: ProgressChartProps) {
                     />
                   </div>
                   <span className="w-14 text-right text-xs text-muted-foreground tabular-nums">
-                    {p.correct}/{p.total}
+                    {t.activity.counted(p.correct, p.total)}
                   </span>
                 </li>
               );

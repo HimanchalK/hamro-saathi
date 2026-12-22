@@ -2,6 +2,7 @@
 // Responsibility: ephemeral popup shown the moment an achievement transitions
 // to "unlocked". Subtle, accessible, reduced-motion aware.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export function AchievementPopup({
   autoCloseMs = 4000,
   className,
 }: AchievementPopupProps) {
+  const { language, t } = useLanguage();
   useEffect(() => {
     if (!onClose || autoCloseMs <= 0) return;
     const t = setTimeout(onClose, autoCloseMs);
@@ -28,8 +30,7 @@ export function AchievementPopup({
 
   return (
     <div
-      role="alert"
-      aria-live="assertive"
+      role="status"
       className={cn(
         "fixed left-1/2 top-6 z-50 -translate-x-1/2",
         "mx-4 max-w-sm rounded-2xl bg-card px-5 py-4 text-foreground shadow-lg ring-1 ring-primary/20",
@@ -47,11 +48,11 @@ export function AchievementPopup({
         </div>
         <div className="space-y-0.5">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            नयाँ उपलब्धि
+            {t.dashboard.newAchievement}
           </p>
-          <p className="font-heading text-base font-medium">{achievement.title_np}</p>
+          <p className="font-heading text-base font-medium">{achievement.title[language]}</p>
           <p className="text-sm text-muted-foreground">
-            {achievement.description_np}
+            {achievement.description[language]}
           </p>
         </div>
       </div>
@@ -61,7 +62,7 @@ export function AchievementPopup({
           onClick={onClose}
           className="mt-3 w-full rounded-xl border border-border px-3 py-2 text-sm text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
         >
-          बन्द गर्नुहोस्
+          {t.common.close}
         </button>
       ) : null}
       <style>{`

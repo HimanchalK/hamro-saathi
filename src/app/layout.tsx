@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { LanguageReady } from "@/components/language/LanguageReady";
+import { DEFAULT_LANGUAGE, LANGUAGE_SCRIPT } from "@/i18n/language";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -37,7 +39,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang={DEFAULT_LANGUAGE}
+      suppressHydrationWarning // the inline scripts below edit these attributes
       data-calm-mode="off"
       data-dyslexia-font="off"
       data-colorblind-mode="off"
@@ -55,6 +58,7 @@ export default function RootLayout({
       )}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_SCRIPT }} />
         <script
           // Sync stored accessibility flags onto <html> before hydration.
           // Only write a value when the stored flag is truthy ('on'); the
@@ -78,7 +82,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <LanguageReady />
+        {children}
+      </body>
     </html>
   );
 }

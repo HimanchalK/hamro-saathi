@@ -3,6 +3,7 @@
 // to resume the lesson that is `status == "current"`. Falls back to a quiet
 // "all caught up" state when nothing is current.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -19,15 +20,16 @@ export function ContinueLearning({
   onContinue,
   className,
 }: ContinueLearningProps) {
+  const { language, t } = useLanguage();
   const current = progress.find((p) => p.status === "current");
 
   if (!current) {
     return (
       <Card className={cn("rounded-2xl bg-card", className)}>
         <CardContent className="p-5 sm:p-6">
-          <p className="font-medium text-foreground">सबै पाठ सकियो!</p>
+          <p className="font-medium text-foreground">{t.dashboard.allDone}</p>
           <p className="text-sm text-muted-foreground">
-            तपाईंले उपलब्ध सबै पाठ पूरा गर्नुभयो। राम्रो काम!
+            {t.dashboard.allDoneBody}
           </p>
         </CardContent>
       </Card>
@@ -53,16 +55,14 @@ export function ContinueLearning({
       <CardContent className="p-5 sm:p-6 flex items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-primary">
-            जारी राख्नुहोस्
+            {t.dashboard.continue}
           </p>
           <p className="text-lg font-heading font-medium text-foreground">
-            {current.lessons.title_np}
+            {current.lessons.title[language]}
           </p>
-          {current.lessons.description_np ? (
-            <p className="text-sm text-muted-foreground line-clamp-1">
-              {current.lessons.description_np}
-            </p>
-          ) : null}
+          <p className="text-sm text-muted-foreground line-clamp-1">
+            {current.lessons.description[language]}
+          </p>
         </div>
         <ArrowRight className="size-6 text-primary" strokeWidth={1.5} />
       </CardContent>

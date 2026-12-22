@@ -82,7 +82,7 @@ Tap the object until the required number is reached.
 
 ### 📖 Sequencing
 
-Arrange everyday routines into the correct order using drag-and-drop.
+Arrange everyday steps in the correct order: brushing teeth, washing hands, the morning routine and a growing plant. Pictures can be dragged, tapped into place, or moved with the keyboard.
 
 ---
 
@@ -99,6 +99,12 @@ Children are encouraged to learn at their own pace.
 
 ---
 
+### Nepali and English
+
+The whole interface is available in both languages, one at a time, with a switch on every main screen. Nepali is the default. Add `?lang=en` to any link to open it in English.
+
+---
+
 ### Accessibility
 
 Designed with accessibility in mind.
@@ -109,6 +115,9 @@ Features include:
 - Reduced motion
 - Dyslexia-friendly font
 - Colourblind-friendly palette
+- High contrast and large text
+- Every activity can be completed with a keyboard alone
+- Pictures and moves are described for screen readers
 
 ---
 
@@ -214,6 +223,9 @@ src
 │   ├── settings
 │   └── ui
 │
+├── i18n
+│   └── messages.ts
+│
 ├── hooks
 │
 ├── services
@@ -264,6 +276,8 @@ Open http://localhost:3000 and choose **Try the Demo** to explore with a sample 
 ✅ Sequencing activities
 
 ✅ Accessibility settings
+
+✅ Nepali and English interface
 
 ✅ Parent dashboard
 
@@ -326,6 +340,14 @@ Our goal is simple:
 - **Himanchal Khatiwada**
 - **Sonam Prasai**
 - **Pariskrit Baral**
+
+---
+
+# Credits
+
+The pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for [ARASAAC](https://arasaac.org), which distributes them under a Creative Commons licence [BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+These images (in `public/images`) are for non-commercial use only, and anything adapted from them must be shared under the same licence.
 
 ---
 

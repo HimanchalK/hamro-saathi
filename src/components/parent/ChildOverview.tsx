@@ -2,6 +2,7 @@
 // Responsibility: compact overview of a single child used by parent pages.
 // Intentionally presentational — no auth, no data fetching.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { Child } from "@/types";
@@ -14,11 +15,7 @@ interface ChildOverviewProps {
   className?: string;
 }
 
-const INTEREST_LABEL: Record<string, { label: string; labelNp: string; emoji: string }> = {
-  dinosaur: { label: "Dinosaurs", labelNp: "डायनोसोर", emoji: "🦕" },
-  vehicle: { label: "Vehicles", labelNp: "सवारी", emoji: "🚗" },
-  animal: { label: "Animals", labelNp: "जनावर", emoji: "🐾" },
-};
+const EMOJI = { dinosaur: "🦕", vehicle: "🚗", animal: "🐾" } as const;
 
 export function ChildOverview({
   child,
@@ -27,12 +24,7 @@ export function ChildOverview({
   currentStreak = 0,
   className,
 }: ChildOverviewProps) {
-  const interest = INTEREST_LABEL[child.interest_tag] ?? {
-    label: child.interest_tag,
-    labelNp: child.interest_tag,
-    emoji: "⭐",
-  };
-
+  const { t } = useLanguage();
   return (
     <Card className={cn("rounded-2xl bg-card", className)}>
       <CardContent className="p-5 sm:p-6 space-y-3">
@@ -41,11 +33,11 @@ export function ChildOverview({
             aria-hidden="true"
             className="grid size-12 place-items-center rounded-full bg-primary/10 text-2xl"
           >
-            {interest.emoji}
+            {EMOJI[child.interest_tag]}
           </div>
           <div className="space-y-0.5">
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Child · बालबालिका
+              {t.parent.child}
             </p>
             <p className="text-lg font-heading font-medium text-foreground">
               {child.name}
@@ -53,17 +45,13 @@ export function ChildOverview({
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-3 pt-2">
-          <Stat label="Theme · थीम" value={`${interest.label} · ${interest.labelNp}`} />
+        <dl className="grid gap-3 pt-2 sm:grid-cols-3">
+          <Stat label={t.parent.interest} value={t.interests[child.interest_tag]} />
+          <Stat label={t.parent.streak} value={t.parent.days(currentStreak)} />
           <Stat
-            label="Streak · निरन्तर"
-            value={`${currentStreak} day(s) · ${currentStreak} दिन`}
+            label={t.parent.completed}
+            value={t.activity.counted(completedLessons, totalLessons)}
           />
-          <Stat
-            label="Completed · पाठ सकिएको"
-            value={`${completedLessons}/${totalLessons}`}
-          />
-          <Stat label="Interest · रुचि" value={`${interest.label} · ${interest.labelNp}`} />
         </dl>
       </CardContent>
     </Card>

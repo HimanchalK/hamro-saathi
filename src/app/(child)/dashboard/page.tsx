@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -10,6 +11,7 @@ import { DEMO_CHILD_ID } from "@/services/demo";
 import { getStreak } from "@/services/streak";
 import { useActiveChildId } from "@/hooks/useActiveChildId";
 import { localDay } from "@/lib/date";
+import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { DemoBanner } from "@/components/dashboard/DemoBanner";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { LessonCard } from "@/components/dashboard/LessonCard";
@@ -43,6 +45,7 @@ function pickRecentUnlocked(
 }
 
 export default function DashboardPage() {
+  const { language, t } = useLanguage();
   const router = useRouter();
 
   const childId = useActiveChildId();
@@ -88,12 +91,13 @@ export default function DashboardPage() {
     return (
       <main className="container mx-auto py-16">
         <p className="text-center text-muted-foreground">
-          Loading dashboard...
+          {t.common.loading}
         </p>
       </main>
     );
   }
 
+  const isDemo = child.id === DEMO_CHILD_ID;
   const completed = progress.filter((l) => l.status === "completed").length;
   const completedToday = countTodayCompleted(progress);
   const streakDays = getStreak(child.id);
@@ -105,9 +109,13 @@ export default function DashboardPage() {
 
   return (
     <main className="container mx-auto max-w-5xl space-y-8 px-4 py-10">
-      {child.id === DEMO_CHILD_ID ? <DemoBanner view="child" /> : null}
+      {isDemo ? <DemoBanner view="child" /> : null}
 
-      <WelcomeBanner name={child.name} interest={child.interest_tag} />
+      <div className="flex justify-end">
+        <LanguageToggle />
+      </div>
+
+      <WelcomeBanner name={isDemo ? t.demo.childName : child.name} interest={child.interest_tag} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <ProgressCard
@@ -129,7 +137,7 @@ export default function DashboardPage() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Today&rsquo;s Learning</h2>
+        <h2 className="text-xl font-semibold">{t.dashboard.lessons}</h2>
 
         {progress.length === 0 ? (
           <EmptyState />
@@ -138,8 +146,8 @@ export default function DashboardPage() {
             {progress.map((item) => (
               <LessonCard
                 key={item.lesson_id}
-                title={item.lessons.title_np}
-                description={item.lessons.description_np}
+                title={item.lessons.title[language]}
+                description={item.lessons.description[language]}
                 status={item.status}
                 onClick={() => router.push(`/activity/${item.lessons.id}`)}
               />
@@ -156,7 +164,7 @@ export default function DashboardPage() {
       ) : null}
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">उपलब्धिहरू</h2>
+        <h2 className="text-xl font-semibold">{t.dashboard.achievements}</h2>
         <AchievementGrid
           achievements={ACHIEVEMENTS}
           progress={achievementProgress}
@@ -169,7 +177,7 @@ export default function DashboardPage() {
           onClick={() => router.push("/settings")}
           className="h-12 rounded-2xl border border-border px-5 text-sm text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
         >
-          पहुँचयोग्यता सेटिङ
+          {t.dashboard.settings}
         </button>
       </div>
     </main>

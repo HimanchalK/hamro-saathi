@@ -3,25 +3,26 @@
 // Big, gentle tap targets (>=48px), reduced-motion aware, and screen-reader
 // friendly. Calls back with the chosen emotion.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Emotion } from "@/types/emotion";
 
 interface EmotionCheckProps {
   onChoose: (emotion: Emotion) => void;
-  name?: string;
   className?: string;
 }
 
-type Option = { id: Emotion; emoji: string; label_np: string };
+type Option = { id: Emotion; emoji: string };
 
 const OPTIONS: readonly Option[] = [
-  { id: "happy", emoji: "🙂", label_np: "खुशी" },
-  { id: "neutral", emoji: "😐", label_np: "ठीक" },
-  { id: "sad", emoji: "🙁", label_np: "दुखी" },
+  { id: "happy", emoji: "🙂" },
+  { id: "neutral", emoji: "😐" },
+  { id: "sad", emoji: "🙁" },
 ];
 
-export function EmotionCheck({ onChoose, name, className }: EmotionCheckProps) {
+export function EmotionCheck({ onChoose, className }: EmotionCheckProps) {
+  const { t } = useLanguage();
   const [selected, setSelected] = useState<Emotion | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
@@ -37,14 +38,14 @@ export function EmotionCheck({ onChoose, name, className }: EmotionCheckProps) {
       >
         <p className="text-3xl motion-reduce:animate-none">🙏</p>
         <p className="text-lg text-muted-foreground">
-          धन्यवाद। तपाईं सिक्न तयार हुनुहुन्छ।
+          {t.activity.moodThanks}
         </p>
       </div>
     );
   }
 
   return (
-    <div
+    <main
       className={cn(
         "flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center",
         className,
@@ -52,11 +53,11 @@ export function EmotionCheck({ onChoose, name, className }: EmotionCheckProps) {
     >
       <div className="space-y-2">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          सिक्नु अघि
+          {t.activity.moodIntro}
         </p>
-        <h2 className="text-2xl font-heading font-medium text-foreground">
-          {name ? `${name}, तपाईं कस्तो महसुस गर्दै हुनुहुन्छ?` : "तपाईं कस्तो महसुस गर्दै हुनुहुन्छ?"}
-        </h2>
+        <h1 className="text-2xl font-heading font-medium text-foreground">
+          {t.activity.moodQuestion}
+        </h1>
       </div>
 
       <div className="grid grid-cols-3 gap-3 sm:gap-4">
@@ -77,7 +78,7 @@ export function EmotionCheck({ onChoose, name, className }: EmotionCheckProps) {
               <span aria-hidden="true" className="text-5xl">
                 {opt.emoji}
               </span>
-              <span className="text-sm text-foreground">{opt.label_np}</span>
+              <span className="text-sm text-foreground">{t.activity.moods[opt.id]}</span>
             </button>
           );
         })}
@@ -93,8 +94,8 @@ export function EmotionCheck({ onChoose, name, className }: EmotionCheckProps) {
         }}
         className="h-14 min-w-56 rounded-2xl bg-primary px-6 text-lg font-medium text-primary-foreground transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px disabled:opacity-50"
       >
-        अघि बढ्नुहोस्
+        {t.common.continue}
       </button>
-    </div>
+    </main>
   );
 }

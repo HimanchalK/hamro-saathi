@@ -20,12 +20,6 @@ export interface LearningSession {
 const MAX_SESSIONS = 200;
 const STRONG_ACCURACY = 0.8;
 
-const ACTIVITY_LABEL: Record<ActivityType, string> = {
-  matching: "Matching · म्याचिङ",
-  counting: "Counting · गणना",
-  sequencing: "Sequencing · अनुक्रम",
-};
-
 const key = (childId: string) => `hamro:sessions:${childId}`;
 
 // oldest first
@@ -71,11 +65,11 @@ export function getParentInsights(childId: string): ParentInsights {
 
     const correct = played.reduce((sum, s) => sum + s.firstTry, 0);
     const total = played.reduce((sum, s) => sum + s.total, 0);
-    const label = ACTIVITY_LABEL[lesson.activity_type];
+    const activity = lesson.activity_type;
     if (correct / total >= STRONG_ACCURACY) {
-      strengths.push({ label, count: correct });
+      strengths.push({ activity, count: correct });
     } else {
-      needsPractice.push({ label, count: total - correct });
+      needsPractice.push({ activity, count: total - correct });
     }
   }
 
@@ -103,7 +97,7 @@ export function getParentInsights(childId: string): ParentInsights {
           if (!lesson) return [];
           return {
             lessonId: s.lessonId,
-            title_np: lesson.title_np,
+            title: lesson.title,
             activity_type: lesson.activity_type,
             status: "completed" as const,
             score: s.firstTry,

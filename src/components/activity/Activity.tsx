@@ -1,7 +1,10 @@
 "use client";
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { useLesson } from "@/hooks/useLesson";
 import { useActivityEngine } from "@/hooks/useActivity";
 import { useAudio } from "@/hooks/useAudio";
@@ -32,6 +35,7 @@ export function Activity({
   lessonId,
   skipEmotionCheck = false,
 }: ActivityProps) {
+  const { t } = useLanguage();
   const router = useRouter();
   const [isComplete, setIsComplete] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -114,19 +118,25 @@ export function Activity({
     }
   };
 
-  if (loading || !childId) return <LoadingScreen />;
-  if (error || !lesson) return <p>Something went wrong loading this lesson.</p>;
-  if (items.length === 0) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center space-y-3">
-          <h2 className="text-xl font-semibold">No activity data available</h2>
+  // After each answer (and when the lesson opens) the focused button is gone,
+  // so move focus to the activity, which announces the current question.
+  const activityRef = useRef<HTMLElement>(null);
+  const isAnswering = emotionDone && engine.feedback === "idle";
+  useEffect(() => {
+    if (isAnswering) activityRef.current?.focus();
+  }, [isAnswering]);
 
-          <p className="text-muted-foreground">
-            This lesson has no questions yet.
-          </p>
-        </div>
-      </div>
+  if (loading || !childId) return <LoadingScreen />;
+  if (error || !lesson || items.length === 0) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">
+        <h1 className="text-xl font-semibold">
+          {error || !lesson ? t.activity.failed : t.activity.empty}
+        </h1>
+        <Link href="/dashboard" className={buttonVariants({ size: "lg" })}>
+          {t.activity.toDashboard}
+        </Link>
+      </main>
     );
   }
 
@@ -162,32 +172,40 @@ export function Activity({
   }
 
   return (
-    <div className="flex flex-col min-h-screen p-4">
-      <ProgressBar current={engine.currentIndex} total={engine.totalItems} />
+    <>
+      <main
+        ref={activityRef}
+        tabIndex={-1}
+        aria-labelledby="activity-prompt"
+        inert={engine.feedback !== "idle"}
+        className="flex flex-col min-h-screen p-4 outline-none"
+      >
+        <ProgressBar current={engine.currentIndex} total={engine.totalItems} />
 
-      {engine.currentItem && lesson.activity_type === "matching" && (
-        <MatchingActivity
-          key={engine.currentItem.id}
-          item={engine.currentItem}
-          onAnswer={handleAnswer}
-        />
-      )}
+        {engine.currentItem && lesson.activity_type === "matching" && (
+          <MatchingActivity
+            key={engine.currentItem.id}
+            item={engine.currentItem}
+            onAnswer={handleAnswer}
+          />
+        )}
 
-      {engine.currentItem && lesson.activity_type === "counting" && (
-        <CountingActivity
-          key={engine.currentItem.id}
-          item={engine.currentItem}
-          onAnswer={handleAnswer}
-        />
-      )}
+        {engine.currentItem && lesson.activity_type === "counting" && (
+          <CountingActivity
+            key={engine.currentItem.id}
+            item={engine.currentItem}
+            onAnswer={handleAnswer}
+          />
+        )}
 
-      {engine.currentItem && lesson.activity_type === "sequencing" && (
-        <SequencingActivity
-          key={engine.currentItem.id}
-          item={engine.currentItem}
-          onAnswer={handleAnswer}
-        />
-      )}
+        {engine.currentItem && lesson.activity_type === "sequencing" && (
+          <SequencingActivity
+            key={engine.currentItem.id}
+            item={engine.currentItem}
+            onAnswer={handleAnswer}
+          />
+        )}
+      </main>
 
       <FeedbackModal
         state={engine.feedback}
@@ -201,6 +219,6 @@ export function Activity({
           onClose={() => setUnlockedAchievement(null)}
         />
       )}
-    </div>
+    </>
   );
 }

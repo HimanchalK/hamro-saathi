@@ -2,9 +2,11 @@
 // Responsibility: small summary card showing how many lessons were
 // completed in the current week, plus today's contribution.
 
+import { useLanguage } from "@/i18n/useLanguage";
 import { CalendarDays } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { localDay } from "@/lib/date";
+import { formatNumber } from "@/i18n/format";
 import { cn } from "@/lib/utils";
 import type { WeeklyActivityPoint } from "@/types/parent";
 
@@ -26,6 +28,7 @@ function summarize(points: readonly WeeklyActivityPoint[]) {
 }
 
 export function WeeklyActivity({ points, className }: WeeklyActivityProps) {
+  const { language, t } = useLanguage();
   const summary = summarize(points);
 
   return (
@@ -34,21 +37,21 @@ export function WeeklyActivity({ points, className }: WeeklyActivityProps) {
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
             <CalendarDays className="size-3.5" strokeWidth={1.5} />
-            Weekly Activity · साप्ताहिक क्रियाकलाप
+            {t.parent.weeklyActivity}
           </p>
           <p className="text-2xl font-heading font-medium text-foreground">
-            {summary.totalCorrect} correct · सही
+            {t.parent.correct(summary.totalCorrect)}
           </p>
           <p className="text-sm text-muted-foreground">
-            Today: {summary.today} correct · आज: {summary.today} सही
+            {t.parent.today(summary.today)}
           </p>
         </div>
         <div className="text-right space-y-0.5">
           <p className="text-xs text-muted-foreground">
-            Questions · प्रश्न
+            {t.parent.questions}
           </p>
           <p className="text-sm font-medium text-foreground tabular-nums">
-            {summary.totalAttempts}
+            {formatNumber(summary.totalAttempts, language)}
           </p>
         </div>
       </CardContent>
