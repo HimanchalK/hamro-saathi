@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { DemoButton } from "@/components/landing/DemoButton";
 import { Sparkles, Users } from "lucide-react";
 
 export function Hero() {
@@ -49,6 +50,7 @@ export function Hero() {
                 Start Learning
               </Button>
             </Link>
+            <DemoButton />
             <Link href="/parent" aria-label="For parents" prefetch>
               <Button variant="secondary" size="lg" className="gap-2">
                 <Users className="h-5 w-5" />
@@ -58,7 +60,7 @@ export function Hero() {
           </div>
 
           <p className="text-xs text-muted-foreground mt-2">
-            Free to try · No sign-up required for demo
+            Free to try · No sign-up · Progress stays on this device
           </p>
         </div>
 

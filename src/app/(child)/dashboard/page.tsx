@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 
 import { getChild } from "@/services/children";
 import { getProgress } from "@/services/progress";
-import { useAchievement } from "@/hooks/useAchievement";
-import { useStreak } from "@/hooks/useStreak";
+import { ACHIEVEMENTS, getAchievementProgress } from "@/services/achievement";
+import { DEMO_CHILD_ID } from "@/services/demo";
+import { getStreak } from "@/services/streak";
+import { useActiveChildId } from "@/hooks/useActiveChildId";
+import { localDay } from "@/lib/date";
+import { DemoBanner } from "@/components/dashboard/DemoBanner";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { LessonCard } from "@/components/dashboard/LessonCard";
 import { ProgressCard } from "@/components/dashboard/ProgressCard";
@@ -22,11 +26,9 @@ import { Achievement } from "@/types/achievement";
 import { Child, ProgressLesson } from "@/types";
 
 function countTodayCompleted(progress: ProgressLesson[]): number {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   return progress.filter(
-    (p) =>
-      p.status === "completed" &&
-      (p as ProgressLesson & { completed_at?: string | null }).completed_at?.slice(0, 10) === today,
+    (p) => p.completed_at !== null && localDay(p.completed_at) === today,
   ).length;
 }
 
@@ -40,58 +42,40 @@ function pickRecentUnlocked(
   return undefined;
 }
 
-function readChildIdFromStorage(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("childId");
-}
-
 export default function DashboardPage() {
   const router = useRouter();
 
-  // `childId` is initialized once on first render via the lazy useState
-  // initializer. This avoids the setState-in-effect pattern flagged by the
-  // React Compiler.
-  const [childId] = useState<string | null>(readChildIdFromStorage);
-  // `loading` is true initially; we also pre-set it from the presence of
-  // childId so the redirect branch doesn't need to flip it synchronously
-  // inside the effect.
+  const childId = useActiveChildId();
   const [child, setChild] = useState<Child | null>(null);
   const [progress, setProgress] = useState<ProgressLesson[]>([]);
-  const [loading, setLoading] = useState(() => childId !== null);
-
-  const achievements = useAchievement(childId);
-  const streak = useStreak(childId);
 
   useEffect(() => {
-    const storedId = childId;
-
-    if (!storedId) {
-      Promise.resolve().then(() => setLoading(false));
+    if (childId === undefined) return; // still hydrating
+    if (childId === null) {
       router.replace("/onboarding");
       return;
     }
 
     let cancelled = false;
     (async () => {
-      try {
-        const childData = await getChild(storedId);
-        if (cancelled) return;
-        setChild(childData);
-        streak.recordActivity(childData.id);
-        const progressData = await getProgress(storedId);
-        if (cancelled) return;
-        setProgress(progressData);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        if (!cancelled) setLoading(false);
+      const [childData, progressData] = await Promise.all([
+        getChild(childId),
+        getProgress(childId),
+      ]);
+      if (cancelled) return;
+      if (!childData) {
+        // the saved id points at a profile this device no longer has
+        router.replace("/onboarding");
+        return;
       }
+      setProgress(progressData);
+      setChild(childData);
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [router, childId, streak]);
+  }, [router, childId]);
 
   const handleContinue = useCallback(
     (lessonId: string) => {
@@ -100,7 +84,7 @@ export default function DashboardPage() {
     [router],
   );
 
-  if (loading) {
+  if (!child) {
     return (
       <main className="container mx-auto py-16">
         <p className="text-center text-muted-foreground">
@@ -110,23 +94,19 @@ export default function DashboardPage() {
     );
   }
 
-  if (!child) {
-    return (
-      <main className="container mx-auto py-16">
-        <EmptyState />
-      </main>
-    );
-  }
-
   const completed = progress.filter((l) => l.status === "completed").length;
   const completedToday = countTodayCompleted(progress);
+  const streakDays = getStreak(child.id);
+  const achievementProgress = getAchievementProgress(child.id);
   const recentAchievement = pickRecentUnlocked(
-    achievements.achievements,
-    achievements.progress,
+    ACHIEVEMENTS,
+    achievementProgress,
   );
 
   return (
     <main className="container mx-auto max-w-5xl space-y-8 px-4 py-10">
+      {child.id === DEMO_CHILD_ID ? <DemoBanner view="child" /> : null}
+
       <WelcomeBanner name={child.name} interest={child.interest_tag} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -136,7 +116,7 @@ export default function DashboardPage() {
           className="sm:col-span-2 lg:col-span-2"
         />
         <TodaysGoal completedToday={completedToday} goal={1} />
-        <LearningStreak days={streak.days} />
+        <LearningStreak days={streakDays} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -161,11 +141,7 @@ export default function DashboardPage() {
                 title={item.lessons.title_np}
                 description={item.lessons.description_np}
                 status={item.status}
-                onClick={() => {
-                  if (item.status === "current") {
-                    router.push(`/activity/${item.lessons.id}`);
-                  }
-                }}
+                onClick={() => router.push(`/activity/${item.lessons.id}`)}
               />
             ))}
           </div>
@@ -175,15 +151,15 @@ export default function DashboardPage() {
       {recentAchievement ? (
         <RecentAchievement
           achievement={recentAchievement}
-          progress={achievements.progress[recentAchievement.id]}
+          progress={achievementProgress[recentAchievement.id]}
         />
       ) : null}
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">उपलब्धिहरू</h2>
         <AchievementGrid
-          achievements={achievements.achievements}
-          progress={achievements.progress}
+          achievements={ACHIEVEMENTS}
+          progress={achievementProgress}
         />
       </section>
 

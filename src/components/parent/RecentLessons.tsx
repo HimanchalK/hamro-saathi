@@ -47,7 +47,7 @@ export function RecentLessons({ lessons, className }: RecentLessonsProps) {
           <ul className="space-y-2">
             {lessons.map((l) => (
               <li
-                key={l.lessonId}
+                key={`${l.lessonId}-${l.completedAt}`}
                 className="flex items-center gap-3 rounded-xl bg-muted/40 p-3"
               >
                 <div

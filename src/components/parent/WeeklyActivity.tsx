@@ -4,6 +4,7 @@
 
 import { CalendarDays } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { localDay } from "@/lib/date";
 import { cn } from "@/lib/utils";
 import type { WeeklyActivityPoint } from "@/types/parent";
 
@@ -15,7 +16,7 @@ interface WeeklyActivityProps {
 function summarize(points: readonly WeeklyActivityPoint[]) {
   const totalCorrect = points.reduce((s, p) => s + p.correct, 0);
   const totalAttempts = points.reduce((s, p) => s + p.total, 0);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const todayPoint = points.find((p) => p.date === today);
   return {
     totalCorrect,
@@ -44,7 +45,7 @@ export function WeeklyActivity({ points, className }: WeeklyActivityProps) {
         </div>
         <div className="text-right space-y-0.5">
           <p className="text-xs text-muted-foreground">
-            Total Attempts · कुल प्रयास
+            Questions · प्रश्न
           </p>
           <p className="text-sm font-medium text-foreground tabular-nums">
             {summary.totalAttempts}

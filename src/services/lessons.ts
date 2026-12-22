@@ -1,46 +1,66 @@
-//  /src/services/lessons.ts
-import { createClient } from "@/lib/supabase/client";
+// services/lessons.ts
+// Responsibility: serve lessons and turn the JSON datasets into questions.
 
-const supabase = createClient();
+import counting from "@/data/counting.json";
+import matching from "@/data/matching.json";
+import sequencing from "@/data/sequencing.json";
+import { LESSONS } from "@/data/lessons";
+import type { Lesson, LessonItem } from "@/types/activity";
 
-export async function getLessons(interest: string) {
-  const { data, error } = await supabase
-    .from("lessons")
-    .select("*")
-    .or(`interest_tag.eq.${interest},interest_tag.is.null`)
-    .order("sort_order");
-
-  if (error) throw error;
-  return data;
-}
-
-export async function getLessonById(lessonId: string) {
-  const { data, error } = await supabase
-    .from("lessons")
-    .select("*")
-    .eq("id", lessonId)
-    .single();
-
-  if (error) throw error;
-  return data;
+export async function getLessonById(lessonId: string): Promise<Lesson> {
+  const lesson = LESSONS.find((l) => l.id === lessonId);
+  if (!lesson) throw new Error(`Unknown lesson: ${lessonId}`);
+  return lesson;
 }
 
 export async function getLessonItems(
   lessonId: string,
   interestTag?: string | null,
-) {
-  let query = supabase
-    .from("lesson_items")
-    .select("*")
-    .eq("lesson_id", lessonId)
-    .order("sort_order");
+): Promise<LessonItem[]> {
+  const lesson = await getLessonById(lessonId);
+  const theme = interestTag ?? "animal";
 
-  if (interestTag) {
-    query = query.or(`theme.eq.${interestTag},theme.eq.universal`);
+  const toItem = (
+    index: number,
+    item: Omit<LessonItem, "id" | "lesson_id" | "sort_order">,
+  ): LessonItem => ({
+    ...item,
+    id: `${lessonId}-${theme}-${index + 1}`,
+    lesson_id: lessonId,
+    sort_order: index + 1,
+  });
+
+  switch (lesson.activity_type) {
+    case "matching":
+      return matching
+        .filter((m) => m.theme === theme)
+        .map((m, i) =>
+          toItem(i, {
+            prompt_np: m.prompt_np,
+            image_name: m.image,
+            correct_answer: m.correct,
+            options: m.options,
+          }),
+        );
+    case "counting":
+      return counting
+        .filter((c) => c.theme === theme)
+        .map((c, i) =>
+          toItem(i, {
+            prompt_np: c.prompt_np,
+            image_name: c.image,
+            correct_answer: String(c.target),
+            options: [],
+          }),
+        );
+    case "sequencing":
+      return sequencing.map((s, i) =>
+        toItem(i, {
+          prompt_np: s.prompt_np,
+          image_name: s.images[0],
+          correct_answer: s.images.join(","),
+          options: s.images,
+        }),
+      );
   }
-
-  const { data, error } = await query;
-
-  if (error) throw error;
-  return data;
 }

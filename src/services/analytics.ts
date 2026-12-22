@@ -1,137 +1,116 @@
 // services/analytics.ts
-// Responsibility: additive analytics data access for Phase 10.
-// Mirrors future Supabase tables `activity_attempts` and `session_history`.
-// Until those tables exist, calls gracefully no-op so existing flow keeps
-// working without backend changes.
+// Responsibility: finished lesson sessions, and the parent dashboard figures
+// calculated from them.
 
-import { createClient } from "@/lib/supabase/client";
-import type {
-  ActivityAttemptRow,
-  AnalyticsSummary,
-  SessionHistoryRow,
-} from "@/types/analytics";
+import { LESSONS } from "@/data/lessons";
+import { daysAgo, localDay } from "@/lib/date";
+import { readJSON, writeJSON } from "@/lib/storage";
+import type { ActivityType } from "@/types/activity";
+import type { ParentInsights, StrengthRow } from "@/types/parent";
 
-const supabase = createClient();
-
-const ATTEMPTS_TABLE = "activity_attempts";
-const SESSIONS_TABLE = "session_history";
-
-export async function recordActivityAttempt(
-  attempt: Omit<ActivityAttemptRow, "id">,
-): Promise<ActivityAttemptRow | null> {
-  const { data, error } = await supabase
-    .from(ATTEMPTS_TABLE)
-    .insert(attempt)
-    .select()
-    .single();
-
-  if (error) return null;
-  return data as ActivityAttemptRow;
+export interface LearningSession {
+  readonly lessonId: string;
+  readonly startedAt: string;
+  readonly endedAt: string;
+  // questions answered correctly on the first try
+  readonly firstTry: number;
+  readonly total: number;
 }
 
-export async function recordSessionStart(params: {
-  childId: string;
-  lessonId: string;
-}): Promise<SessionHistoryRow | null> {
-  const row = {
-    child_id: params.childId,
-    lesson_id: params.lessonId,
-    started_at: new Date().toISOString(),
-    ended_at: null,
-    score: 0,
-    total: 0,
-  };
-  const { data, error } = await supabase
-    .from(SESSIONS_TABLE)
-    .insert(row)
-    .select()
-    .single();
+const MAX_SESSIONS = 200;
+const STRONG_ACCURACY = 0.8;
 
-  if (error) return null;
-  return data as SessionHistoryRow;
+const ACTIVITY_LABEL: Record<ActivityType, string> = {
+  matching: "Matching · म्याचिङ",
+  counting: "Counting · गणना",
+  sequencing: "Sequencing · अनुक्रम",
+};
+
+const key = (childId: string) => `hamro:sessions:${childId}`;
+
+// oldest first
+export function getSessions(childId: string): LearningSession[] {
+  return readJSON<LearningSession[]>(key(childId), []);
 }
 
-export async function recordSessionEnd(params: {
-  sessionId: string;
-  score: number;
-  total: number;
-}): Promise<void> {
-  await supabase
-    .from(SESSIONS_TABLE)
-    .update({
-      ended_at: new Date().toISOString(),
-      score: params.score,
-      total: params.total,
-    })
-    .eq("id", params.sessionId);
-}
-
-export async function getSessionHistory(
+export function saveSessions(
   childId: string,
-): Promise<SessionHistoryRow[]> {
-  const { data, error } = await supabase
-    .from(SESSIONS_TABLE)
-    .select("*")
-    .eq("child_id", childId)
-    .order("started_at", { ascending: false })
-    .limit(20);
-
-  if (error) return [];
-  return (data ?? []) as SessionHistoryRow[];
+  sessions: readonly LearningSession[],
+): void {
+  writeJSON(key(childId), sessions.slice(-MAX_SESSIONS));
 }
 
-export async function getActivityAttempts(
-  childId: string,
-): Promise<ActivityAttemptRow[]> {
-  const { data, error } = await supabase
-    .from(ATTEMPTS_TABLE)
-    .select("*")
-    .eq("child_id", childId)
-    .order("attempted_at", { ascending: false })
-    .limit(100);
-
-  if (error) return [];
-  return (data ?? []) as ActivityAttemptRow[];
+export function recordSession(childId: string, session: LearningSession): void {
+  saveSessions(childId, [...getSessions(childId), session]);
 }
 
-export async function computeAnalyticsSummary(
-  childId: string,
-): Promise<AnalyticsSummary> {
-  const [attempts, sessions] = await Promise.all([
-    getActivityAttempts(childId),
-    getSessionHistory(childId),
-  ]);
+export function getParentInsights(childId: string): ParentInsights {
+  const sessions = getSessions(childId);
 
-  const total = attempts.length;
-  const correct = attempts.filter((a) => a.is_correct).length;
-  const accuracy = total > 0 ? correct / total : 0;
+  const weekly = [6, 5, 4, 3, 2, 1, 0].map((n) => {
+    const date = localDay(daysAgo(n));
+    const onDay = sessions.filter((s) => localDay(s.endedAt) === date);
+    return {
+      date,
+      correct: onDay.reduce((sum, s) => sum + s.firstTry, 0),
+      total: onDay.reduce((sum, s) => sum + s.total, 0),
+    };
+  });
 
-  // most played activity type from attempts
-  const counts: Record<string, number> = {};
-  for (const a of attempts) {
-    counts[a.activity_type] = (counts[a.activity_type] ?? 0) + 1;
+  const strengths: StrengthRow[] = [];
+  const needsPractice: StrengthRow[] = [];
+  let favourite: { type: ActivityType; plays: number } | null = null;
+
+  for (const lesson of LESSONS) {
+    const played = sessions.filter((s) => s.lessonId === lesson.id);
+    if (played.length === 0) continue;
+
+    if (!favourite || played.length > favourite.plays) {
+      favourite = { type: lesson.activity_type, plays: played.length };
+    }
+
+    const correct = played.reduce((sum, s) => sum + s.firstTry, 0);
+    const total = played.reduce((sum, s) => sum + s.total, 0);
+    const label = ACTIVITY_LABEL[lesson.activity_type];
+    if (correct / total >= STRONG_ACCURACY) {
+      strengths.push({ label, count: correct });
+    } else {
+      needsPractice.push({ label, count: total - correct });
+    }
   }
-  const sorted = Object.entries(counts).sort((x, y) => y[1] - x[1]);
-  const favouriteActivity = sorted[0]?.[0] ?? null;
 
-  // time learning in minutes (from session durations)
-  let timeMs = 0;
-  for (const s of sessions) {
-    if (!s.ended_at) continue;
-    const start = new Date(s.started_at).getTime();
-    const end = new Date(s.ended_at).getTime();
-    if (end > start) timeMs += end - start;
-  }
-  const timeMinutes = Math.max(1, Math.round(timeMs / 60000));
+  const correct = sessions.reduce((sum, s) => sum + s.firstTry, 0);
+  const total = sessions.reduce((sum, s) => sum + s.total, 0);
+  const learningMs = sessions.reduce(
+    (sum, s) => sum + (Date.parse(s.endedAt) - Date.parse(s.startedAt)),
+    0,
+  );
 
   return {
-    child_id: childId,
-    total_attempts: total,
-    correct_attempts: correct,
-    total_sessions: sessions.length,
-    most_played_theme: null, // requires joining lessons; future enhancement
-    average_accuracy: accuracy,
-    time_learning_minutes: timeMinutes,
-    favourite_activity: favouriteActivity,
+    weekly,
+    strengths,
+    needsPractice,
+    summary: {
+      activeDays: weekly.filter((d) => d.total > 0).length,
+      averageAccuracy: total > 0 ? correct / total : null,
+      timeLearningMinutes: Math.round(learningMs / 60_000),
+      favouriteActivity: favourite?.type ?? null,
+      recentSessions: sessions
+        .slice(-5)
+        .reverse()
+        .flatMap((s) => {
+          const lesson = LESSONS.find((l) => l.id === s.lessonId);
+          if (!lesson) return [];
+          return {
+            lessonId: s.lessonId,
+            title_np: lesson.title_np,
+            activity_type: lesson.activity_type,
+            status: "completed" as const,
+            score: s.firstTry,
+            total: s.total,
+            completedAt: s.endedAt,
+          };
+        }),
+    },
   };
 }

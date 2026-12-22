@@ -1,7 +1,5 @@
 // components/dashboard/LearningStreak.tsx
 // Responsibility: subtle streak indicator (only shows when > 0).
-// Streaks are computed from mock data via the streak service until the
-// Supabase daily_streaks table is available.
 
 import { Flame } from "lucide-react";
 import { cn } from "@/lib/utils";

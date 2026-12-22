@@ -1,7 +1,7 @@
 // app/(parent)/page.tsx
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ChildOverview } from "@/components/parent/ChildOverview";
@@ -12,96 +12,39 @@ import { NeedsPracticeCard } from "@/components/parent/NeedsPracticeCard";
 import { InsightsGrid } from "@/components/parent/InsightsGrid";
 import { getChild } from "@/services/children";
 import { getProgress } from "@/services/progress";
-import type { InsightSummary, WeeklyActivityPoint } from "@/types/parent";
-import type { Child } from "@/types";
-
-// Weekly chart / insights / strengths / needs are still mock — Phase 10
-// analytics tables aren't wired yet. Child identity + lesson progress below
-// ARE real, read from whichever child is active on this device.
-const MOCK_WEEK: WeeklyActivityPoint[] = [
-  { date: "2026-07-20", correct: 4, total: 5 },
-  { date: "2026-07-21", correct: 3, total: 4 },
-  { date: "2026-07-22", correct: 5, total: 5 },
-  { date: "2026-07-23", correct: 2, total: 4 },
-  { date: "2026-07-24", correct: 3, total: 3 },
-  { date: "2026-07-25", correct: 4, total: 5 },
-];
-
-const MOCK_SUMMARY: InsightSummary = {
-  mostPlayedTheme: "डायनोसोर",
-  weeklyProgress: 65,
-  averageAccuracy: 0.78,
-  timeLearningMinutes: 42,
-  favouriteActivity: "matching",
-  recentSessions: [
-    {
-      lessonId: "l1",
-      title_np: "म्याचिङ — डायनोसोर",
-      activity_type: "matching",
-      status: "completed",
-      score: 4,
-      total: 4,
-      completedAt: "2026-07-25T10:21:00Z",
-    },
-    {
-      lessonId: "l2",
-      title_np: "गणना — डायनोसोर",
-      activity_type: "counting",
-      status: "completed",
-      score: 3,
-      total: 5,
-      completedAt: "2026-07-24T08:11:00Z",
-    },
-  ],
-};
-
-const MOCK_STRENGTHS = [{ label: "म्याचिङ", count: 8 }];
-const MOCK_NEEDS = [{ label: "गणना प्रश्न ३", count: 3 }];
+import { getParentInsights } from "@/services/analytics";
+import { DEMO_CHILD_ID } from "@/services/demo";
+import { getStreak } from "@/services/streak";
+import { useActiveChildId } from "@/hooks/useActiveChildId";
+import { DemoBanner } from "@/components/dashboard/DemoBanner";
+import type { Child, ProgressLesson } from "@/types";
 
 export default function ParentPage() {
   const router = useRouter();
-  const weekly = useMemo(() => MOCK_WEEK, []);
-
-  const [childId, setChildId] = useState<string | null>(null);
-  const [child, setChild] = useState<Child | null>(null);
-  const [progress, setProgress] = useState<any[]>([]);
-  const [streak, setStreak] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const childId = useActiveChildId();
+  const [data, setData] = useState<{
+    child: Child | null;
+    progress: ProgressLesson[];
+  } | null>(null);
 
   useEffect(() => {
-    setChildId(localStorage.getItem("childId"));
-  }, []);
-
-  useEffect(() => {
-    if (!childId) {
-      setLoading(false);
-      return;
-    }
+    if (!childId) return;
     let cancelled = false;
-
-    async function load() {
-      try {
-        const [childData, progressData] = await Promise.all([
-          getChild(childId as string),
-          getProgress(childId as string),
-        ]);
-        if (!cancelled) {
-          setChild(childData);
-          setProgress(progressData ?? []);
-          setStreak(Number(localStorage.getItem(`streak:${childId}`)) || 0);
-        }
-      } catch (err) {
-        console.error("Failed to load parent dashboard data", err);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-
-    load();
+    (async () => {
+      const [child, progress] = await Promise.all([
+        getChild(childId),
+        getProgress(childId),
+      ]);
+      if (!cancelled) setData({ child, progress });
+    })();
     return () => {
       cancelled = true;
     };
   }, [childId]);
+
+  const loading = childId === undefined || (childId !== null && !data);
+  const child = childId ? data?.child : null;
+  const progress = data?.progress ?? [];
 
   const completedLessons = progress.filter(
     (p) => p.status === "completed",
@@ -116,7 +59,7 @@ export default function ParentPage() {
     );
   }
 
-  if (!childId || !child) {
+  if (!child) {
     return (
       <main className="container mx-auto max-w-5xl px-4 py-10 space-y-4">
         <p className="text-lg font-medium">कुनै बालबालिका फेला परेन।</p>
@@ -135,8 +78,14 @@ export default function ParentPage() {
     );
   }
 
+  const { weekly, summary, strengths, needsPractice } = getParentInsights(
+    child.id,
+  );
+
   return (
     <main className="container mx-auto max-w-5xl space-y-6 px-4 py-10">
+      {child.id === DEMO_CHILD_ID ? <DemoBanner view="parent" /> : null}
+
       <div>
         <button
           type="button"
@@ -157,8 +106,8 @@ export default function ParentPage() {
           Your child&rsquo;s progress · तपाईंको बालबालिकाको प्रगति
         </h1>
         <p className="text-sm text-muted-foreground">
-          Lesson progress above is your child&rsquo;s real, saved progress.
-          Weekly activity and insights below still use demo data.
+          Based on the lessons finished on this device. Scores count answers
+          that were right on the first try.
         </p>
       </div>
 
@@ -166,7 +115,7 @@ export default function ParentPage() {
         child={child}
         completedLessons={completedLessons}
         totalLessons={totalLessons}
-        currentStreak={streak}
+        currentStreak={getStreak(child.id)}
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -176,12 +125,12 @@ export default function ParentPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Insights · इनसाइट्स</h2>
-        <InsightsGrid summary={MOCK_SUMMARY} weekly={weekly} />
+        <InsightsGrid summary={summary} />
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <StrengthsCard strengths={MOCK_STRENGTHS} />
-        <NeedsPracticeCard rows={MOCK_NEEDS} />
+        <StrengthsCard strengths={strengths} />
+        <NeedsPracticeCard rows={needsPractice} />
       </div>
     </main>
   );

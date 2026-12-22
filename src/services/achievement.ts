@@ -1,19 +1,18 @@
 // services/achievement.ts
-// Responsibility: data access for achievements.
-// Mirrors a future Supabase `achievement_progress` table.
-// Until the table exists, falls back to mocked per-child progress so the UI
-// keeps rendering without backend changes.
+// Responsibility: achievement definitions, and each child's progress towards
+// them. Progress is calculated from saved lessons, sessions and streaks, so it
+// always matches what the child has actually done.
 
-import { createClient } from "@/lib/supabase/client";
+import { LESSONS } from "@/data/lessons";
+import { getSessions } from "@/services/analytics";
+import { getCompletions } from "@/services/progress";
+import { getBestStreak } from "@/services/streak";
 import type {
   Achievement,
   AchievementId,
   AchievementProgressRow,
   AchievementStatus,
 } from "@/types/achievement";
-
-const supabase = createClient();
-const TABLE = "achievement_progress";
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
   {
@@ -58,92 +57,40 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
 ] as const;
 
-export function getAchievementById(id: AchievementId): Achievement | undefined {
-  return ACHIEVEMENTS.find((a) => a.id === id);
-}
-
 function statusFromProgress(value: number, goal: number): AchievementStatus {
   if (value >= goal) return "unlocked";
   if (value > 0) return "in_progress";
   return "locked";
 }
 
-export async function getAchievementProgress(
-  childId: string,
-): Promise<Record<AchievementId, AchievementProgressRow>> {
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select("*")
-    .eq("child_id", childId);
-
-  const rows = (data ?? []) as AchievementProgressRow[];
-
-  if (error) {
-    // graceful mocked fallback when table is absent
-    return mockedProgress(childId);
-  }
-
-  const byId: Record<AchievementId, AchievementProgressRow> = {} as never;
-  for (const a of ACHIEVEMENTS) {
-    const existing = rows.find((r) => r.achievement_id === a.id);
-    byId[a.id] =
-      existing ?? mockRow(childId, a.id, 0, statusFromProgress(0, a.goal));
-  }
-  return byId;
-}
-
-export async function incrementAchievement(
-  childId: string,
-  achievementId: AchievementId,
-  by: number,
-): Promise<AchievementProgressRow | undefined> {
-  const achievement = getAchievementById(achievementId);
-  if (!achievement) return undefined;
-
-  const current = await getAchievementProgress(childId);
-  const row = current[achievementId];
-  const nextValue = Math.min(row.progress + by, achievement.goal);
-  const status = statusFromProgress(nextValue, achievement.goal);
-  const updatedAt = new Date().toISOString();
-
-  const { error } = await supabase.from(TABLE).upsert(
-    {
-      child_id: childId,
-      achievement_id: achievementId,
-      progress: nextValue,
-      status,
-      updated_at: updatedAt,
-    },
-    { onConflict: "child_id,achievement_id" },
-  );
-
-  if (error) return undefined;
-
-  return mockRow(childId, achievementId, nextValue, status);
-}
-
-function mockedProgress(
+export function getAchievementProgress(
   childId: string,
 ): Record<AchievementId, AchievementProgressRow> {
-  const out = {} as Record<AchievementId, AchievementProgressRow>;
-  for (const a of ACHIEVEMENTS) {
-    out[a.id] = mockRow(childId, a.id, 0, "locked");
+  const completions = getCompletions(childId);
+  const completed = LESSONS.filter((l) => completions[l.id]);
+
+  const values: Record<AchievementId, number> = {
+    first_lesson: completed.length,
+    completed_theme: completed.length,
+    streak_3: getBestStreak(childId),
+    perfect_score: getSessions(childId).filter((s) => s.firstTry === s.total)
+      .length,
+    explorer: new Set(completed.map((l) => l.activity_type)).size,
+  };
+
+  const rows = {} as Record<AchievementId, AchievementProgressRow>;
+  for (const { id, goal } of ACHIEVEMENTS) {
+    const progress = Math.min(values[id], goal);
+    rows[id] = {
+      achievement_id: id,
+      progress,
+      status: statusFromProgress(progress, goal),
+    };
   }
-  return out;
+  return rows;
 }
 
-function mockRow(
-  childId: string,
-  achievementId: AchievementId,
-  progress: number,
-  status: AchievementStatus,
-): AchievementProgressRow {
-  return {
-    id: `${childId}:${achievementId}`,
-    child_id: childId,
-    achievement_id: achievementId,
-    progress,
-    status,
-    updated_at: new Date().toISOString(),
-  };
+export function getUnlockedAchievements(childId: string): Achievement[] {
+  const progress = getAchievementProgress(childId);
+  return ACHIEVEMENTS.filter((a) => progress[a.id].status === "unlocked");
 }

@@ -1,59 +1,32 @@
-import { createClient } from "@/lib/supabase/client";
-import { InterestTag } from "@/types";
+// services/children.ts
+// Responsibility: child profiles saved on this device.
 
-const supabase = createClient();
+import { newId, readJSON, writeJSON } from "@/lib/storage";
+import type { Child, InterestTag } from "@/types";
+
+const KEY = "hamro:children";
+
 interface CreateChildData {
   name: string;
   interest_tag: InterestTag;
 }
 
-export async function createChild(data: CreateChildData) {
-  const { data: child, error } = await supabase
-    .from("children")
-    .insert({
-      name: data.name,
-      interest_tag: data.interest_tag,
-    })
-    .select()
-    .single();
+export function saveChild(child: Child): void {
+  const children = readJSON<Record<string, Child>>(KEY, {});
+  writeJSON(KEY, { ...children, [child.id]: child });
+}
 
-  if (error) {
-    throw error;
-  }
-
+export async function createChild(data: CreateChildData): Promise<Child> {
+  const child: Child = {
+    id: newId(),
+    name: data.name.trim(),
+    interest_tag: data.interest_tag,
+    created_at: new Date().toISOString(),
+  };
+  saveChild(child);
   return child;
 }
 
-export async function getChild(id: string) {
-  const { data, error } = await supabase
-    .from("children")
-    .select("*")
-    .eq("id", id)
-    .single();
-
-  if (error) throw error;
-
-  return data;
-}
-
-export async function updateChild(
-  id: string,
-  values: Partial<CreateChildData>,
-) {
-  const { data, error } = await supabase
-    .from("children")
-    .update(values)
-    .eq("id", id)
-    .select()
-    .single();
-
-  if (error) throw error;
-
-  return data;
-}
-
-export async function deleteChild(id: string) {
-  const { error } = await supabase.from("children").delete().eq("id", id);
-
-  if (error) throw error;
+export async function getChild(id: string): Promise<Child | null> {
+  return readJSON<Record<string, Child>>(KEY, {})[id] ?? null;
 }

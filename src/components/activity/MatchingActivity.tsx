@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
 import { ImageOption } from "@/components/activity/ImageOption";
 
@@ -7,6 +9,9 @@ interface MatchingActivityProps {
 }
 
 export function MatchingActivity({ item, onAnswer }: MatchingActivityProps) {
+  // The datasets list the correct picture first, so mix the choices up.
+  const [options] = useState(() => shuffle(item.options));
+
   return (
     <div className="flex flex-col items-center gap-8 flex-1 justify-center">
       <p className="text-2xl text-center">{item.prompt_np}</p>
@@ -18,7 +23,7 @@ export function MatchingActivity({ item, onAnswer }: MatchingActivityProps) {
       />
 
       <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
-        {item.options.map((option) => (
+        {options.map((option) => (
           <ImageOption
             key={option}
             imageName={option}

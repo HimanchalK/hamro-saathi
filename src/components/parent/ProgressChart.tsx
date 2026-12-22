@@ -12,7 +12,7 @@ interface ProgressChartProps {
 }
 
 function dayLabel(iso: string): string {
-  const d = new Date(iso);
+  const d = new Date(`${iso}T00:00`); // local midnight, not UTC
   const daysNp = ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि"];
   const daysEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const i = d.getDay();

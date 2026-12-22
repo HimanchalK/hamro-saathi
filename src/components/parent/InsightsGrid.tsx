@@ -5,12 +5,10 @@
 
 import { RecentLessons } from "./RecentLessons";
 import { InsightTile } from "./InsightTile";
-import { ProgressChart } from "./ProgressChart";
-import type { InsightSummary, WeeklyActivityPoint } from "@/types/parent";
+import type { InsightSummary } from "@/types/parent";
 
 interface InsightsGridProps {
   summary: InsightSummary;
-  weekly: readonly WeeklyActivityPoint[];
   className?: string;
 }
 
@@ -22,22 +20,21 @@ const ACTIVITY_LABEL: Record<string, string> = {
 
 export function InsightsGrid({
   summary,
-  weekly,
   className,
 }: InsightsGridProps) {
   return (
-    <div className={"grid gap-4 sm:grid-cols-2 lg:grid-cols-3 " + (className ?? "")}>
+    <div className={"grid gap-4 sm:grid-cols-2 " + (className ?? "")}>
       <InsightTile
-        label="Most Played Theme · धेरै खेलिएको थीम"
-        value={summary.mostPlayedTheme ?? "—"}
-      />
-      <InsightTile
-        label="Weekly Progress · साप्ताहिक प्रगति"
-        value={`${summary.weeklyProgress}%`}
+        label="Active Days This Week · यो हप्ता सक्रिय दिन"
+        value={`${summary.activeDays}/7`}
       />
       <InsightTile
         label="Average Accuracy · औसत शुद्धता"
-        value={`${Math.round(summary.averageAccuracy * 100)}%`}
+        value={
+          summary.averageAccuracy === null
+            ? "—"
+            : `${Math.round(summary.averageAccuracy * 100)}%`
+        }
       />
       <InsightTile
         label="Time Learning · सिकेको समय"
@@ -51,8 +48,7 @@ export function InsightsGrid({
             : "—"
         }
       />
-      <ProgressChart points={weekly} />
-      <RecentLessons lessons={summary.recentSessions} className="sm:col-span-2 lg:col-span-3" />
+      <RecentLessons lessons={summary.recentSessions} className="sm:col-span-2" />
     </div>
   );
 }

@@ -5,6 +5,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { DemoButton } from "@/components/landing/DemoButton";
 import { Sparkles } from "lucide-react";
 
 export function CTA() {
@@ -24,16 +25,17 @@ export function CTA() {
           A calm, supportive space for your child to learn and grow. Start
           exploring today — at your own pace.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-3">
           <Link href="/onboarding" prefetch>
             <Button size="lg" className="gap-2" aria-label="Start learning">
               <Sparkles className="h-5 w-5" />
               Start Learning
             </Button>
           </Link>
+          <DemoButton />
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          No credit card required · Free demo available
+          No sign-up required
         </p>
       </div>
     </section>

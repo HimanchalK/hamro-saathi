@@ -10,11 +10,16 @@ import { StarBurst } from "@/components/reward/StarBurst";
 interface CompletionScreenProps {
   score: number;
   total: number;
+  perfect: boolean; // every answer was right on the first try
   onContinue: () => void;
 }
 
-export function CompletionScreen({ score, total, onContinue }: CompletionScreenProps) {
-  const perfect = total > 0 && score === total;
+export function CompletionScreen({
+  score,
+  total,
+  perfect,
+  onContinue,
+}: CompletionScreenProps) {
   const [dismissed, setDismissed] = useState(false);
 
   if (perfect && !dismissed) {

@@ -1,7 +1,5 @@
 // types/achievement.ts
 // Responsibility: shared types for the achievement system.
-// `AchievementProgressRow` mirrors a future Supabase `achievement_progress`
-// table assumed by details.md Phase 10.
 
 export type AchievementId =
   | "first_lesson"
@@ -22,10 +20,7 @@ export interface Achievement {
 }
 
 export interface AchievementProgressRow {
-  readonly id: string;
-  readonly child_id: string;
   readonly achievement_id: AchievementId;
   readonly progress: number;
   readonly status: AchievementStatus;
-  readonly updated_at: string;
 }

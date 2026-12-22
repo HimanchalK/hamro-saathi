@@ -9,7 +9,7 @@ export type ActivityType = "matching" | "counting" | "sequencing";
 export type ProgressStatus = "locked" | "current" | "completed";
 
 // -----------------------------
-// Database Models
+// Data Models
 // -----------------------------
 
 export type InterestTag = "dinosaur" | "vehicle" | "animal";
@@ -18,7 +18,6 @@ export interface Child {
   id: string;
   name: string;
   interest_tag: InterestTag;
-  parent_id: string | null;
   created_at: string;
 }
 

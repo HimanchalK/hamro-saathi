@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   DndContext,
   DragEndEvent,
@@ -11,6 +11,7 @@ import {
   arrayMove,
   horizontalListSortingStrategy,
 } from "@dnd-kit/sortable";
+import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
 import { SequenceCard } from "@/components/activity/SequenceCard";
 
@@ -19,8 +20,13 @@ interface SequencingActivityProps {
   onAnswer: (isCorrect: boolean) => void;
 }
 
-function shuffle(arr: string[]) {
-  return [...arr].sort(() => Math.random() - 0.5);
+// Never start a child on an already solved sequence.
+function scramble(correct: string[]): string[] {
+  let order = shuffle(correct);
+  while (correct.length > 1 && order.every((img, i) => img === correct[i])) {
+    order = shuffle(correct);
+  }
+  return order;
 }
 
 export function SequencingActivity({
@@ -28,12 +34,8 @@ export function SequencingActivity({
   onAnswer,
 }: SequencingActivityProps) {
   const correctOrder = item.options;
-  const [order, setOrder] = useState(() => shuffle(correctOrder));
+  const [order, setOrder] = useState(() => scramble(correctOrder));
   const sensors = useSensors(useSensor(PointerSensor));
-
-  useEffect(() => {
-    setOrder(shuffle(item.options));
-  }, [item.id]);
 
   const isCorrect = useMemo(
     () => order.every((img, i) => img === correctOrder[i]),

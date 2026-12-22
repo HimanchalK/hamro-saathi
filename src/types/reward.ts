@@ -1,7 +1,5 @@
 // types/reward.ts
 // Responsibility: shared types for the reward system.
-// Covers identifiers, reward kinds, and the persisted reward_history row shape
-// (Supabase table assumed by details.md Phase 10).
 
 export type RewardId =
   | "first_lesson"
@@ -21,11 +19,4 @@ export interface Reward {
   readonly title_np: string;
   readonly description_np: string;
   readonly icon: string;
-}
-
-export interface RewardHistoryRow {
-  readonly id: string;
-  readonly child_id: string;
-  readonly reward_id: RewardId;
-  readonly earned_at: string;
 }

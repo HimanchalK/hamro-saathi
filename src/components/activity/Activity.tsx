@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { useLesson } from "@/hooks/useLesson";
 import { useActivityEngine } from "@/hooks/useActivity";
 import { useAudio } from "@/hooks/useAudio";
-import { useAchievement } from "@/hooks/useAchievement";
-import { useAnalytics } from "@/hooks/useAnalytics";
+import { useActiveChildId } from "@/hooks/useActiveChildId";
+import { recordSession } from "@/services/analytics";
+import { recordStreakActivity } from "@/services/streak";
 import { completeLesson } from "@/services/progress";
 import { LoadingScreen } from "@/components/activity/LoadingScreen";
 import { FeedbackModal } from "@/components/activity/FeedbackModal";
@@ -16,7 +17,7 @@ import { MatchingActivity } from "@/components/activity/MatchingActivity";
 import { CountingActivity } from "@/components/activity/CountingActivity";
 import { SequencingActivity } from "./SequencingActivity";
 import { AchievementPopup } from "@/components/achievement/AchievementPopup";
-import { getAchievementById } from "@/services/achievement";
+import { getUnlockedAchievements } from "@/services/achievement";
 import type { Achievement } from "@/types/achievement";
 import { EmotionCheck } from "@/components/emotion/EmotionCheck";
 import { recordEmotion } from "@/services/emotion";
@@ -38,75 +39,63 @@ export function Activity({
     useState<Achievement | null>(null);
   const [emotionDone, setEmotionDone] = useState(skipEmotionCheck);
 
-  // const childId = useMemo(() => localStorage.getItem("childId"), []);
-  const [childId, setChildId] = useState<string | null>(null);
+  const [startedAt, setStartedAt] = useState<string | null>(null);
+  const childId = useActiveChildId();
   const [interestTag, setInterestTag] = useState<string | null | undefined>(
     undefined,
   );
 
   useEffect(() => {
-    const id = localStorage.getItem("childId");
-    setChildId(id);
-    if (id) {
-      getChild(id)
-        .then((child) => setInterestTag(child.interest_tag))
-        .catch((err) => {
-          console.error("Failed to load child interest", err);
-          setInterestTag(null);
-        });
-    } else {
-      setInterestTag(null);
+    if (childId === undefined) return; // still hydrating
+    if (childId === null) {
+      router.replace("/onboarding");
+      return;
     }
-  }, []);
+    let cancelled = false;
+    getChild(childId).then((child) => {
+      if (cancelled) return;
+      if (child) setInterestTag(child.interest_tag);
+      else router.replace("/onboarding");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [childId, router]);
 
   const { lesson, items, loading, error } = useLesson(lessonId, interestTag);
   const audio = useAudio();
-  const achievements = useAchievement(childId);
-  const analytics = useAnalytics(childId);
-
-  // Start a session once we have a child + lesson loaded.
-  useEffect(() => {
-    if (!childId || !lesson) return;
-    void analytics.startSession({ childId, lessonId });
-  }, [childId, lesson, lessonId, analytics]);
 
   const handleLessonComplete = async ({
-    score,
+    firstTry,
     total,
   }: {
-    score: number;
+    firstTry: number;
     total: number;
   }) => {
     if (!childId) return;
     setIsSaving(true);
     try {
+      const before = getUnlockedAchievements(childId);
+      const endedAt = new Date().toISOString();
+
       await completeLesson(childId, lessonId);
+      recordStreakActivity(childId);
+      recordSession(childId, {
+        lessonId,
+        startedAt: startedAt ?? endedAt,
+        endedAt,
+        firstTry,
+        total,
+      });
+
+      // Celebrate only what this lesson unlocked, not earlier achievements.
+      const unlocked = getUnlockedAchievements(childId).find(
+        (a) => !before.some((b) => b.id === a.id),
+      );
+      if (unlocked) setUnlockedAchievement(unlocked);
+
       audio.finish();
       setIsComplete(true);
-
-      // Record session end for Phase 10 analytics (best-effort, idempotent
-      // upstream because the analytics service no-ops if the table is absent).
-      void analytics.endSession({ score, total });
-
-      // Always increment "first lesson" target (idempotent upstream).
-      const firstRow = await achievements.increment(childId, "first_lesson", 1);
-      if (firstRow?.status === "unlocked") {
-        const meta = getAchievementById("first_lesson");
-        if (meta) setUnlockedAchievement(meta);
-      }
-
-      // Perfect score earns the perfect_score achievement.
-      if (total > 0 && score === total) {
-        const perfectRow = await achievements.increment(
-          childId,
-          "perfect_score",
-          1,
-        );
-        if (perfectRow?.status === "unlocked") {
-          const meta = getAchievementById("perfect_score");
-          if (meta) setUnlockedAchievement(meta);
-        }
-      }
     } catch (err) {
       console.error("Failed to complete lesson", err);
     } finally {
@@ -118,16 +107,6 @@ export function Activity({
 
   const handleAnswer = (isCorrect: boolean) => {
     engine.submitAnswer(isCorrect);
-    // Best-effort attempt logging for analytics.
-    if (childId && lesson) {
-      void analytics.recordAttempt({
-        child_id: childId,
-        lesson_id: lessonId,
-        activity_type: lesson.activity_type,
-        is_correct: isCorrect,
-        lesson_item_id: engine.currentItem?.id ?? null,
-      });
-    }
     if (isCorrect) {
       audio.success();
     } else {
@@ -156,6 +135,7 @@ export function Activity({
       <EmotionCheck
         onChoose={async (emotion) => {
           await recordEmotion(childId, emotion, lessonId);
+          setStartedAt(new Date().toISOString());
           setEmotionDone(true);
         }}
       />
@@ -168,6 +148,7 @@ export function Activity({
         <CompletionScreen
           score={engine.score}
           total={engine.totalItems}
+          perfect={engine.firstTry === engine.totalItems}
           onContinue={() => router.push("/dashboard")}
         />
         {unlockedAchievement && (
@@ -185,15 +166,27 @@ export function Activity({
       <ProgressBar current={engine.currentIndex} total={engine.totalItems} />
 
       {engine.currentItem && lesson.activity_type === "matching" && (
-        <MatchingActivity item={engine.currentItem} onAnswer={handleAnswer} />
+        <MatchingActivity
+          key={engine.currentItem.id}
+          item={engine.currentItem}
+          onAnswer={handleAnswer}
+        />
       )}
 
       {engine.currentItem && lesson.activity_type === "counting" && (
-        <CountingActivity item={engine.currentItem} onAnswer={handleAnswer} />
+        <CountingActivity
+          key={engine.currentItem.id}
+          item={engine.currentItem}
+          onAnswer={handleAnswer}
+        />
       )}
 
       {engine.currentItem && lesson.activity_type === "sequencing" && (
-        <SequencingActivity item={engine.currentItem} onAnswer={handleAnswer} />
+        <SequencingActivity
+          key={engine.currentItem.id}
+          item={engine.currentItem}
+          onAnswer={handleAnswer}
+        />
       )}
 
       <FeedbackModal

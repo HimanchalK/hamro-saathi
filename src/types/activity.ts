@@ -1,9 +1,11 @@
+import type { InterestTag } from "@/types";
+
 export type ActivityType = "matching" | "counting" | "sequencing";
 
 export interface Lesson {
   id: string;
   activity_type: ActivityType;
-  interest_tag: string | null;
+  interest_tag: InterestTag | null;
   title_np: string;
   description_np: string;
   sort_order: number;

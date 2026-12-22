@@ -26,8 +26,8 @@ const statusConfig = {
   },
   completed: {
     icon: CheckCircle,
-    label: "Done",
-    className: "bg-primary/5 cursor-default",
+    label: "Done · Play again",
+    className: "cursor-pointer hover:shadow-md bg-primary/5",
     badgeVariant: "secondary" as const,
   },
 };
