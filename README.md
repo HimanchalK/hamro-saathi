@@ -2,8 +2,15 @@
 
 > **A calm, accessible, interest-based learning platform designed for autistic and neurodivergent children in Nepal.**
 
-Built for the **GMC Internal Hackathon 2026**  
-**Theme:** _Empowering Education Through Technology_
+🏆 **1st place, GMC Internal Hackathon 2026**, organised by Gomendra Multiple College, Jhapa, Nepal  
+**Theme:** _Empowering Education Through Technology_  
+**Hackathon working title:** `GMC_DeployOrDie` (this repository's original name)
+
+| Child dashboard | Matching activity |
+| --- | --- |
+| ![Child dashboard with progress, streak and the next lesson](docs/screenshots/dashboard.png) | ![Matching activity with four dinosaur pictures](docs/screenshots/matching.png) |
+| **Sequencing activity** | **Parent dashboard** |
+| ![Sequencing activity with morning routine pictures](docs/screenshots/sequencing.png) | ![Parent dashboard with weekly progress and insights](docs/screenshots/parent.png) |
 
 ---
 
@@ -105,12 +112,6 @@ Features include:
 
 ---
 
-### Playground
-
-A calm exploration space where children can freely interact with simple activities without pressure, scores, or time limits.
-
----
-
 # Parent / Caregiver Features
 
 - Child profile
@@ -118,12 +119,12 @@ A calm exploration space where children can freely interact with simple activiti
 - Completed lessons
 - Current lesson status
 - Accessibility preferences
-- Mood & streak tracking
+- Learning streak
+- Weekly activity, accuracy, strengths and areas to practise
 
 Future versions will include:
 
 - AI-generated social stories
-- Progress analytics
 - Teacher dashboard
 - Therapist recommendations
 
@@ -157,19 +158,6 @@ Every screen was designed to reduce cognitive overload.
 
 ---
 
-## Backend
-
-- Supabase
-- PostgreSQL
-
-Stores:
-
-- Children
-- Lessons
-- Learning Progress
-
----
-
 ## Activity Content
 
 Activities are powered by structured JSON datasets.
@@ -185,14 +173,14 @@ This allows:
 
 ## Storage
 
-Local Storage is used for:
+There is no backend. Everything is saved in the browser's Local Storage:
 
-- Active child session
+- Child profiles and the active child
+- Lesson progress and session history
+- Learning streak and latest mood
 - Accessibility settings
-- Mood tracking
-- Learning streak
 
-This keeps the MVP simple while supporting shared family devices.
+A child's data never leaves the device, and there is no account to create. Clearing the browser's data also clears progress.
 
 ---
 
@@ -200,7 +188,6 @@ This keeps the MVP simple while supporting shared family devices.
 
 - dnd-kit
 - Lucide Icons
-- Supabase JS
 - React Hooks
 
 ---
@@ -215,18 +202,15 @@ src
 │   │     ├── onboarding
 │   │     ├── dashboard
 │   │     ├── activity
-│   │     ├── playground
 │   │     └── settings
 │   │
-│   └── (parent)
-│         └── dashboard
+│   └── parent
 │
 ├── components
 │   ├── activity
 │   ├── dashboard
 │   ├── onboarding
 │   ├── parent
-│   ├── playground
 │   ├── settings
 │   └── ui
 │
@@ -235,6 +219,7 @@ src
 ├── services
 │
 ├── data
+│   ├── lessons.ts
 │   ├── matching.json
 │   ├── counting.json
 │   └── sequencing.json
@@ -243,18 +228,6 @@ src
 │
 └── lib
 ```
-
----
-
-# Database
-
-Supabase stores:
-
-- children
-- lessons
-- child_progress
-
-Activity content is loaded from JSON files for the MVP.
 
 ---
 
@@ -272,15 +245,7 @@ Run development server
 npm run dev
 ```
 
-Create a `.env.local`
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
-
-Then configure your Supabase project and seed the required lesson data.
+Open http://localhost:3000 and choose **Try the Demo** to explore with a sample child, or **Start Learning** to create a profile. No environment variables or database are needed.
 
 ---
 
@@ -302,7 +267,7 @@ Then configure your Supabase project and seed the required lesson data.
 
 ✅ Parent dashboard
 
-✅ Playground
+✅ Demo mode with a sample child
 
 ---
 
@@ -313,10 +278,9 @@ This project is an MVP built during a hackathon.
 Current limitations include:
 
 - Limited activity library
-- Local storage session management
+- Progress is stored per browser, with no sync or backup
 - Small content dataset
 - Basic parent analytics
-- Single-device experience
 
 The architecture is designed to scale without major redesign.
 
