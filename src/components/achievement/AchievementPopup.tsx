@@ -1,9 +1,8 @@
 // components/achievement/AchievementPopup.tsx
-// Responsibility: ephemeral popup shown the moment an achievement transitions
+// Responsibility: popup, closed by the child, shown the moment an achievement transitions
 // to "unlocked". Subtle, accessible, reduced-motion aware.
 
 import { useLanguage } from "@/i18n/useLanguage";
-import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Achievement } from "@/types/achievement";
@@ -11,22 +10,15 @@ import type { Achievement } from "@/types/achievement";
 interface AchievementPopupProps {
   achievement: Achievement;
   onClose?: () => void;
-  autoCloseMs?: number;
   className?: string;
 }
 
 export function AchievementPopup({
   achievement,
   onClose,
-  autoCloseMs = 4000,
   className,
 }: AchievementPopupProps) {
   const { language, t } = useLanguage();
-  useEffect(() => {
-    if (!onClose || autoCloseMs <= 0) return;
-    const t = setTimeout(onClose, autoCloseMs);
-    return () => clearTimeout(t);
-  }, [onClose, autoCloseMs]);
 
   return (
     <div

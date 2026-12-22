@@ -64,7 +64,7 @@ export function Confetti({ pieces = 14, className }: ConfettiProps) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 overflow-visible motion-reduce:hidden",
+        "confetti pointer-events-none absolute inset-0 overflow-visible motion-reduce:hidden",
         className,
       )}
     >

@@ -68,6 +68,7 @@ export async function getLessonItems(
         const images = s.steps.map((step) => step.image);
         return toItem(i, {
           prompt: s.prompt,
+          note: s.note,
           image_name: images[0],
           correct_answer: images.join(","),
           options: images,

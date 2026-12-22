@@ -16,6 +16,7 @@ export interface LessonItem {
   id: string;
   lesson_id: string;
   prompt: Localized;
+  note?: Localized;
   image_name: string;
   correct_answer: string;
   options: string[];

@@ -10,6 +10,7 @@ export function useAudio() {
     if (html.getAttribute("data-mute-sounds") === "on") return;
 
     const audio = new Audio(`/audio/${file}`);
+    audio.volume = 0.4; // quiet enough not to startle
     audio.play().catch(() => {
       // autoplay/policy failures shouldn't crash the app
     });

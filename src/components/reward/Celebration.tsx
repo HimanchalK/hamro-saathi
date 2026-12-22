@@ -1,9 +1,8 @@
 // components/reward/Celebration.tsx
 // Responsibility: on-screen celebration overlay shown when a child earns a
-// reward. Gentle, brief, accessible, reduced-motion aware.
+// reward. Gentle, reduced-motion aware, and stays until the child continues.
 
 import { useLanguage } from "@/i18n/useLanguage";
-import { useEffect } from "react";
 import { Star } from "lucide-react";
 import { Confetti } from "./Confetti";
 import { StarBurst } from "./StarBurst";
@@ -13,7 +12,6 @@ interface CelebrationProps {
   title: string;
   message?: string;
   onClose?: () => void;
-  autoCloseMs?: number;
   className?: string;
 }
 
@@ -21,15 +19,9 @@ export function Celebration({
   title,
   message,
   onClose,
-  autoCloseMs = 3500,
   className,
 }: CelebrationProps) {
   const { t } = useLanguage();
-  useEffect(() => {
-    if (!onClose || autoCloseMs <= 0) return;
-    const t = setTimeout(onClose, autoCloseMs);
-    return () => clearTimeout(t);
-  }, [onClose, autoCloseMs]);
 
   return (
     <div
@@ -55,7 +47,7 @@ export function Celebration({
           type="button"
           autoFocus
           onClick={onClose}
-          className="mt-6 inline-flex h-12 min-w-48 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-base font-medium text-primary-foreground transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
+          className="mt-6 inline-flex h-12 min-w-48 items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-base font-medium text-primary-foreground transition-all hover:bg-primary/95 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
         >
           <Star className="size-4" fill="currentColor" strokeWidth={1.5} />
           {t.common.continue}

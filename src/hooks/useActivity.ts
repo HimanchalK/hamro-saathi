@@ -1,20 +1,21 @@
 // useActivity.ts
 import { useState } from "react";
 import { LessonItem, FeedbackState } from "@/types/activity";
+import type { LessonPosition } from "@/services/resume";
 
 export function useActivityEngine(
   items: LessonItem[],
+  start: LessonPosition,
+  onAdvance: (position: LessonPosition) => void,
   onComplete: (result: { firstTry: number; total: number }) => void,
 ) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [score, setScore] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(start.index);
+  const [score, setScore] = useState(start.score);
   const [missed, setMissed] = useState(false);
-  const [firstTry, setFirstTry] = useState(0);
+  const [firstTry, setFirstTry] = useState(start.firstTry);
   const [feedback, setFeedback] = useState<FeedbackState>("idle");
 
-  const currentItem = items[currentIndex];
   const totalItems = items.length;
-  const isLastItem = currentIndex === totalItems - 1;
 
   function submitAnswer(isCorrect: boolean) {
     if (isCorrect) {
@@ -37,15 +38,16 @@ export function useActivityEngine(
 
     setFeedback("idle");
     setMissed(false);
-    if (isLastItem) {
+    if (currentIndex === totalItems - 1) {
       onComplete({ firstTry, total: totalItems });
     } else {
-      setCurrentIndex((i) => i + 1);
+      setCurrentIndex(currentIndex + 1);
+      onAdvance({ index: currentIndex + 1, score, firstTry });
     }
   }
 
   return {
-    currentItem,
+    currentItem: items[currentIndex],
     currentIndex,
     totalItems,
     score,

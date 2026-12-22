@@ -93,6 +93,8 @@ Instead of punishment:
 - no timers
 - no negative scoring
 - calm retry prompts
+- optional hints
+- take a break at any time and resume at the same question
 - encouraging audio feedback
 
 Children are encouraged to learn at their own pace.
@@ -133,9 +135,8 @@ Features include:
 
 Future versions will include:
 
-- AI-generated social stories
+- Social stories, reviewed by people
 - Teacher dashboard
-- Therapist recommendations
 
 ---
 
@@ -189,7 +190,7 @@ There is no backend. Everything is saved in the browser's Local Storage:
 - Learning streak and latest mood
 - Accessibility settings
 
-A child's data never leaves the device, and there is no account to create. Clearing the browser's data also clears progress.
+A child's data never leaves the device, and there is no account to create. Parents can delete everything from the parent dashboard. Clearing the browser's data also clears progress.
 
 ---
 
@@ -261,6 +262,18 @@ Open http://localhost:3000 and choose **Try the Demo** to explore with a sample 
 
 ---
 
+# Contributing
+
+Every change follows the project rules in [.claude/skills/hamro-saathi/SKILL.md](.claude/skills/hamro-saathi/SKILL.md): the child stays in control, feedback never shames, and data never leaves the device.
+
+```bash
+npm run check:guidelines
+```
+
+This runs automatically before every build and fails it if a rule it can check is broken.
+
+---
+
 # Current MVP
 
 ✅ Interest-based onboarding
@@ -302,8 +315,8 @@ The architecture is designed to scale without major redesign.
 
 # Future Roadmap
 
-- AI-personalised learning paths
-- AI-generated social stories
+- Gradual, rule-based difficulty levels
+- Human-reviewed social stories
 - Teacher dashboard
 - Therapist dashboard
 - Offline learning support

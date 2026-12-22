@@ -176,13 +176,26 @@ html[data-large-text="on"] {
 html[data-large-text="on"] h1 { font-size: 1.15em; }
 html[data-large-text="on"] h2 { font-size: 1.1em; }
 
-html[data-reduce-motion="on"] *,
-html[data-reduce-motion="on"] *::before,
-html[data-reduce-motion="on"] *::after {
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *,
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *::before,
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *::after {
   animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
-  scroll-behavior: auto !important;
+}
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) { scroll-behavior: auto; }
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .confetti { display: none; }
+
+/* The device's own setting counts too, whatever is chosen in the app. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
 }
 
 html[data-high-contrast="on"] {

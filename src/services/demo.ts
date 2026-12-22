@@ -3,11 +3,13 @@
 // onboarding. Every start creates a fresh copy in the visitor's own browser,
 // and leaving returns to whichever profile was active before.
 
+import { LESSONS } from "@/data/lessons";
 import { daysAgo, localDay } from "@/lib/date";
 import { readJSON, removeKey, writeJSON } from "@/lib/storage";
 import { saveSessions } from "@/services/analytics";
 import { saveChild } from "@/services/children";
 import { saveCompletions } from "@/services/progress";
+import { clearPosition } from "@/services/resume";
 import { getActiveChildId, setActiveChildId } from "@/services/session";
 import { saveStreak } from "@/services/streak";
 
@@ -45,6 +47,7 @@ export function startDemo(): void {
   });
   saveCompletions(DEMO_CHILD_ID, { matching: sessions[0].endedAt });
   saveSessions(DEMO_CHILD_ID, sessions);
+  LESSONS.forEach((lesson) => clearPosition(DEMO_CHILD_ID, lesson.id));
   // Two days so far: finishing one lesson today unlocks the 3-day streak.
   saveStreak(DEMO_CHILD_ID, {
     lastActiveDate: localDay(daysAgo(1)),

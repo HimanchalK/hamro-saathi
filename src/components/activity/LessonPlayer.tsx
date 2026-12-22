@@ -1,0 +1,154 @@
+// components/activity/LessonPlayer.tsx
+// Responsibility: run one lesson from its first (or resumed) question to the
+// completion screen, and save the result. Nothing here moves on by itself.
+
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AchievementPopup } from "@/components/achievement/AchievementPopup";
+import { CompletionScreen } from "@/components/activity/CompletionScreen";
+import { CountingActivity } from "@/components/activity/CountingActivity";
+import { FeedbackModal } from "@/components/activity/FeedbackModal";
+import { MatchingActivity } from "@/components/activity/MatchingActivity";
+import { ProgressBar } from "@/components/activity/ProgressBar";
+import { SequencingActivity } from "@/components/activity/SequencingActivity";
+import { TakeBreakLink } from "@/components/activity/TakeBreakLink";
+import { useActivityEngine } from "@/hooks/useActivity";
+import { useAudio } from "@/hooks/useAudio";
+import { getUnlockedAchievements } from "@/services/achievement";
+import { recordSession } from "@/services/analytics";
+import { completeLesson } from "@/services/progress";
+import { clearPosition, getPosition, savePosition } from "@/services/resume";
+import { recordStreakActivity } from "@/services/streak";
+import type { Achievement } from "@/types/achievement";
+import type { Lesson, LessonItem } from "@/types/activity";
+
+interface LessonPlayerProps {
+  childId: string;
+  lesson: Lesson;
+  items: LessonItem[];
+}
+
+export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
+  const router = useRouter();
+  const audio = useAudio();
+  const [startedAt] = useState(() => new Date().toISOString());
+  const [start] = useState(() => getPosition(childId, lesson.id, items.length));
+  const [isComplete, setIsComplete] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [unlockedAchievement, setUnlockedAchievement] =
+    useState<Achievement | null>(null);
+
+  const handleComplete = async (result: {
+    firstTry: number;
+    total: number;
+  }) => {
+    setIsSaving(true);
+    try {
+      const before = getUnlockedAchievements(childId);
+
+      await completeLesson(childId, lesson.id);
+      clearPosition(childId, lesson.id);
+      recordStreakActivity(childId);
+      recordSession(childId, {
+        lessonId: lesson.id,
+        startedAt,
+        endedAt: new Date().toISOString(),
+        ...result,
+      });
+
+      // Celebrate only what this lesson unlocked, not earlier achievements.
+      const unlocked = getUnlockedAchievements(childId).find(
+        (a) => !before.some((b) => b.id === a.id),
+      );
+      if (unlocked) setUnlockedAchievement(unlocked);
+
+      audio.finish();
+      setIsComplete(true);
+    } catch (err) {
+      console.error("Failed to complete lesson", err);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const engine = useActivityEngine(
+    items,
+    start,
+    (position) => savePosition(childId, lesson.id, position),
+    handleComplete,
+  );
+
+  const handleAnswer = (isCorrect: boolean) => {
+    engine.submitAnswer(isCorrect);
+    if (isCorrect) {
+      audio.success();
+    } else {
+      audio.retry();
+    }
+  };
+
+  // After each answer (and when the lesson opens) the focused button is gone,
+  // so move focus to the activity, which announces the current question.
+  const activityRef = useRef<HTMLElement>(null);
+  const isAnswering = engine.feedback === "idle";
+  useEffect(() => {
+    if (isAnswering) activityRef.current?.focus();
+  }, [isAnswering]);
+
+  if (isComplete) {
+    return (
+      <>
+        <CompletionScreen
+          score={engine.score}
+          total={engine.totalItems}
+          perfect={engine.firstTry === engine.totalItems}
+          onContinue={() => router.push("/dashboard")}
+        />
+        {unlockedAchievement && (
+          <AchievementPopup
+            achievement={unlockedAchievement}
+            onClose={() => setUnlockedAchievement(null)}
+          />
+        )}
+      </>
+    );
+  }
+
+  const Question = {
+    matching: MatchingActivity,
+    counting: CountingActivity,
+    sequencing: SequencingActivity,
+  }[lesson.activity_type];
+
+  return (
+    <>
+      <main
+        ref={activityRef}
+        tabIndex={-1}
+        aria-labelledby="activity-prompt"
+        inert={!isAnswering}
+        className="flex flex-col min-h-screen p-4 outline-none"
+      >
+        <div className="mb-6 flex items-center gap-4">
+          <ProgressBar
+            current={engine.currentIndex}
+            total={engine.totalItems}
+          />
+          <TakeBreakLink />
+        </div>
+
+        <Question
+          key={engine.currentItem.id}
+          item={engine.currentItem}
+          onAnswer={handleAnswer}
+        />
+      </main>
+
+      <FeedbackModal
+        state={engine.feedback}
+        onContinue={engine.nextQuestion}
+        isSaving={isSaving}
+      />
+    </>
+  );
+}

@@ -1,5 +1,5 @@
 // components/emotion/EmotionCheck.tsx
-// Responsibility: pre-learning prompt that asks the child how they feel.
+// Responsibility: optional question about how the child feels. Skippable.
 // Big, gentle tap targets (>=48px), reduced-motion aware, and screen-reader
 // friendly. Calls back with the chosen emotion.
 
@@ -10,6 +10,7 @@ import type { Emotion } from "@/types/emotion";
 
 interface EmotionCheckProps {
   onChoose: (emotion: Emotion) => void;
+  onSkip: () => void;
   className?: string;
 }
 
@@ -21,28 +22,13 @@ const OPTIONS: readonly Option[] = [
   { id: "sad", emoji: "🙁" },
 ];
 
-export function EmotionCheck({ onChoose, className }: EmotionCheckProps) {
+export function EmotionCheck({
+  onChoose,
+  onSkip,
+  className,
+}: EmotionCheckProps) {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<Emotion | null>(null);
-  const [submitted, setSubmitted] = useState(false);
-
-  if (submitted) {
-    return (
-      <div
-        className={cn(
-          "flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center",
-          className,
-        )}
-        role="status"
-        aria-live="polite"
-      >
-        <p className="text-3xl motion-reduce:animate-none">🙏</p>
-        <p className="text-lg text-muted-foreground">
-          {t.activity.moodThanks}
-        </p>
-      </div>
-    );
-  }
 
   return (
     <main
@@ -84,18 +70,26 @@ export function EmotionCheck({ onChoose, className }: EmotionCheckProps) {
         })}
       </div>
 
-      <button
-        type="button"
-        disabled={!selected}
-        onClick={() => {
-          if (!selected) return;
-          onChoose(selected);
-          setSubmitted(true);
-        }}
-        className="h-14 min-w-56 rounded-2xl bg-primary px-6 text-lg font-medium text-primary-foreground transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px disabled:opacity-50"
-      >
-        {t.common.continue}
-      </button>
+      <div className="flex flex-col items-center gap-3">
+        <button
+          type="button"
+          disabled={!selected}
+          onClick={() => {
+            if (!selected) return;
+            onChoose(selected);
+          }}
+          className="h-14 min-w-56 rounded-2xl bg-primary px-6 text-lg font-medium text-primary-foreground transition-all hover:bg-primary/95 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px disabled:opacity-50"
+        >
+          {t.common.continue}
+        </button>
+        <button
+          type="button"
+          onClick={onSkip}
+          className="h-12 min-w-56 rounded-2xl px-6 text-base text-foreground underline underline-offset-4 transition-all hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30"
+        >
+          {t.activity.skip}
+        </button>
+      </div>
     </main>
   );
 }

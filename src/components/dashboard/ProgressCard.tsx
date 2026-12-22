@@ -42,7 +42,7 @@ export function ProgressCard({ completed, total, className }: ProgressCardProps)
           aria-label={t.dashboard.progress}
           className="h-2.5 rounded-full" />
 
-        <p className="text-sm text-muted-foreground italic">
+        <p className="text-sm text-muted-foreground">
           {getEncouragement()}
         </p>
       </CardContent>

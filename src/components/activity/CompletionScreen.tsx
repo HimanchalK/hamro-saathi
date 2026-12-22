@@ -30,7 +30,6 @@ export function CompletionScreen({
         title={t.activity.perfect}
         message={t.activity.perfectBody}
         onClose={() => setDismissed(true)}
-        autoCloseMs={4000}
       />
     );
   }
@@ -48,7 +47,7 @@ export function CompletionScreen({
         type="button"
         autoFocus
         onClick={onContinue}
-        className="h-14 w-full max-w-sm rounded-2xl bg-primary px-5 text-lg text-primary-foreground transition-all hover:bg-primary/90 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
+        className="h-14 w-full max-w-sm rounded-2xl bg-primary px-5 text-lg text-primary-foreground transition-all hover:bg-primary/95 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
       >
         {t.activity.toDashboard}
       </button>

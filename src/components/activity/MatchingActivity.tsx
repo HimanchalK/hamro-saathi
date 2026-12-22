@@ -2,6 +2,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
 import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
+import { Hint } from "@/components/activity/Hint";
 import { ImageOption } from "@/components/activity/ImageOption";
 
 interface MatchingActivityProps {
@@ -10,8 +11,9 @@ interface MatchingActivityProps {
 }
 
 export function MatchingActivity({ item, onAnswer }: MatchingActivityProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   // The datasets list the correct picture first, so mix the choices up.
+  const [hinted, setHinted] = useState(false);
   const [options] = useState(() => shuffle(item.options));
 
   return (
@@ -32,10 +34,20 @@ export function MatchingActivity({ item, onAnswer }: MatchingActivityProps) {
             key={option}
             imageName={option}
             label={item.labels[option][language]}
+            hinted={hinted && option === item.correct_answer}
             onSelect={() => onAnswer(option === item.correct_answer)}
           />
         ))}
       </div>
+
+      <Hint
+        text={
+          hinted
+            ? t.activity.matchHint(item.labels[item.correct_answer][language])
+            : null
+        }
+        onAsk={() => setHinted(true)}
+      />
     </div>
   );
 }

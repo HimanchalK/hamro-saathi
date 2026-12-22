@@ -42,7 +42,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     id: "perfect_score",
     title: { ne: "उत्कृष्ट अंक", en: "Perfect Score" },
-    description: { ne: "कुनै गल्ती बिना पाठ सकाउनुहोस्", en: "Finish a lesson without a mistake" },
+    description: { ne: "सबै उत्तर पहिलो पटकमै मिलाउनुहोस्", en: "Find every answer on the first try" },
     icon: "sparkles",
     goal: 1,
     kind: "perfect_score",

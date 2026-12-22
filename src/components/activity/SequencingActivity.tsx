@@ -23,6 +23,7 @@ import {
 import { useLanguage } from "@/i18n/useLanguage";
 import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
+import { Hint } from "@/components/activity/Hint";
 import { SequenceCard } from "@/components/activity/SequenceCard";
 
 interface SequencingActivityProps {
@@ -47,6 +48,7 @@ export function SequencingActivity({
   const [order, setOrder] = useState(() => scramble(item.options));
   const [selected, setSelected] = useState<string | null>(null);
   const [status, setStatus] = useState("");
+  const [hint, setHint] = useState<string | null>(null);
 
   const sensors = useSensors(
     // A small movement is needed before dragging, so taps still count as taps.
@@ -60,6 +62,7 @@ export function SequencingActivity({
   const position = (id: UniqueIdentifier) => order.indexOf(String(id)) + 1;
 
   function move(from: string, to: string) {
+    setHint(null); // it may no longer match the new order
     setOrder((current) =>
       arrayMove(current, current.indexOf(from), current.indexOf(to)),
     );
@@ -88,6 +91,16 @@ export function SequencingActivity({
     setSelected(null);
   }
 
+  // Names the picture for the first place that is not filled correctly yet.
+  function showHint() {
+    const place = item.options.findIndex((image, i) => image !== order[i]);
+    setHint(
+      place === -1
+        ? t.activity.sequenceHintReady
+        : t.activity.sequenceHintStep(place + 1, name(item.options[place])),
+    );
+  }
+
   const announcements: Announcements = {
     onDragStart: ({ active }) =>
       t.activity.sequencePicked(name(active.id), position(active.id), order.length),
@@ -109,8 +122,13 @@ export function SequencingActivity({
           {item.prompt[language]}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {t.activity.sequenceHint}
+          {t.activity.sequenceHelp}
         </p>
+        {item.note ? (
+          <p className="text-sm text-muted-foreground">
+            {item.note[language]}
+          </p>
+        ) : null}
       </div>
 
       <DndContext
@@ -143,6 +161,8 @@ export function SequencingActivity({
       <p role="status" className="sr-only">
         {status}
       </p>
+
+      <Hint text={hint} onAsk={showHint} />
 
       <button
         type="button"

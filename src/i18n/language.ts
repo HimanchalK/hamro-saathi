@@ -38,5 +38,5 @@ export function subscribeToLanguage(notify: () => void): () => void {
 export const LANGUAGE_SCRIPT = `(function(){
   var h=document.documentElement,l=new URLSearchParams(location.search).get("lang"),ok=l==="ne"||l==="en";
   try{if(ok)localStorage.setItem("${STORAGE_KEY}",l);else l=localStorage.getItem("${STORAGE_KEY}")}catch(e){}
-  if(l==="en"){h.lang="en";h.setAttribute("data-language-pending","");setTimeout(function(){h.removeAttribute("data-language-pending")},3000)}
+  if(l==="en"){h.lang="en";h.setAttribute("data-language-pending","");/* guidelines-allow: safety net that only reveals the page */setTimeout(function(){h.removeAttribute("data-language-pending")},3000)}
 })()`;

@@ -14,7 +14,7 @@ export function ProgressBar({ current, total }: ProgressBarProps) {
     <div
       role="img"
       aria-label={t.activity.questionProgress(current + 1, total)}
-      className="w-full h-3 rounded-full bg-muted mb-6">
+      className="w-full h-3 rounded-full bg-muted">
       <div
         className="h-full rounded-full bg-primary transition-all"
         style={{ width: `${percent}%` }}

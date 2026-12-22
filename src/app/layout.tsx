@@ -20,13 +20,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Hamro Saathi (हाम्रो साथी) — A Gentle Learning Companion",
   description:
-    "An autism-friendly e-learning platform designed for children with Autism Spectrum Disorder. Calm, interest-based activities with a parent dashboard for progress tracking.",
+    "A calm, Nepali-first learning app for autistic and neurodivergent children. Interest-based matching, counting and sequencing activities, with a parent dashboard.",
   keywords: [
     "autism learning",
     "e-learning",
     "neurodiversity",
     "children education",
-    "ASD",
     "special education",
     "calm learning",
   ],

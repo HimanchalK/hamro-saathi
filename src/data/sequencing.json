@@ -83,6 +83,10 @@
       "ne": "बिहानको काम मिलाउनुहोस्",
       "en": "Put the morning routine in order"
     },
+    "note": {
+      "ne": "यो एउटा तरिका हो। तपाईंको घरमा क्रम फरक हुन सक्छ।",
+      "en": "This is one way. The order at your home may be different."
+    },
     "steps": [
       {
         "image": "sequence/sequence1/sequence1.png",
