@@ -4,10 +4,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AchievementPopup } from "@/components/achievement/AchievementPopup";
 import { CompletionScreen } from "@/components/activity/CompletionScreen";
 import { CountingActivity } from "@/components/activity/CountingActivity";
 import { FeedbackModal } from "@/components/activity/FeedbackModal";
+import { LevelOffer } from "@/components/activity/LevelOffer";
 import { MatchingActivity } from "@/components/activity/MatchingActivity";
 import { ProgressBar } from "@/components/activity/ProgressBar";
 import { SequencingActivity } from "@/components/activity/SequencingActivity";
@@ -16,24 +16,34 @@ import { useActivityEngine } from "@/hooks/useActivity";
 import { useAudio } from "@/hooks/useAudio";
 import { getUnlockedAchievements } from "@/services/achievement";
 import { recordSession } from "@/services/analytics";
+import { getLevelOffer, setLevel } from "@/services/level";
 import { completeLesson } from "@/services/progress";
 import { clearPosition, getPosition, savePosition } from "@/services/resume";
 import { recordStreakActivity } from "@/services/streak";
 import type { Achievement } from "@/types/achievement";
-import type { Lesson, LessonItem } from "@/types/activity";
+import type { Lesson, LessonItem, Level } from "@/types/activity";
 
 interface LessonPlayerProps {
   childId: string;
   lesson: Lesson;
+  level: Level;
   items: LessonItem[];
 }
 
-export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
+export function LessonPlayer({
+  childId,
+  lesson,
+  level,
+  items,
+}: LessonPlayerProps) {
   const router = useRouter();
   const audio = useAudio();
   const [startedAt] = useState(() => new Date().toISOString());
-  const [start] = useState(() => getPosition(childId, lesson.id, items.length));
+  const [start] = useState(() =>
+    getPosition(childId, lesson.id, level, items.length),
+  );
   const [isComplete, setIsComplete] = useState(false);
+  const [offeredLevel, setOfferedLevel] = useState<Level | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [unlockedAchievement, setUnlockedAchievement] =
     useState<Achievement | null>(null);
@@ -47,7 +57,7 @@ export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
       const before = getUnlockedAchievements(childId);
 
       await completeLesson(childId, lesson.id);
-      clearPosition(childId, lesson.id);
+      clearPosition(childId, lesson.id, level);
       recordStreakActivity(childId);
       recordSession(childId, {
         lessonId: lesson.id,
@@ -55,6 +65,14 @@ export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
         endedAt: new Date().toISOString(),
         ...result,
       });
+
+      const offer = getLevelOffer(childId, lesson.id);
+      if (offer) {
+        // Asking starts the count again, so a child who ignores the question
+        // is not asked after every lesson.
+        setLevel(childId, lesson.id, level);
+        setOfferedLevel(offer);
+      }
 
       // Celebrate only what this lesson unlocked, not earlier achievements.
       const unlocked = getUnlockedAchievements(childId).find(
@@ -74,7 +92,7 @@ export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
   const engine = useActivityEngine(
     items,
     start,
-    (position) => savePosition(childId, lesson.id, position),
+    (position) => savePosition(childId, lesson.id, level, position),
     handleComplete,
   );
 
@@ -97,20 +115,23 @@ export function LessonPlayer({ childId, lesson, items }: LessonPlayerProps) {
 
   if (isComplete) {
     return (
-      <>
-        <CompletionScreen
-          score={engine.score}
-          total={engine.totalItems}
-          perfect={engine.firstTry === engine.totalItems}
-          onContinue={() => router.push("/dashboard")}
-        />
-        {unlockedAchievement && (
-          <AchievementPopup
-            achievement={unlockedAchievement}
-            onClose={() => setUnlockedAchievement(null)}
-          />
-        )}
-      </>
+      <CompletionScreen
+        score={engine.score}
+        total={engine.totalItems}
+        perfect={engine.firstTry === engine.totalItems}
+        achievement={unlockedAchievement}
+        question={
+          offeredLevel ? (
+            <LevelOffer
+              activity={lesson.activity_type}
+              current={level}
+              offered={offeredLevel}
+              onAccept={() => setLevel(childId, lesson.id, offeredLevel)}
+            />
+          ) : null
+        }
+        onContinue={() => router.push("/dashboard")}
+      />
     );
   }
 

@@ -4,6 +4,10 @@
       "ne": "दाँत माझ्ने क्रम मिलाउनुहोस्",
       "en": "Put brushing teeth in order"
     },
+    "levels": {
+      "1": [1, 2, 3],
+      "2": [0, 1, 2, 3]
+    },
     "steps": [
       {
         "image": "sequence/sequence4/sequence17.png",
@@ -39,6 +43,10 @@
     "prompt": {
       "ne": "हात धुने क्रम मिलाउनुहोस्",
       "en": "Put washing hands in order"
+    },
+    "levels": {
+      "1": [2, 3, 4],
+      "3": [0, 1, 2, 3, 4]
     },
     "steps": [
       {
@@ -87,6 +95,11 @@
       "ne": "यो एउटा तरिका हो। तपाईंको घरमा क्रम फरक हुन सक्छ।",
       "en": "This is one way. The order at your home may be different."
     },
+    "levels": {
+      "1": [0, 1, 4],
+      "2": [0, 1, 3, 4],
+      "3": [0, 1, 2, 3, 4]
+    },
     "steps": [
       {
         "image": "sequence/sequence1/sequence1.png",
@@ -129,6 +142,10 @@
     "prompt": {
       "ne": "बिरुवा बढ्ने क्रम मिलाउनुहोस्",
       "en": "Put the growing plant in order"
+    },
+    "levels": {
+      "2": [0, 1, 2, 4],
+      "3": [0, 1, 2, 3, 4, 5]
     },
     "steps": [
       {

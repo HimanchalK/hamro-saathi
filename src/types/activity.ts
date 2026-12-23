@@ -3,6 +3,10 @@ import type { InterestTag } from "@/types";
 
 export type ActivityType = "matching" | "counting" | "sequencing";
 
+// 1: starting, 2: practising, 3: exploring. Describes the activity, not the child.
+export const LEVELS = [1, 2, 3] as const;
+export type Level = (typeof LEVELS)[number];
+
 export interface Lesson {
   id: string;
   activity_type: ActivityType;

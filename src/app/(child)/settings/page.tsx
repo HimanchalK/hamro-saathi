@@ -1,5 +1,5 @@
 // app/(child)/settings/page.tsx
-// Responsibility: dedicated route for the child's accessibility settings.
+// Responsibility: dedicated route for the child's accessibility and activity settings.
 // Reachable from the dashboard via a settings link. Includes a back button
 // so a child can always return to the previous screen.
 
@@ -10,10 +10,13 @@ import { useRouter } from "next/navigation";
 import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { ArrowLeft } from "lucide-react";
 import { AccessibilitySettings } from "@/components/settings/AccessibilitySettings";
+import { LevelSettings } from "@/components/settings/LevelSettings";
+import { useActiveChildId } from "@/hooks/useActiveChildId";
 
 export default function SettingsPage() {
   const { t } = useLanguage();
   const router = useRouter();
+  const childId = useActiveChildId();
 
   function handleBack() {
     // Prefer native history when available so we return exactly where
@@ -40,6 +43,7 @@ export default function SettingsPage() {
       </div>
 
       <AccessibilitySettings />
+      {childId ? <LevelSettings key={childId} childId={childId} /> : null}
     </main>
   );
 }

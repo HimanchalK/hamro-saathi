@@ -35,6 +35,13 @@ If a request conflicts with a rule, say so, explain who it affects, and suggest 
 - Questions about the child (such as mood) are optional and skippable.
 - Hints are offered, never forced, and using one costs nothing.
 
+### Levels
+- Each activity has three levels (starting, practising, exploring), chosen separately in `src/services/level.ts`. A new child starts at the first.
+- The app asks; it never changes a level itself. It may offer one step after two finished lessons, never after a single answer and never because a child stopped.
+- An offer sounds the same in both directions. Say what will be different ("Choose from four pictures"), never easier, harder, up, down or ready.
+- The child or a parent can pick any level at any time, and changing it loses nothing.
+- A level describes the activity, not the child. Do not show it as a score, rank or achievement.
+
 ### Feedback
 - A correct answer gets short, sincere praise. Any other answer gets a calm invitation to try again, without the word "wrong", a red cross, lost points or a harsh sound.
 - Never compare children, comment on speed, or say something is easy.
@@ -79,7 +86,6 @@ These are wanted but do not exist, so do not describe them as features. Build on
 
 | Feature | Requirements |
 | --- | --- |
-| Difficulty levels | Rule-based and local. Look at several attempts, never one answer; never lower it because a child stopped; change one step at a time; reversible; tell the child before it changes. 1: two choices. 2: three or four choices. 3: larger counts, longer sequences. |
 | Changing interest later | A parent can change it without losing progress. |
 | Full offline use | Everything needed already runs in the browser; the pages and pictures need caching. |
 | Social stories | See [references/ai-and-stories.md](references/ai-and-stories.md). |

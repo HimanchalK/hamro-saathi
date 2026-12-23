@@ -7,7 +7,7 @@ import sequencing from "@/data/sequencing.json";
 import { PICTURES } from "@/data/pictures";
 import { messages } from "@/i18n/messages";
 import { LESSONS } from "@/data/lessons";
-import type { Lesson, LessonItem } from "@/types/activity";
+import type { Lesson, LessonItem, Level } from "@/types/activity";
 
 export async function getLessonById(lessonId: string): Promise<Lesson> {
   const lesson = LESSONS.find((l) => l.id === lessonId);
@@ -17,7 +17,8 @@ export async function getLessonById(lessonId: string): Promise<Lesson> {
 
 export async function getLessonItems(
   lessonId: string,
-  interestTag?: string | null,
+  interestTag: string | null | undefined,
+  level: Level,
 ): Promise<LessonItem[]> {
   const lesson = await getLessonById(lessonId);
   const theme = interestTag ?? "animal";
@@ -35,7 +36,7 @@ export async function getLessonItems(
   switch (lesson.activity_type) {
     case "matching":
       return matching
-        .filter((m) => m.theme === theme)
+        .filter((m) => m.theme === theme && m.levels.includes(level))
         .map((m, i) =>
           toItem(i, {
             prompt: {
@@ -44,13 +45,17 @@ export async function getLessonItems(
             },
             image_name: m.image,
             correct_answer: m.correct,
-            options: m.options,
+            // the starting level keeps one other picture to choose from
+            options:
+              level === 1
+                ? [m.correct, ...m.options.filter((o) => o !== m.correct).slice(0, 1)]
+                : m.options,
             labels: PICTURES,
           }),
         );
     case "counting":
       return counting
-        .filter((c) => c.theme === theme)
+        .filter((c) => c.theme === theme && c.level === level)
         .map((c, i) =>
           toItem(i, {
             prompt: {
@@ -64,7 +69,13 @@ export async function getLessonItems(
           }),
         );
     case "sequencing":
-      return sequencing.map((s, i) => {
+      return sequencing.flatMap((s) => {
+        // which of the steps this level uses; a level may leave a sequence out
+        const chosen = (s.levels as Partial<Record<Level, number[]>>)[level];
+        return chosen
+          ? [{ ...s, steps: chosen.map((index) => s.steps[index]) }]
+          : [];
+      }).map((s, i) => {
         const images = s.steps.map((step) => step.image);
         return toItem(i, {
           prompt: s.prompt,

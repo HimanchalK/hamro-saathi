@@ -11,6 +11,7 @@ import { WeeklyActivity } from "@/components/parent/WeeklyActivity";
 import { StrengthsCard } from "@/components/parent/StrengthsCard";
 import { NeedsPracticeCard } from "@/components/parent/NeedsPracticeCard";
 import { SavedData } from "@/components/parent/SavedData";
+import { LevelSettings } from "@/components/settings/LevelSettings";
 import { InsightsGrid } from "@/components/parent/InsightsGrid";
 import { getChild } from "@/services/children";
 import { getProgress } from "@/services/progress";
@@ -135,6 +136,8 @@ export default function ParentPage() {
         <StrengthsCard strengths={strengths} />
         <NeedsPracticeCard rows={needsPractice} />
       </div>
+
+      <LevelSettings key={child.id} childId={child.id} />
 
       {isDemo ? null : <SavedData />}
     </main>

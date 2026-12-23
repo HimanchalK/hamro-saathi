@@ -8,10 +8,12 @@ import { daysAgo, localDay } from "@/lib/date";
 import { readJSON, removeKey, writeJSON } from "@/lib/storage";
 import { saveSessions } from "@/services/analytics";
 import { saveChild } from "@/services/children";
+import { clearLevels, setLevel } from "@/services/level";
 import { saveCompletions } from "@/services/progress";
 import { clearPosition } from "@/services/resume";
 import { getActiveChildId, setActiveChildId } from "@/services/session";
 import { saveStreak } from "@/services/streak";
+import { LEVELS } from "@/types/activity";
 
 export const DEMO_CHILD_ID = "demo";
 const PREVIOUS_KEY = "hamro:before-demo";
@@ -47,7 +49,12 @@ export function startDemo(): void {
   });
   saveCompletions(DEMO_CHILD_ID, { matching: sessions[0].endedAt });
   saveSessions(DEMO_CHILD_ID, sessions);
-  LESSONS.forEach((lesson) => clearPosition(DEMO_CHILD_ID, lesson.id));
+  LESSONS.forEach((lesson) =>
+    LEVELS.forEach((level) => clearPosition(DEMO_CHILD_ID, lesson.id, level)),
+  );
+  // Finishing Matching once more shows how the app offers another level.
+  clearLevels(DEMO_CHILD_ID);
+  setLevel(DEMO_CHILD_ID, "matching", 2, sessions[0].startedAt);
   // Two days so far: finishing one lesson today unlocks the 3-day streak.
   saveStreak(DEMO_CHILD_ID, {
     lastActiveDate: localDay(daysAgo(1)),

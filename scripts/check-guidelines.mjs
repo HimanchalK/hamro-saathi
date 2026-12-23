@@ -60,6 +60,7 @@ for (const name of Object.keys(dependencies)) {
 // --- Lesson data ------------------------------------------------------------
 
 const INTERESTS = ["dinosaur", "vehicle", "animal"];
+const LEVELS = [1, 2, 3];
 const described = read("src/data/pictures.ts");
 
 function checkPicture(where, image) {
@@ -93,17 +94,31 @@ counting.forEach((item, i) => {
 });
 
 for (const [name, items] of [["matching", matching], ["counting", counting]]) {
-  const counts = INTERESTS.map((interest) => items.filter((item) => item.theme === interest).length);
-  if (Math.min(...counts) === 0 || new Set(counts).size > 1) {
-    report(`src/data/${name}.json`, `Every interest needs the same number of questions (${INTERESTS.map((t, i) => `${t}: ${counts[i]}`).join(", ")}).`);
+  for (const level of LEVELS) {
+    const counts = INTERESTS.map(
+      (interest) => items.filter((item) => item.theme === interest && (item.levels ?? [item.level]).includes(level)).length,
+    );
+    if (Math.min(...counts) === 0 || new Set(counts).size > 1) {
+      report(`src/data/${name}.json, level ${level}`, `Every interest needs the same number of questions (${INTERESTS.map((t, i) => `${t}: ${counts[i]}`).join(", ")}).`);
+    }
   }
 }
 
-json("src/data/sequencing.json").forEach((item, i) => {
+const sequencing = json("src/data/sequencing.json");
+for (const level of LEVELS) {
+  if (!sequencing.some((item) => item.levels[level])) report(`src/data/sequencing.json, level ${level}`, "No questions.");
+}
+sequencing.forEach((item, i) => {
   const where = `src/data/sequencing.json, item ${i + 1}`;
   checkText(where, item.prompt);
   if (item.note) checkText(`${where}, note`, item.note);
-  if (item.steps.length < 3 || item.steps.length > 6) report(where, "Use 3 to 6 steps.");
+  for (const [level, steps] of Object.entries(item.levels)) {
+    if (!LEVELS.includes(Number(level))) report(where, `Unknown level: ${level}`);
+    if (steps.length < 3 || steps.length > 6) report(`${where}, level ${level}`, "Use 3 to 6 steps.");
+    if (steps.some((step, n) => !item.steps[step] || (n > 0 && step <= steps[n - 1]))) {
+      report(`${where}, level ${level}`, "Steps must be existing step numbers (from 0), in order.");
+    }
+  }
   if (new Set(item.steps.map((step) => step.image)).size !== item.steps.length) report(where, "The same picture appears twice.");
   for (const step of item.steps) {
     checkText(where, step.label);

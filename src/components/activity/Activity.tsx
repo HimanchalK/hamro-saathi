@@ -16,15 +16,20 @@ import { LoadingScreen } from "@/components/activity/LoadingScreen";
 import { EmotionCheck } from "@/components/emotion/EmotionCheck";
 import { recordEmotion } from "@/services/emotion";
 import { getChild } from "@/services/children";
+import { getLevel } from "@/services/level";
+import type { Level } from "@/types/activity";
 
 export function Activity({ lessonId }: { lessonId: string }) {
   const { t } = useLanguage();
   const router = useRouter();
   const [emotionDone, setEmotionDone] = useState(false);
   const childId = useActiveChildId();
-  const [interestTag, setInterestTag] = useState<string | null | undefined>(
-    undefined,
-  );
+  // Read once on opening, so choosing another level at the end of a lesson
+  // applies to the next one and not to the screen the child is looking at.
+  const [setup, setSetup] = useState<{
+    interestTag: string | null;
+    level: Level;
+  } | null>(null);
 
   useEffect(() => {
     if (childId === undefined) return; // still hydrating
@@ -35,17 +40,27 @@ export function Activity({ lessonId }: { lessonId: string }) {
     let cancelled = false;
     getChild(childId).then((child) => {
       if (cancelled) return;
-      if (child) setInterestTag(child.interest_tag);
-      else router.replace("/onboarding");
+      if (child) {
+        setSetup({
+          interestTag: child.interest_tag,
+          level: getLevel(childId, lessonId),
+        });
+      } else {
+        router.replace("/onboarding");
+      }
     });
     return () => {
       cancelled = true;
     };
-  }, [childId, router]);
+  }, [childId, lessonId, router]);
 
-  const { lesson, items, loading, error } = useLesson(lessonId, interestTag);
+  const { lesson, items, loading, error } = useLesson(
+    lessonId,
+    setup?.interestTag,
+    setup?.level ?? 1,
+  );
 
-  if (loading || !childId) return <LoadingScreen />;
+  if (loading || !childId || !setup) return <LoadingScreen />;
   if (error || !lesson || items.length === 0) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">
@@ -71,5 +86,12 @@ export function Activity({ lessonId }: { lessonId: string }) {
     );
   }
 
-  return <LessonPlayer childId={childId} lesson={lesson} items={items} />;
+  return (
+    <LessonPlayer
+      childId={childId}
+      lesson={lesson}
+      level={setup.level}
+      items={items}
+    />
+  );
 }

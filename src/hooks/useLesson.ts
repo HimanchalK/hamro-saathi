@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { getLessonById, getLessonItems } from "@/services/lessons";
-import { Lesson, LessonItem } from "@/types/activity";
+import { Lesson, LessonItem, Level } from "@/types/activity";
 
 export function useLesson(
   lessonId: string,
+  // undefined until the active child is known
   interestTag: string | null | undefined,
+  level: Level,
 ) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [items, setItems] = useState<LessonItem[]>([]);
@@ -21,7 +23,7 @@ export function useLesson(
       try {
         const [lessonData, itemsData] = await Promise.all([
           getLessonById(lessonId),
-          getLessonItems(lessonId, interestTag),
+          getLessonItems(lessonId, interestTag, level),
         ]);
 
         if (!cancelled) {
@@ -39,7 +41,7 @@ export function useLesson(
     return () => {
       cancelled = true;
     };
-  }, [lessonId, interestTag]);
+  }, [lessonId, interestTag, level]);
 
   return { lesson, items, loading, error };
 }

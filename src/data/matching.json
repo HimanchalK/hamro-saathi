@@ -1,6 +1,10 @@
 [
   {
     "theme": "dinosaur",
+    "levels": [
+      1,
+      2
+    ],
     "image": "dinosaur/dinosaur1.png",
     "correct": "dinosaur/dinosaur1.png",
     "options": [
@@ -12,6 +16,10 @@
   },
   {
     "theme": "dinosaur",
+    "levels": [
+      1,
+      2
+    ],
     "image": "dinosaur/dinosaur2.png",
     "correct": "dinosaur/dinosaur2.png",
     "options": [
@@ -23,6 +31,10 @@
   },
   {
     "theme": "dinosaur",
+    "levels": [
+      1,
+      2
+    ],
     "image": "dinosaur/dinosaur3.png",
     "correct": "dinosaur/dinosaur3.png",
     "options": [
@@ -34,6 +46,10 @@
   },
   {
     "theme": "dinosaur",
+    "levels": [
+      1,
+      2
+    ],
     "image": "dinosaur/dinosaur4.png",
     "correct": "dinosaur/dinosaur4.png",
     "options": [
@@ -44,7 +60,67 @@
     ]
   },
   {
+    "theme": "dinosaur",
+    "levels": [
+      3
+    ],
+    "image": "dinosaur/dinosaur5.png",
+    "correct": "dinosaur/dinosaur5.png",
+    "options": [
+      "dinosaur/dinosaur5.png",
+      "dinosaur/dinosaur6.png",
+      "dinosaur/dinosaur7.png",
+      "dinosaur/dinosaur8.png"
+    ]
+  },
+  {
+    "theme": "dinosaur",
+    "levels": [
+      3
+    ],
+    "image": "dinosaur/dinosaur6.png",
+    "correct": "dinosaur/dinosaur6.png",
+    "options": [
+      "dinosaur/dinosaur6.png",
+      "dinosaur/dinosaur5.png",
+      "dinosaur/dinosaur7.png",
+      "dinosaur/dinosaur8.png"
+    ]
+  },
+  {
+    "theme": "dinosaur",
+    "levels": [
+      3
+    ],
+    "image": "dinosaur/dinosaur7.png",
+    "correct": "dinosaur/dinosaur7.png",
+    "options": [
+      "dinosaur/dinosaur7.png",
+      "dinosaur/dinosaur5.png",
+      "dinosaur/dinosaur6.png",
+      "dinosaur/dinosaur8.png"
+    ]
+  },
+  {
+    "theme": "dinosaur",
+    "levels": [
+      3
+    ],
+    "image": "dinosaur/dinosaur8.png",
+    "correct": "dinosaur/dinosaur8.png",
+    "options": [
+      "dinosaur/dinosaur8.png",
+      "dinosaur/dinosaur5.png",
+      "dinosaur/dinosaur6.png",
+      "dinosaur/dinosaur7.png"
+    ]
+  },
+  {
     "theme": "vehicle",
+    "levels": [
+      1,
+      2
+    ],
     "image": "vehicle/vehicle1.png",
     "correct": "vehicle/vehicle1.png",
     "options": [
@@ -56,6 +132,10 @@
   },
   {
     "theme": "vehicle",
+    "levels": [
+      1,
+      2
+    ],
     "image": "vehicle/vehicle2.png",
     "correct": "vehicle/vehicle2.png",
     "options": [
@@ -67,6 +147,10 @@
   },
   {
     "theme": "vehicle",
+    "levels": [
+      1,
+      2
+    ],
     "image": "vehicle/vehicle3.png",
     "correct": "vehicle/vehicle3.png",
     "options": [
@@ -78,6 +162,10 @@
   },
   {
     "theme": "vehicle",
+    "levels": [
+      1,
+      2
+    ],
     "image": "vehicle/vehicle4.png",
     "correct": "vehicle/vehicle4.png",
     "options": [
@@ -88,7 +176,67 @@
     ]
   },
   {
+    "theme": "vehicle",
+    "levels": [
+      3
+    ],
+    "image": "vehicle/vehicle5.png",
+    "correct": "vehicle/vehicle5.png",
+    "options": [
+      "vehicle/vehicle5.png",
+      "vehicle/vehicle6.png",
+      "vehicle/vehicle7.png",
+      "vehicle/vehicle8.png"
+    ]
+  },
+  {
+    "theme": "vehicle",
+    "levels": [
+      3
+    ],
+    "image": "vehicle/vehicle6.png",
+    "correct": "vehicle/vehicle6.png",
+    "options": [
+      "vehicle/vehicle6.png",
+      "vehicle/vehicle5.png",
+      "vehicle/vehicle7.png",
+      "vehicle/vehicle8.png"
+    ]
+  },
+  {
+    "theme": "vehicle",
+    "levels": [
+      3
+    ],
+    "image": "vehicle/vehicle7.png",
+    "correct": "vehicle/vehicle7.png",
+    "options": [
+      "vehicle/vehicle7.png",
+      "vehicle/vehicle5.png",
+      "vehicle/vehicle6.png",
+      "vehicle/vehicle8.png"
+    ]
+  },
+  {
+    "theme": "vehicle",
+    "levels": [
+      3
+    ],
+    "image": "vehicle/vehicle8.png",
+    "correct": "vehicle/vehicle8.png",
+    "options": [
+      "vehicle/vehicle8.png",
+      "vehicle/vehicle5.png",
+      "vehicle/vehicle6.png",
+      "vehicle/vehicle7.png"
+    ]
+  },
+  {
     "theme": "animal",
+    "levels": [
+      1,
+      2
+    ],
     "image": "animal/animal1.png",
     "correct": "animal/animal1.png",
     "options": [
@@ -100,6 +248,10 @@
   },
   {
     "theme": "animal",
+    "levels": [
+      1,
+      2
+    ],
     "image": "animal/animal2.png",
     "correct": "animal/animal2.png",
     "options": [
@@ -111,6 +263,10 @@
   },
   {
     "theme": "animal",
+    "levels": [
+      1,
+      2
+    ],
     "image": "animal/animal3.png",
     "correct": "animal/animal3.png",
     "options": [
@@ -122,6 +278,10 @@
   },
   {
     "theme": "animal",
+    "levels": [
+      1,
+      2
+    ],
     "image": "animal/animal4.png",
     "correct": "animal/animal4.png",
     "options": [
@@ -129,6 +289,62 @@
       "animal/animal1.png",
       "animal/animal2.png",
       "animal/animal3.png"
+    ]
+  },
+  {
+    "theme": "animal",
+    "levels": [
+      3
+    ],
+    "image": "animal/animal5.png",
+    "correct": "animal/animal5.png",
+    "options": [
+      "animal/animal5.png",
+      "animal/animal6.png",
+      "animal/animal7.png",
+      "animal/animal8.png"
+    ]
+  },
+  {
+    "theme": "animal",
+    "levels": [
+      3
+    ],
+    "image": "animal/animal6.png",
+    "correct": "animal/animal6.png",
+    "options": [
+      "animal/animal6.png",
+      "animal/animal5.png",
+      "animal/animal7.png",
+      "animal/animal8.png"
+    ]
+  },
+  {
+    "theme": "animal",
+    "levels": [
+      3
+    ],
+    "image": "animal/animal7.png",
+    "correct": "animal/animal7.png",
+    "options": [
+      "animal/animal7.png",
+      "animal/animal5.png",
+      "animal/animal6.png",
+      "animal/animal8.png"
+    ]
+  },
+  {
+    "theme": "animal",
+    "levels": [
+      3
+    ],
+    "image": "animal/animal8.png",
+    "correct": "animal/animal8.png",
+    "options": [
+      "animal/animal8.png",
+      "animal/animal5.png",
+      "animal/animal6.png",
+      "animal/animal7.png"
     ]
   }
 ]

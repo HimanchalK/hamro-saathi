@@ -197,11 +197,38 @@ const ne = {
     failed: "यो पाठ खोल्न सकिएन।",
     empty: "यो पाठमा अहिले कुनै प्रश्न छैन।",
   },
+  levels: {
+    title: "गतिविधि कस्तो होस्?",
+    intro: "जुनसुकै बेला बदल्न सकिन्छ। पूरा गरेका पाठ हराउँदैनन्।",
+    names: { 1: "सुरु गरौँ", 2: "अभ्यास गरौँ", 3: "खोजौँ" },
+    about: {
+      matching: {
+        1: "दुई चित्रबाट छान्ने",
+        2: "चार चित्रबाट छान्ने",
+        3: "चार नयाँ चित्रबाट छान्ने",
+      },
+      counting: {
+        1: `${n(3)} सम्म गन्ने`,
+        2: `${n(7)} सम्म गन्ने`,
+        3: `${n(10)} सम्म गन्ने`,
+      },
+      sequencing: {
+        1: `${n(3)} चित्र मिलाउने`,
+        2: `${n(4)} चित्र मिलाउने`,
+        3: `${n(5)} वा ${n(6)} चित्र मिलाउने`,
+      },
+    },
+    offerTitle: "अर्को पटक यस्तो गर्न चाहनुहुन्छ?",
+    accept: "हुन्छ, गरौँ",
+    keep: "अहिलेकै जस्तो राखौँ",
+    nextTime: "अर्को पटक",
+    changeLater: "यो सेटिङमा जुनसुकै बेला बदल्न सकिन्छ।",
+  },
   parent: {
     label: "अभिभावक ड्यासबोर्ड",
     dataTitle: "सुरक्षित जानकारी",
     dataBody:
-      "बच्चाको नाम, रुचि, पाठको प्रगति र अन्तिम पटक छानेको मुड यही ब्राउजरमा मात्र राखिन्छ। यो कतै पठाइँदैन।",
+      "बच्चाको नाम, रुचि, पाठको प्रगति, छानेको गतिविधि र अन्तिम पटक छानेको मुड यही ब्राउजरमा मात्र राखिन्छ। यो कतै पठाइँदैन।",
     dataDelete: "सुरक्षित जानकारी मेटाउनुहोस्",
     dataConfirm: "यस उपकरणमा भएका सबै बच्चाको जानकारी मेटिनेछ। यो फिर्ता ल्याउन सकिँदैन।",
     dataKeep: "नमेटाउनुहोस्",
@@ -447,11 +474,38 @@ const en: Messages = {
     failed: "This lesson could not be opened.",
     empty: "This lesson has no questions yet.",
   },
+  levels: {
+    title: "How should each activity be?",
+    intro: "You can change this at any time. Finished lessons stay finished.",
+    names: { 1: "Starting", 2: "Practising", 3: "Exploring" },
+    about: {
+      matching: {
+        1: "Choose from two pictures",
+        2: "Choose from four pictures",
+        3: "Choose from four new pictures",
+      },
+      counting: {
+        1: "Count up to 3",
+        2: "Count up to 7",
+        3: "Count up to 10",
+      },
+      sequencing: {
+        1: "Put 3 pictures in order",
+        2: "Put 4 pictures in order",
+        3: "Put 5 or 6 pictures in order",
+      },
+    },
+    offerTitle: "Would you like this next time?",
+    accept: "Yes, let's try it",
+    keep: "Keep it the same",
+    nextTime: "Next time",
+    changeLater: "You can change this in Settings at any time.",
+  },
   parent: {
     label: "Parent Dashboard",
     dataTitle: "Saved data",
     dataBody:
-      "Your child's name, interest, lesson progress and last chosen mood are kept only in this browser. They are never sent anywhere.",
+      "Your child's name, interest, lesson progress, activity choices and last chosen mood are kept only in this browser. They are never sent anywhere.",
     dataDelete: "Delete saved data",
     dataConfirm: "This erases every child's data on this device. It cannot be undone.",
     dataKeep: "Keep it",
