@@ -6,7 +6,7 @@ import { Features } from "@/components/landing/Features";
 import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { DEVELOPER, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -22,6 +22,7 @@ const STRUCTURED_DATA = {
   applicationCategory: "EducationalApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript",
+  author: { "@type": "Person", ...DEVELOPER },
   inLanguage: ["ne", "en"],
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "NPR" },

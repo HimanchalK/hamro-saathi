@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageReady } from "@/components/language/LanguageReady";
 import { DEFAULT_LANGUAGE, LANGUAGE_SCRIPT } from "@/i18n/language";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEVELOPER, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   category: "education",
+  authors: [{ name: DEVELOPER.name, url: DEVELOPER.url }],
+  creator: DEVELOPER.name,
   keywords: [
     "Hamro Saathi",
     "हाम्रो साथी",
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
     "neurodivergent children",
     "special education Nepal",
     "Nepali learning app for kids",
+    DEVELOPER.name,
   ],
   openGraph: {
     type: "website",

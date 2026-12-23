@@ -96,6 +96,7 @@ const ne = {
     },
     ctaTitle: "सुरु गर्न तयार?",
     ctaBody: "बच्चालाई सिक्न र बढ्न शान्त, साथ दिने ठाउँ। आजै आफ्नै गतिमा सुरु गर्नुहोस्।",
+    developedBy: "विकासकर्ता:",
     pictogramCredit:
       "यहाँ प्रयोग गरिएका चित्र आरागोन सरकार (स्पेन) को सम्पत्ति हुन्। सर्जियो पालाओले ARASAAC का लागि बनाएका यी चित्र क्रिएटिभ कमन्स लाइसेन्समा उपलब्ध छन्।",
   },
@@ -377,6 +378,7 @@ const en: Messages = {
     ctaTitle: "Ready to Begin?",
     ctaBody:
       "A calm, supportive space for your child to learn and grow. Start today, at your own pace.",
+    developedBy: "Developed by",
     pictogramCredit:
       "The pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for ARASAAC, which distributes them under a Creative Commons licence.",
   },

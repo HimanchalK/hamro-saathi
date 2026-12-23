@@ -362,7 +362,7 @@ Our goal is simple:
 
 # Team
 
-- **Himanchal Khatiwada**
+- **[Himanchal Khatiwada](https://himanchalk.com.np)** (developer)
 - **Sonam Prasai**
 - **Pariskrit Baral**
 
@@ -375,5 +375,7 @@ The pictographic symbols used are the property of the Government of Aragón and 
 These images (in `public/images`) are for non-commercial use only, and anything adapted from them must be shared under the same licence.
 
 ---
+
+Developed by [Himanchal Khatiwada](https://himanchalk.com.np).
 
 ## Built with ❤️ for children who deserve technology designed around them—not the other way around.

@@ -20,7 +20,7 @@ export function Hero() {
         <div className="flex flex-col gap-6 max-w-xl">
           <div className="flex flex-col gap-3">
             <Image
-              src="/logo.jpeg"
+              src="/logo.jpg"
               alt=""
               width={56}
               height={56}
@@ -83,7 +83,7 @@ export function Hero() {
           aria-hidden="true"
         >
           <Image
-            src="/logo.jpeg"
+            src="/logo.jpg"
             alt=""
             width={320}
             height={320}
