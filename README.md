@@ -2,6 +2,8 @@
 
 > **A calm, accessible, interest-based learning platform designed for autistic and neurodivergent children in Nepal.**
 
+**[Open the live app](https://hamro-saathi.vercel.app/)** · [in English](https://hamro-saathi.vercel.app/?lang=en) · choose **Try the Demo** to explore with a sample child
+
 🏆 **1st place, GMC Internal Hackathon 2026**, organised by Gomendra Multiple College, Jhapa, Nepal  
 **Theme:** _Empowering Education Through Technology_  
 **Hackathon working title:** `GMC_DeployOrDie` (this repository's original name)
@@ -83,6 +85,14 @@ Tap the object until the required number is reached.
 ### 📖 Sequencing
 
 Arrange everyday steps in the correct order: brushing teeth, washing hands, the morning routine and a growing plant. Pictures can be dragged, tapped into place, or moved with the keyboard.
+
+---
+
+### Levels the Child Chooses
+
+Each activity has three levels: *Starting*, *Practising* and *Exploring*. They change how many pictures there are to choose from, how high the counting goes and how many steps a sequence has.
+
+After two finished lessons the app may **ask** whether the child would like to try a different level next time. It never changes a level by itself, and the child or a parent can pick any level at any time in Settings or on the parent dashboard. These are simple rules that run on the device, not AI.
 
 ---
 
@@ -188,6 +198,7 @@ There is no backend. Everything is saved in the browser's Local Storage:
 - Child profiles and the active child
 - Lesson progress and session history
 - Learning streak and latest mood
+- Chosen activity levels
 - Accessibility settings
 
 A child's data never leaves the device, and there is no account to create. Parents can delete everything from the parent dashboard. Clearing the browser's data also clears progress.
@@ -288,6 +299,8 @@ This runs automatically before every build and fails it if a rule it can check i
 
 ✅ Sequencing activities
 
+✅ Three levels per activity, chosen by the child or parent
+
 ✅ Accessibility settings
 
 ✅ Nepali and English interface
@@ -315,7 +328,6 @@ The architecture is designed to scale without major redesign.
 
 # Future Roadmap
 
-- Gradual, rule-based difficulty levels
 - Human-reviewed social stories
 - Teacher dashboard
 - Therapist dashboard

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageReady } from "@/components/language/LanguageReady";
 import { DEFAULT_LANGUAGE, LANGUAGE_SCRIPT } from "@/i18n/language";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -18,18 +19,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hamro Saathi (हाम्रो साथी) — A Gentle Learning Companion",
-  description:
-    "A calm, Nepali-first learning app for autistic and neurodivergent children. Interest-based matching, counting and sequencing activities, with a parent dashboard.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — A Gentle Learning Companion`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: "education",
   keywords: [
-    "autism learning",
-    "e-learning",
-    "neurodiversity",
-    "children education",
-    "special education",
-    "calm learning",
+    "Hamro Saathi",
+    "हाम्रो साथी",
+    "autism learning app",
+    "autism Nepal",
+    "अटिजम",
+    "neurodivergent children",
+    "special education Nepal",
+    "Nepali learning app for kids",
   ],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — A Gentle Learning Companion`,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "ne_NP",
+    alternateLocale: "en_US",
+  },
+  // the picture comes from opengraph-image.png
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#fcfaf3" };
 
 export default function RootLayout({
   children,
