@@ -173,8 +173,6 @@
 html[data-large-text="on"] {
   font-size: 118%;
 }
-html[data-large-text="on"] h1 { font-size: 1.15em; }
-html[data-large-text="on"] h2 { font-size: 1.1em; }
 
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *,
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *::before,

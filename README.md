@@ -1,5 +1,7 @@
 # हाम्रो साथी — Hamro Saathi
 
+![Hamro Saathi: two friends with an open book in front of the Himalayas](src/app/opengraph-image.png)
+
 > **A calm, accessible, interest-based learning platform designed for autistic and neurodivergent children in Nepal.**
 
 **[Open the live app](https://hamro-saathi.vercel.app/)** · [in English](https://hamro-saathi.vercel.app/?lang=en) · choose **Try the Demo** to explore with a sample child

@@ -15,7 +15,13 @@ export function LandingHeader() {
           className="flex items-center gap-2"
           aria-label={t.common.home}
         >
-          <Image src="/logo.svg" alt="" width={32} height={32} priority />
+          <Image
+            src="/icons/icon-192.png"
+            alt=""
+            width={44}
+            height={44}
+            className="rounded-xl"
+          />
           <span className="font-semibold text-foreground">{t.landing.name}</span>
         </Link>
         <LanguageToggle />

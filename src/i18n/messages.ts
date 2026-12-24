@@ -34,6 +34,41 @@ const ne = {
     tryDemo: "डेमो हेर्नुहोस्",
     forParents: "अभिभावकका लागि",
     note: "निःशुल्क · दर्ता चाहिँदैन · प्रगति यही उपकरणमा रहन्छ",
+    heroPicture:
+      "हिमाल अगाडि किताब लिएर सँगै बसेका दुई साथी, एउटाको हात अर्कोको काँधमा",
+    insideTitle: "भित्र यस्तो देखिन्छ",
+    insideIntro: "यी एपकै साँचा स्क्रिन हुन्, नमुना बच्चाको डेमोबाट लिइएका।",
+    inside: {
+      matching: {
+        title: "एक पटकमा एउटा प्रश्न",
+        body: "बच्चाले मन पराएको विषयका चित्र, छोटो निर्देशन र चाहिएमा सङ्केत।",
+        alt: "जोडा मिलाउने गतिविधि, छान्नका लागि डायनोसोरका चित्रसहित",
+      },
+      sequencing: {
+        title: "दैनिक काम, क्रमैसँग",
+        body: "चित्र तानेर, थिचेर वा किबोर्डले सारेर मिलाउन सकिन्छ।",
+        alt: "क्रम मिलाउने गतिविधि, दैनिक कामका चित्रसहित",
+      },
+      parent: {
+        title: "अभिभावकका लागि स्पष्ट जानकारी",
+        body: "कुन पाठ पूरा भयो र कति उत्तर पहिलो पटकमै मिल्यो भन्ने कुरा।",
+        alt: "अभिभावक ड्यासबोर्ड, नमुना बच्चाको प्रगतिसहित",
+      },
+    },
+    aboutTitle: "यो परियोजनाबारे",
+    aboutBody:
+      "हाम्रो साथी नेपालका अटिजम भएका र फरक तरिकाले सिक्ने बालबालिकाका लागि ह्याकाथनमा सुरु भएको परियोजना हो। बच्चाले एपअनुसार होइन, एपले बच्चाअनुसार मिल्नुपर्छ भन्ने सोचले यो बनेको हो।",
+    about: {
+      award: "पुरस्कार",
+      awardValue: "प्रथम स्थान, GMC आन्तरिक ह्याकाथन २०२६",
+      awardPlace: "गोमेन्द्र बहुमुखी कलेज, झापा",
+      developer: "विकासकर्ता",
+      team: "टोली",
+      builtWith: "प्रयोग गरिएका प्रविधि",
+      privacy: "गोपनीयता",
+      privacyValue: "खाता, विज्ञापन र ट्र्याकिङ छैन। बच्चाको जानकारी यही उपकरणमा रहन्छ।",
+    },
+    sourceCode: "GitHub मा कोड हेर्नुहोस्",
     featuresTitle: "ध्यानपूर्वक बनाइएका सुविधा",
     featuresIntro: "हरेक सुविधा स्पष्ट, अनुमान गर्न सकिने र शान्त होस् भनेर बनाइएको छ।",
     features: {
@@ -315,6 +350,41 @@ const en: Messages = {
     tryDemo: "Try the Demo",
     forParents: "For Parents",
     note: "Free to use · No sign-up · Progress stays on this device",
+    heroPicture:
+      "Two friends sitting together with an open book in front of the Himalayas, one with an arm around the other",
+    insideTitle: "A Look Inside",
+    insideIntro: "Real screens from the app, taken from the demo with a sample child.",
+    inside: {
+      matching: {
+        title: "One Question at a Time",
+        body: "Pictures the child likes, a short instruction, and a hint if it is wanted.",
+        alt: "Matching activity with dinosaur pictures to choose from",
+      },
+      sequencing: {
+        title: "Everyday Steps, in Order",
+        body: "Pictures can be dragged, tapped into place or moved with the keyboard.",
+        alt: "Sequencing activity with pictures of an everyday routine",
+      },
+      parent: {
+        title: "Clear Information for Parents",
+        body: "Which lessons are finished, and how many answers matched on the first try.",
+        alt: "Parent dashboard showing a sample child's progress",
+      },
+    },
+    aboutTitle: "About the Project",
+    aboutBody:
+      "Hamro Saathi began at a hackathon, for autistic and neurodivergent children in Nepal. It is built on one idea: the app should adapt to the child, not the child to the app.",
+    about: {
+      award: "Award",
+      awardValue: "1st place, GMC Internal Hackathon 2026",
+      awardPlace: "Gomendra Multiple College, Jhapa",
+      developer: "Developer",
+      team: "Team",
+      builtWith: "Built with",
+      privacy: "Privacy",
+      privacyValue: "No accounts, ads or tracking. A child's information stays on this device.",
+    },
+    sourceCode: "View the code on GitHub",
     featuresTitle: "Thoughtfully Designed Features",
     featuresIntro: "Every feature is made to be clear, predictable and calm.",
     features: {

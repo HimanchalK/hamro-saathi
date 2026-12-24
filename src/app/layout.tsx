@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   category: "education",
   authors: [{ name: DEVELOPER.name, url: DEVELOPER.url }],
   creator: DEVELOPER.name,
+  publisher: DEVELOPER.name,
   keywords: [
     "Hamro Saathi",
     "हाम्रो साथी",
@@ -50,7 +51,11 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
   },
   // the picture comes from opengraph-image.png
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — A Gentle Learning Companion`,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#fcfaf3" };

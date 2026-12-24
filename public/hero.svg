@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe8ea"/>
+      <stop offset="1" stop-color="#fdf3d9"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa9bd"/>
+      <stop offset="1" stop-color="#b5d0d4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v960H0z"/>
+  <circle cx="905" cy="215" r="82" fill="#ffd772"/>
+  <!-- Himalaya -->
+  <path fill="#c0d8dc" d="M0 470 150 330 260 415 400 260 560 420 700 330 850 445 1010 300 1200 460V760H0z"/>
+  <path fill="url(#far)" d="M-20 590 130 440 215 505 455 185 585 345 655 290 860 520 985 415 1220 610V780H-20z"/>
+  <path fill="#fff" d="M455 185 585 345 655 290 748 394 700 380 662 352 622 392 580 372 540 402 500 342 462 372 424 318 366 366 340 338z"/>
+  <path fill="#fff" d="M130 440 172 472 146 492 122 478 92 500 78 492z"/>
+  <path fill="#fff" d="M985 415 1050 469 1012 466 984 488 958 462 925 465z"/>
+  <!-- Hills -->
+  <path fill="#a9d0a0" d="M0 640C180 540 330 590 520 630S900 560 1200 610V960H0z"/>
+  <path fill="#83bb87" d="M0 760C230 650 420 690 640 690S1010 660 1200 730V960H0z"/>
+  <g fill="none" stroke="#6fab77" stroke-width="7" stroke-linecap="round">
+    <path d="M40 800C160 742 250 734 330 736M28 856C140 802 230 790 306 792"/>
+    <path d="M900 736C1000 730 1090 746 1168 778M926 792C1020 786 1100 806 1172 836"/>
+  </g>
+  <!-- Two friends, drawn as in the logo -->
+  <g transform="translate(-160 -52) scale(1.22)">
+    <g stroke="#fdfaf0" stroke-width="9" stroke-linejoin="round">
+      <path fill="#fcbf0a" d="M612 782C596 720 560 640 580 600 620 566 722 566 756 588 800 616 812 670 806 742z"/>
+      <path fill="#fcbf0a" d="M749 521a62 62 0 1 1-99-50q-6-10-3-14 11 7 21 7 7-14 16-17 0 10 8 13 53 4 57 61z"/>
+      <path fill="#0a6cd6" d="M431 748C420 600 470 509 552 509 640 509 640 606 734 587 757 588 756 618 738 626 690 652 622 646 574 605 606 640 614 700 618 784z"/>
+      <path fill="#0a6cd6" d="M647 394q-6 20-27 27a74 74 0 1 1-134-14q-12 2-17-4 9-1 13-7-1-11 7-15 8 3 9 12c40-48 98-34 118-5q16 13 31 8z"/>
+    </g>
+    <!-- Open book -->
+    <path fill="#0b2d5f" d="M332 738Q500 716 621 776 742 716 910 738L910 764Q740 744 621 806 502 744 332 764z"/>
+    <path fill="#fffdf6" stroke="#0b2d5f" stroke-width="9" stroke-linejoin="round" d="M621 778C560 716 470 696 356 696L340 742C470 732 560 744 621 788 682 744 772 732 902 742L886 696C772 696 682 716 621 778z"/>
+    <path fill="none" stroke="#0b2d5f" stroke-width="7" d="M621 776V796"/>
+  </g>
+</svg>
