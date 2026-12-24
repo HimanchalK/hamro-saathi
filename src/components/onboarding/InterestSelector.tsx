@@ -3,7 +3,8 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Car, PawPrint, ArrowRight } from "lucide-react";
+import { INTERESTS } from "@/data/interests";
+import { ArrowRight } from "lucide-react";
 
 import type { Interest } from "@/types";
 
@@ -12,12 +13,6 @@ interface InterestSelectorProps {
   onSelect: (interest: Interest) => void;
   onContinue: () => void;
 }
-
-const INTERESTS: { id: Interest; icon: React.ElementType }[] = [
-  { id: "dinosaur", icon: PawPrint },
-  { id: "vehicle", icon: Car },
-  { id: "animal", icon: PawPrint },
-];
 
 export function InterestSelector({
   selected,
@@ -38,7 +33,7 @@ export function InterestSelector({
 
       {/* Interest cards grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {INTERESTS.map(({ id, icon: Icon }) => (
+        {INTERESTS.map(({ id, picture }) => (
           <Card
             key={id}
             role="button"
@@ -59,16 +54,12 @@ export function InterestSelector({
             )}
           >
             <CardContent className="flex flex-col items-center text-center p-6 space-y-3">
-              <div
-                className={cn(
-                  "p-4 rounded-2xl transition-colors",
-                  selected === id
-                    ? "bg-primary/10 text-primary"
-                    : "bg-muted text-muted-foreground",
-                )}
-              >
-                <Icon className="h-8 w-8" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is */}
+              <img
+                src={`/images/${picture}`}
+                alt=""
+                className="size-20 object-contain"
+              />
               <div>
                 <h3 className="font-medium text-foreground">{t.interests[id]}</h3>
                 <p className="text-sm text-muted-foreground">{t.onboarding.interestBody[id]}</p>

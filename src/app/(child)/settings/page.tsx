@@ -6,10 +6,12 @@
 "use client";
 
 import { useLanguage } from "@/i18n/useLanguage";
+import { Fragment } from "react";
 import { useRouter } from "next/navigation";
 import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { ArrowLeft } from "lucide-react";
 import { AccessibilitySettings } from "@/components/settings/AccessibilitySettings";
+import { InterestSettings } from "@/components/settings/InterestSettings";
 import { LevelSettings } from "@/components/settings/LevelSettings";
 import { useActiveChildId } from "@/hooks/useActiveChildId";
 
@@ -43,7 +45,12 @@ export default function SettingsPage() {
       </div>
 
       <AccessibilitySettings />
-      {childId ? <LevelSettings key={childId} childId={childId} /> : null}
+      {childId ? (
+        <Fragment key={childId}>
+          <InterestSettings childId={childId} />
+          <LevelSettings childId={childId} />
+        </Fragment>
+      ) : null}
     </main>
   );
 }

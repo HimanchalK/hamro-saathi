@@ -11,6 +11,8 @@ import { WeeklyActivity } from "@/components/parent/WeeklyActivity";
 import { StrengthsCard } from "@/components/parent/StrengthsCard";
 import { NeedsPracticeCard } from "@/components/parent/NeedsPracticeCard";
 import { SavedData } from "@/components/parent/SavedData";
+import { OfflineUse } from "@/components/parent/OfflineUse";
+import { InterestSettings } from "@/components/settings/InterestSettings";
 import { LevelSettings } from "@/components/settings/LevelSettings";
 import { InsightsGrid } from "@/components/parent/InsightsGrid";
 import { getChild } from "@/services/children";
@@ -137,7 +139,17 @@ export default function ParentPage() {
         <NeedsPracticeCard rows={needsPractice} />
       </div>
 
+      <InterestSettings
+        key={`interest-${child.id}`}
+        childId={child.id}
+        onChange={(interest_tag) =>
+          setData({ child: { ...child, interest_tag }, progress })
+        }
+      />
+
       <LevelSettings key={child.id} childId={child.id} />
+
+      <OfflineUse />
 
       {isDemo ? null : <SavedData />}
     </main>

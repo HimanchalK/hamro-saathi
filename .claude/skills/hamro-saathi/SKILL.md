@@ -15,6 +15,7 @@ The users are children who may be sensitive to surprise, noise, pressure and amb
 - **There is no AI, backend, account or analytics.** "Adaptive" behaviour means plain rules running in the browser. Do not describe the app as AI-powered in the UI or README.
 - Everything is saved in localStorage through `src/lib/storage.ts`.
 - Interface text: `src/i18n/messages.ts`. Lessons: `src/data/`. Logic: `src/services/`.
+- The app works offline after the first visit through a service worker (`src/offline/worker.js`, built by `src/app/sw.js/route.ts`). A new page must be added to `PAGES` there, and a new top-level folder in `public/` to `PUBLIC`. Never put anything about a child in its caches.
 
 Extend these places. Do not add a parallel `src/ai/` structure or a second way to store data.
 
@@ -86,7 +87,5 @@ These are wanted but do not exist, so do not describe them as features. Build on
 
 | Feature | Requirements |
 | --- | --- |
-| Changing interest later | A parent can change it without losing progress. |
-| Full offline use | Everything needed already runs in the browser; the pages and pictures need caching. |
 | Social stories | See [references/ai-and-stories.md](references/ai-and-stories.md). |
 | Any AI model | Read [references/ai-and-stories.md](references/ai-and-stories.md) first. Needs the team's explicit decision and a privacy and child-safety review. |

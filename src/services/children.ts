@@ -27,6 +27,15 @@ export async function createChild(data: CreateChildData): Promise<Child> {
   return child;
 }
 
+export function getInterest(id: string): InterestTag | null {
+  return readJSON<Record<string, Child>>(KEY, {})[id]?.interest_tag ?? null;
+}
+
+export function setInterest(id: string, interest_tag: InterestTag): void {
+  const child = readJSON<Record<string, Child>>(KEY, {})[id];
+  if (child) saveChild({ ...child, interest_tag });
+}
+
 export async function getChild(id: string): Promise<Child | null> {
   return readJSON<Record<string, Child>>(KEY, {})[id] ?? null;
 }

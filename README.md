@@ -54,7 +54,7 @@ Children enter their name and choose an interest such as:
 - 🚗 Vehicles
 - 🐘 Animals
 
-The chosen interest personalises future activities.
+The chosen interest decides which pictures appear in matching and counting. The child or a parent can change it at any time in Settings or on the parent dashboard, and finished lessons and half-finished ones are kept.
 
 ---
 
@@ -116,6 +116,14 @@ Children are encouraged to learn at their own pace.
 ### Nepali and English
 
 The whole interface is available in both languages, one at a time, with a switch on every main screen. Nepali is the default. Add `?lang=en` to any link to open it in English.
+
+---
+
+### Works Without Internet
+
+Opening the learning space or the parent dashboard once saves the app on the device (about 4.5 MB). After that, every page and lesson opens offline. The parent dashboard says when it is ready. The landing page alone downloads nothing extra.
+
+Safari on iPhone, iPad and Mac [deletes a site's saved data after 7 days without use](https://webkit.org/tracking-prevention/), including progress. Apps added to the Home Screen on iPhone and iPad are exempt.
 
 ---
 
@@ -204,6 +212,16 @@ There is no backend. Everything is saved in the browser's Local Storage:
 - Accessibility settings
 
 A child's data never leaves the device, and there is no account to create. Parents can delete everything from the parent dashboard. Clearing the browser's data also clears progress.
+
+---
+
+## Offline Support
+
+- [`src/app/sw.js/route.ts`](src/app/sw.js/route.ts) runs at build time and writes `/sw.js` with the exact list of pages, scripts, pictures and sounds in that build, each with a content hash.
+- [`src/offline/worker.js`](src/offline/worker.js) is the service worker. Pages come from the network, or from the saved copy when there is no connection or no answer within 4 seconds. Other files come from the saved copy first.
+- After an update, only changed files are downloaded. The new version takes over once every open tab of the app is closed, so a page never reloads under a child.
+- It is hand-written because the plugin suggested in the Next.js guide (Serwist) needs webpack, and this project builds with Turbopack.
+- It only runs in a production build: `npm run build && npm start`.
 
 ---
 
@@ -303,6 +321,10 @@ This runs automatically before every build and fails it if a rule it can check i
 
 ✅ Three levels per activity, chosen by the child or parent
 
+✅ Changing the interest later
+
+✅ Offline use after the first visit
+
 ✅ Accessibility settings
 
 ✅ Nepali and English interface
@@ -333,7 +355,6 @@ The architecture is designed to scale without major redesign.
 - Human-reviewed social stories
 - Teacher dashboard
 - Therapist dashboard
-- Offline learning support
 - Voice-guided Nepali lessons
 - Larger activity library
 - More interest themes

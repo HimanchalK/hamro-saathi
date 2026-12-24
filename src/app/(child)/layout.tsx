@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OfflineSetup } from "@/components/offline/OfflineSetup";
 
 export const metadata: Metadata = {
   title: "सिक्ने ठाउँ · Learning space",
@@ -10,5 +11,10 @@ export default function Layout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <>
+      <OfflineSetup />
+      {children}
+    </>
+  );
 }

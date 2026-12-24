@@ -260,6 +260,22 @@ const ne = {
     nextTime: "अर्को पटक",
     changeLater: "यो सेटिङमा जुनसुकै बेला बदल्न सकिन्छ।",
   },
+  interestSettings: {
+    title: "कस्ता चित्र मन पर्छन्?",
+    intro: "जुनसुकै बेला बदल्न सकिन्छ। चित्र मात्र फेरिन्छन्, पूरा गरेका पाठ हराउँदैनन्।",
+  },
+  offline: {
+    title: "इन्टरनेट बिना प्रयोग",
+    status: {
+      checking: "यो उपकरणमा राखिँदै छ। केही समय लाग्न सक्छ।",
+      ready: "तयार छ। अब इन्टरनेट नहुँदा पनि सबै पाठ खुल्छन्।",
+      failed: "अझै राख्न सकिएको छैन। इन्टरनेट भएको बेला यो पृष्ठ फेरि खोल्नुहोस्।",
+      unsupported: "यो ब्राउजरमा इन्टरनेट बिना प्रयोग गर्न मिल्दैन।",
+    },
+    body: "एपका पृष्ठ, चित्र र आवाज मात्र राखिन्छन्। नयाँ संस्करण आएमा इन्टरनेट भएको बेला आफैँ राखिन्छ।",
+    safari:
+      "आइफोन, आइप्याड वा म्याकको सफारीमा ७ दिनसम्म नखोलिएको साइटको जानकारी र प्रगति मेटिन सक्छ। आइफोन र आइप्याडमा एपलाई होम स्क्रिनमा राख्दा यस्तो हुँदैन। होम स्क्रिनको एपको प्रगति सफारीभन्दा अलग रहन्छ, त्यसैले सुरुमै राख्नु राम्रो।",
+  },
   parent: {
     label: "अभिभावक ड्यासबोर्ड",
     dataTitle: "सुरक्षित जानकारी",
@@ -572,6 +588,22 @@ const en: Messages = {
     keep: "Keep it the same",
     nextTime: "Next time",
     changeLater: "You can change this in Settings at any time.",
+  },
+  interestSettings: {
+    title: "Which pictures do you like?",
+    intro: "You can change this at any time. Only the pictures change. Finished lessons stay finished.",
+  },
+  offline: {
+    title: "Use without internet",
+    status: {
+      checking: "Saving the app on this device. This can take a little while.",
+      ready: "Ready. Every lesson now opens without internet too.",
+      failed: "Not saved yet. Open this page again when there is internet.",
+      unsupported: "This browser cannot use the app without internet.",
+    },
+    body: "Only the app's pages, pictures and sounds are saved. New versions are saved by themselves when there is internet.",
+    safari:
+      "Safari on iPhone, iPad and Mac can delete a site's saved data, including progress, after 7 days without a visit. On iPhone and iPad, adding the app to the Home Screen prevents this. The Home Screen app keeps its own progress, separate from Safari, so it is best to add it at the start.",
   },
   parent: {
     label: "Parent Dashboard",

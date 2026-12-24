@@ -12,7 +12,7 @@ const json = (path) => JSON.parse(read(path));
 
 const files = readdirSync("src", { recursive: true })
   .map((file) => `src/${String(file).replaceAll("\\", "/")}`)
-  .filter((file) => /\.(tsx?|css|json)$/.test(file));
+  .filter((file) => !file.endsWith("/sw.js") && /\.(tsx?|js|css|json)$/.test(file));
 
 // --- Code -------------------------------------------------------------------
 

@@ -6,14 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { DemoButton } from "@/components/landing/DemoButton";
+import { INTERESTS } from "@/data/interests";
 import { Sparkles, Users } from "lucide-react";
-
-// What a child can choose between, so the pictures say something true.
-const INTERESTS = [
-  { id: "dinosaur", picture: "dinosaur/dinosaur1.png" },
-  { id: "vehicle", picture: "vehicle/vehicle6.png" },
-  { id: "animal", picture: "animal/animal4.png" },
-] as const;
 
 export function Hero() {
   const { language, t } = useLanguage();
