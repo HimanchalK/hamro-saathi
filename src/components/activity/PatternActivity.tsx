@@ -17,10 +17,10 @@ export function PatternActivity(props: ChoiceProps) {
       <ol
         aria-label={t.activity.patternRow}
         className={cn(
-          "grid w-full max-w-2xl justify-center gap-2",
+          "grid w-full justify-center gap-2 rounded-3xl bg-learn-soft p-4 ring-1 ring-border",
           long
-            ? "grid-cols-[repeat(4,minmax(0,4.5rem))] sm:auto-cols-[minmax(0,4.5rem)] sm:grid-flow-col sm:grid-cols-none"
-            : "auto-cols-[minmax(0,4.5rem)] grid-flow-col",
+            ? "max-w-2xl grid-cols-[repeat(4,minmax(0,4.5rem))] sm:auto-cols-[minmax(0,4.5rem)] sm:grid-flow-col sm:grid-cols-none"
+            : "max-w-lg auto-cols-[minmax(0,4.5rem)] grid-flow-col",
         )}
       >
         {sequence.map((image, i) => (
@@ -32,7 +32,7 @@ export function PatternActivity(props: ChoiceProps) {
             />
           </li>
         ))}
-        <li className="flex aspect-square items-center justify-center rounded-xl border-4 border-dashed border-primary text-3xl font-bold text-foreground">
+        <li className="flex aspect-square items-center justify-center rounded-xl border-4 border-dashed border-primary bg-card text-3xl font-bold text-foreground">
           <span aria-hidden="true">?</span>
           <span className="sr-only">{t.activity.patternBlank}</span>
         </li>

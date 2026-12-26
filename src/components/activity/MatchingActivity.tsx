@@ -7,11 +7,14 @@ export function MatchingActivity(props: ChoiceProps) {
 
   return (
     <ChoiceActivity {...props}>
-      <img
-        src={`/images/${image_name}`}
-        alt={labels[image_name][language]}
-        className="w-40 h-40 object-contain"
-      />
+      {/* the coloured frame tells the question apart from the answers */}
+      <div className="rounded-3xl bg-learn-soft p-4 ring-1 ring-border">
+        <img
+          src={`/images/${image_name}`}
+          alt={labels[image_name][language]}
+          className="picture-surface size-40 rounded-2xl object-contain p-3 sm:size-48"
+        />
+      </div>
     </ChoiceActivity>
   );
 }

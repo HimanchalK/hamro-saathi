@@ -16,7 +16,7 @@ export function DemoBanner({ view }: { view: "child" | "parent" }) {
   const router = useRouter();
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl bg-primary/5 px-4 py-1 text-base ring-1 ring-primary/20">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl bg-learn-soft px-4 py-1 mb-4 text-base ring-1 ring-primary/20">
       <p className="text-foreground">
         {t.demo.notice}
       </p>

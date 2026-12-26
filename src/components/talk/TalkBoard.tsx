@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { TALK_CARDS, type TalkCard, type TalkGroup } from "@/data/cards";
 import { useFocusNext } from "@/hooks/useFocusNext";
 import { useLanguage } from "@/i18n/useLanguage";
+import { cn } from "@/lib/utils";
 import {
   addOwnCard,
   getOwnCards,
@@ -21,7 +22,8 @@ import {
 } from "@/services/ownCards";
 
 const GROUPS: readonly TalkGroup[] = ["now", "needs", "answers", "feelings"];
-export const PICTURE_GRID = "grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5";
+export const PICTURE_GRID = 
+  "grid grid-cols-2 gap-2.5 min-[340px]:grid-cols-3 sm:gap-3 md:grid-cols-6";
 
 export function TalkBoard({ childId }: { childId: string }) {
   const { language, t } = useLanguage();
@@ -57,8 +59,16 @@ export function TalkBoard({ childId }: { childId: string }) {
         {status}
       </p>
       {GROUPS.map((group) => (
-        <section key={group} aria-labelledby={`talk-${group}`} className="space-y-3">
-          <h2 id={`talk-${group}`} className="text-xl font-semibold">
+        <section
+          key={group}
+          aria-labelledby={`talk-${group}`}
+          className={cn(
+            "space-y-3",
+            // what may be needed in a hurry stands out
+            group === "now" && "rounded-3xl bg-talk-soft p-4 ring-1 ring-border sm:p-5",
+          )}
+        >
+          <h2 id={`talk-${group}`} className="text-2xl font-semibold">
             {t.talk.groups[group]}
           </h2>
           <div className={PICTURE_GRID}>
@@ -76,7 +86,7 @@ export function TalkBoard({ childId }: { childId: string }) {
 
       <section aria-labelledby="talk-own" className="space-y-3">
         <div>
-          <h2 id="talk-own" tabIndex={-1} className="text-xl font-semibold outline-none">
+          <h2 id="talk-own" tabIndex={-1} className="text-2xl font-semibold outline-none">
             {t.talk.own}
           </h2>
           <p className="text-base text-muted-foreground">{t.talk.ownIntro}</p>

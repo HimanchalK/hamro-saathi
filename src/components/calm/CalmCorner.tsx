@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Breathing } from "@/components/calm/Breathing";
 import { PictureButton } from "@/components/talk/PictureButton";
 import { ShowCard } from "@/components/talk/ShowCard";
-import { PICTURE_GRID } from "@/components/talk/TalkBoard";
 import { CALM_CARDS, type TalkCard } from "@/data/cards";
 import { useLanguage } from "@/i18n/useLanguage";
 
@@ -20,12 +19,12 @@ export function CalmCorner() {
 
       <section aria-labelledby="calm-ideas" className="space-y-3">
         <div>
-          <h2 id="calm-ideas" className="text-xl font-semibold">
+          <h2 id="calm-ideas" className="text-2xl font-semibold">
             {t.calm.ideas}
           </h2>
           <p className="text-base text-muted-foreground">{t.calm.ideasIntro}</p>
         </div>
-        <div className={PICTURE_GRID}>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {CALM_CARDS.map((card) => (
             <PictureButton
               key={card.id}

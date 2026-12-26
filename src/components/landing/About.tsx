@@ -45,7 +45,7 @@ export function About() {
 
   return (
     <section
-      className="px-4 pt-20 sm:px-6 sm:pt-28 lg:px-8"
+      className="px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8"
       aria-labelledby="about-heading"
     >
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">

@@ -4,7 +4,7 @@
 import { useLanguage } from "@/i18n/useLanguage";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft, BookOpen, Printer } from "lucide-react";
 import { BackupCard } from "@/components/parent/BackupCard";
 import { ChildOverview } from "@/components/parent/ChildOverview";
 import { ChildrenCard } from "@/components/parent/ChildrenCard";
@@ -29,6 +29,14 @@ import { getStreak } from "@/services/streak";
 import { useActiveChildId } from "@/hooks/useActiveChildId";
 import type { Child, ProgressLesson } from "@/types";
 import type { ParentInsights } from "@/types/parent";
+
+const SECTIONS = [
+  "overview",
+  "week",
+  "activities",
+  "settings",
+  "data",
+] as const;
 
 interface PageData {
   profiles: Child[];
@@ -136,7 +144,7 @@ export default function ParentPage() {
   const controlsKey = `${child.id}-${restores}`;
 
   return (
-    <main className="container mx-auto max-w-5xl px-4 py-10 print:max-w-none print:p-0">
+    <main className="container mx-auto max-w-6xl px-4 py-6 sm:py-10 print:max-w-none print:p-0">
       <PrintSummary
         name={child.name}
         completedLessons={completedLessons}
@@ -144,64 +152,102 @@ export default function ParentPage() {
         insights={insights}
       />
 
-      <div className="space-y-10 print:hidden">
-        <div className="space-y-6">
+      <div className="print:hidden">
+        <div className="mb-8 space-y-6">
           {isDemo ? <DemoBanner view="parent" /> : null}
           {header}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
-              <p className="text-sm text-primary">{t.parent.label}</p>
-              <h1 className="text-3xl font-semibold text-foreground">
+              <p className="text-base text-primary">{t.parent.label}</p>
+              <h1 className="text-3xl leading-snug font-semibold text-foreground sm:text-4xl sm:leading-snug">
                 {t.parent.title}
               </h1>
-              <p className="text-sm text-muted-foreground">{t.parent.basis}</p>
+              <p className="text-base text-muted-foreground">
+                {t.parent.basis}
+              </p>
             </div>
-            <Button variant="outline" onClick={() => window.print()}>
-              <Printer aria-hidden="true" strokeWidth={1.5} />
-              {t.parent.print.button}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {isDemo ? null : ( // the demo notice has this link already
+                <Link
+                  href="/dashboard"
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  <BookOpen aria-hidden="true" />
+                  {t.demo.childView}
+                </Link>
+              )}
+              <Button variant="outline" onClick={() => window.print()}>
+                <Printer aria-hidden="true" />
+                {t.parent.print.button}
+              </Button>
+            </div>
           </div>
         </div>
 
-        <ParentSection id="overview" title={t.parent.sections.overview}>
-          <ChildOverview
-            child={child}
-            completedLessons={completedLessons}
-            totalLessons={progress.length}
-            currentStreak={streak}
-          />
-          <InsightsGrid summary={insights.summary} />
-        </ParentSection>
+        <div className="grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
+          <nav
+            aria-label={t.nav.onThisPage}
+            className="lg:sticky lg:top-6 lg:self-start"
+          >
+            <p className="mb-2 text-base text-muted-foreground">
+              {t.nav.onThisPage}
+            </p>
+            <ul className="flex flex-wrap gap-2 lg:flex-col">
+              {SECTIONS.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="flex min-h-11 items-center rounded-xl border border-border bg-card px-4 text-base font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+                  >
+                    {t.parent.sections[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <ParentSection id="week" title={t.parent.sections.week}>
-          <ProgressChart
-            points={insights.weekly}
-            activeDays={insights.summary.activeDays}
-          />
-        </ParentSection>
+          <div className="min-w-0 space-y-12">
+            <ParentSection id="overview" title={t.parent.sections.overview}>
+              <ChildOverview
+                child={child}
+                completedLessons={completedLessons}
+                totalLessons={progress.length}
+                currentStreak={streak}
+              />
+              <InsightsGrid summary={insights.summary} />
+            </ParentSection>
 
-        <ParentSection id="activities" title={t.parent.sections.activities}>
-          <ActivitySummary
-            rows={insights.activities}
-            suggestions={insights.suggestions}
-          />
-          <RecentLessons lessons={insights.summary.recentSessions} />
-        </ParentSection>
+            <ParentSection id="week" title={t.parent.sections.week}>
+              <ProgressChart
+                points={insights.weekly}
+                activeDays={insights.summary.activeDays}
+              />
+            </ParentSection>
 
-        <ParentSection id="settings" title={t.parent.sections.settings}>
-          <InterestSettings
-            key={`interest-${controlsKey}`}
-            childId={child.id}
-            onChange={refresh}
-          />
-          <LevelSettings key={`levels-${controlsKey}`} childId={child.id} />
-        </ParentSection>
+            <ParentSection id="activities" title={t.parent.sections.activities}>
+              <ActivitySummary
+                rows={insights.activities}
+                suggestions={insights.suggestions}
+              />
+              <RecentLessons lessons={insights.summary.recentSessions} />
+            </ParentSection>
 
-        <ParentSection id="data" title={t.parent.sections.data}>
-          {deviceData}
-          <OfflineUse />
-          {isDemo ? null : <SavedData />}
-        </ParentSection>
+            <ParentSection id="settings" title={t.parent.sections.settings}>
+              <InterestSettings
+                key={`interest-${controlsKey}`}
+                childId={child.id}
+                onChange={refresh}
+              />
+              <LevelSettings key={`levels-${controlsKey}`} childId={child.id} />
+            </ParentSection>
+
+            <ParentSection id="data" title={t.parent.sections.data}>
+              {deviceData}
+              <OfflineUse />
+              {isDemo ? null : <SavedData />}
+            </ParentSection>
+          </div>
+        </div>
       </div>
     </main>
   );

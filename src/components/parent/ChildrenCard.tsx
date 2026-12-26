@@ -77,13 +77,13 @@ export function ChildrenCard({
             return (
               <li
                 key={child.id}
-                className="space-y-3 rounded-xl bg-muted/40 p-3"
+                className="space-y-3 rounded-xl bg-muted p-3"
               >
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <p className="min-w-0 flex-1 basis-40 break-words text-base font-medium text-foreground">
                     {child.name}
                     {active ? (
-                      <span className="flex items-center gap-1.5 text-sm font-normal text-primary">
+                      <span className="flex items-center gap-1.5 text-base font-normal text-primary">
                         <Check aria-hidden="true" className="size-4" />
                         {text.active}
                       </span>
@@ -134,7 +134,7 @@ export function ChildrenCard({
                     className="flex flex-wrap items-end gap-2"
                     onSubmit={(event) => rename(event, child.id)}
                   >
-                    <label className="min-w-48 flex-1 space-y-1 text-sm text-foreground">
+                    <label className="min-w-48 flex-1 space-y-1 text-base text-foreground">
                       {text.nameLabel}
                       <Input
                         autoFocus
@@ -164,7 +164,7 @@ export function ChildrenCard({
                   <div className="space-y-3">
                     <p
                       role="alert"
-                      className="text-sm font-medium text-foreground"
+                      className="text-base font-medium text-foreground"
                     >
                       {text.removeConfirm(child.name)}
                     </p>

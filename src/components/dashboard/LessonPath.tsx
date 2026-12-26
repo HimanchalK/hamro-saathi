@@ -35,20 +35,20 @@ export function LessonPath({ progress, interest }: LessonPathProps) {
           {t.dashboard.completedOf(done, progress.length)}
         </p>
       </div>
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid gap-3 md:grid-cols-5">
         {progress.map(({ lesson_id, status, lessons }, index) => {
           const { icon: Icon, text } = STATUS[status];
           const locked = status === "locked";
           const content = (
             <>
               <LessonPicture activity={lessons.activity_type} interest={interest} />
-              <span className="block px-1">
-                <span className="block font-heading text-xl font-semibold">
+              <span className="block min-w-0 md:px-1">
+                <span className="block font-heading text-xl leading-snug font-semibold md:text-lg">
                   {formatNumber(index + 1, language)}. {lessons.title[language]}
                 </span>
                 <span
                   className={cn(
-                    "flex items-center gap-2 text-base",
+                    "mt-1 flex items-start gap-1.5 text-base leading-snug",
                     locked ? "text-muted-foreground" : "font-medium text-primary",
                   )}
                 >
@@ -58,17 +58,19 @@ export function LessonPath({ progress, interest }: LessonPathProps) {
               </span>
             </>
           );
-          const box = "block h-full space-y-3 rounded-2xl p-3 pb-4 ring-1 ring-border";
+          const box =
+            "grid h-full grid-cols-[8.5rem_1fr] items-center gap-3 rounded-2xl p-2.5 ring-1 ring-border md:grid-cols-1 md:content-start";
           return (
             <li key={lesson_id}>
               {locked ? (
-                <div className={cn(box, "bg-muted/60")}>{content}</div>
+                <div className={cn(box, "bg-muted")}>{content}</div>
               ) : (
                 <Link
                   href={`/activity/${lesson_id}`}
                   className={cn(
                     box,
-                    "bg-card outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring",
+                    status === "current" && "ring-2 ring-learn",
+                    "bg-card outline-none hover:ring-2 hover:ring-foreground/40 focus-visible:ring-3 focus-visible:ring-ring",
                   )}
                 >
                   {content}

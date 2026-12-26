@@ -20,15 +20,15 @@ export function NowNext({ items, onDone }: NowNextProps) {
     <section className="no-print" aria-live="polite">
       {now ? (
         <div className="grid items-stretch gap-3 sm:grid-cols-[3fr_auto_2fr]">
-          <div className="flex flex-col items-center gap-3 rounded-3xl bg-card p-6 text-center ring-2 ring-primary">
+          <div className="flex flex-col items-center gap-3 rounded-3xl bg-day-soft p-6 text-center ring-2 ring-day">
             <h2
               id="day-now"
               tabIndex={-1}
-              className="text-xl font-semibold text-primary outline-none"
+              className="text-2xl font-semibold text-day outline-none"
             >
               {t.day.now}
             </h2>
-            <PlanPicture item={now} className="size-40 object-contain p-1" />
+            <PlanPicture item={now} className="picture-surface size-44 rounded-2xl object-contain p-2" />
             <p className="font-heading text-3xl font-semibold wrap-anywhere">
               {planLabel(now, language)}
             </p>
@@ -49,10 +49,10 @@ export function NowNext({ items, onDone }: NowNextProps) {
             className="size-8 rotate-90 place-self-center text-muted-foreground sm:rotate-0"
           />
           <div className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-card p-6 text-center ring-1 ring-border">
-            <h2 className="text-xl font-semibold text-muted-foreground">{t.day.next}</h2>
+            <h2 className="text-2xl font-semibold text-muted-foreground">{t.day.next}</h2>
             {next ? (
               <>
-                <PlanPicture item={next} className="size-28 object-contain p-1" />
+                <PlanPicture item={next} className="size-32 object-contain p-1" />
                 <p className="font-heading text-2xl font-semibold wrap-anywhere">
                   {planLabel(next, language)}
                 </p>

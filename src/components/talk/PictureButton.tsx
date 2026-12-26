@@ -18,12 +18,12 @@ export function PictureButton({ image, label, onClick, disabled }: PictureButton
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "flex min-h-28 w-full flex-col items-center justify-center gap-2 rounded-2xl bg-card p-3 text-center ring-1 ring-border outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-50",
+        "flex h-full min-h-28 w-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-card p-2 sm:p-3 text-center ring-1 ring-border outline-none hover:ring-2 hover:ring-foreground/40 focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-50",
       )}
     >
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is
-        <img src={`/images/${image}`} alt="" className="size-20 object-contain p-1 sm:size-24" />
+        <img src={`/images/${image}`} alt="" className="size-20 object-contain p-1 sm:size-24 md:size-20 lg:size-24" />
       ) : null}
       <span className="text-base font-medium leading-snug text-foreground wrap-anywhere">
         {label}

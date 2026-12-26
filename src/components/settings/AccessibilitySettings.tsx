@@ -25,7 +25,7 @@ export function AccessibilitySettings() {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-foreground">
+        <h2 className="text-2xl font-semibold text-foreground">
           {t.settings.title}
         </h2>
         <p className="text-base text-muted-foreground">{t.settings.intro}</p>

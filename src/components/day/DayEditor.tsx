@@ -79,8 +79,8 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
       </p>
 
       {items.length === 0 ? (
-        <section className="space-y-3 rounded-3xl bg-secondary/50 p-5">
-          <h2 id="day-examples" tabIndex={-1} className="text-xl font-semibold outline-none">
+        <section className="space-y-3 rounded-3xl bg-day-soft p-5 ring-1 ring-border">
+          <h2 id="day-examples" tabIndex={-1} className="text-2xl font-semibold outline-none">
             {t.day.examples}
           </h2>
           <p className="text-base text-muted-foreground">{t.day.examplesIntro}</p>
@@ -98,7 +98,7 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
         </section>
       ) : (
         <section aria-labelledby="day-edit" className="space-y-3">
-          <h2 id="day-edit" tabIndex={-1} className="text-xl font-semibold outline-none">
+          <h2 id="day-edit" tabIndex={-1} className="text-2xl font-semibold outline-none">
             {t.day.list}
           </h2>
           <ol className="space-y-2">
@@ -152,7 +152,7 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
 
       <section aria-labelledby="day-add" className="space-y-3">
         <div>
-          <h2 id="day-add" tabIndex={-1} className="text-xl font-semibold outline-none">
+          <h2 id="day-add" tabIndex={-1} className="text-2xl font-semibold outline-none">
             {t.day.add}
           </h2>
           <p className="text-base text-muted-foreground">

@@ -60,7 +60,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-4 py-6">
+    <main className="min-h-screen bg-background flex flex-col items-center gap-4 px-4 py-4 sm:gap-8 sm:py-8">
       <div className="flex w-full max-w-2xl items-center justify-between gap-3">
         <Link href="/" className={buttonVariants({ variant: "outline" })}>
           <ArrowLeft aria-hidden="true" />

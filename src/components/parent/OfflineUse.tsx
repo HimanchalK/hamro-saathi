@@ -24,11 +24,11 @@ export function OfflineUse() {
     <Card>
       <CardContent className="space-y-3 py-5">
         <h3 className="text-lg font-semibold">{t.offline.title}</h3>
-        <p role="status" className="text-sm font-medium text-foreground">
+        <p role="status" className="text-base font-medium text-foreground">
           {t.offline.status[status]}
         </p>
-        <p className="text-sm text-muted-foreground">{t.offline.body}</p>
-        <p className="text-sm text-muted-foreground">{t.offline.safari}</p>
+        <p className="text-base text-muted-foreground">{t.offline.body}</p>
+        <p className="text-base text-muted-foreground">{t.offline.safari}</p>
       </CardContent>
     </Card>
   );

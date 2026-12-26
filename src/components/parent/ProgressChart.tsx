@@ -37,7 +37,7 @@ export function ProgressChart({
           <p className="text-lg font-medium text-foreground">
             {total > 0 ? t.parent.firstTryOf(matched, total) : t.parent.noneFinished}
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {t.parent.activeDays}: {t.activity.counted(activeDays, 7)}
           </p>
         </div>
@@ -45,7 +45,7 @@ export function ProgressChart({
         <ul className="space-y-3">
           {points.map((p) => (
             <li key={p.date} className="flex items-center gap-3">
-              <span className="w-12 shrink-0 text-sm text-foreground">
+              <span className="w-12 shrink-0 text-base text-foreground">
                 {p.date === today
                   ? t.parent.today
                   : t.parent.weekdays[weekday(p.date)]}
@@ -66,7 +66,7 @@ export function ProgressChart({
               </span>
               <span
                 aria-hidden="true"
-                className="w-16 shrink-0 text-right text-sm tabular-nums text-muted-foreground"
+                className="w-16 shrink-0 text-right text-base tabular-nums text-muted-foreground"
               >
                 {/* a day off is not a score of nothing */}
                 {p.total > 0
@@ -84,7 +84,7 @@ export function ProgressChart({
 
         <ul
           aria-hidden="true"
-          className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground"
+          className="flex flex-wrap gap-x-5 gap-y-1 text-base text-muted-foreground"
         >
           <li className="flex items-center gap-2">
             <span className={`size-3 ${FILLED}`} />

@@ -7,6 +7,7 @@ import { useLanguage } from "@/i18n/useLanguage";
 import { useState, type ReactNode } from "react";
 import { AchievementNote } from "@/components/achievement/AchievementNote";
 import { Celebration } from "@/components/reward/Celebration";
+import { Button } from "@/components/ui/button";
 import { StarBurst } from "@/components/reward/StarBurst";
 import type { Achievement } from "@/types/achievement";
 
@@ -43,7 +44,7 @@ export function CompletionScreen({
   return (
     <main className="flex flex-col items-center justify-center min-h-screen gap-6 p-6 text-center">
       <StarBurst size={88} className="motion-reduce:animate-none" />
-      <h1 className="text-3xl font-semibold font-heading text-foreground">
+      <h1 className="text-4xl leading-snug font-semibold text-foreground">
         {t.activity.done}
       </h1>
       <p className="text-lg text-muted-foreground">
@@ -51,14 +52,14 @@ export function CompletionScreen({
       </p>
       {achievement ? <AchievementNote achievement={achievement} /> : null}
       {question}
-      <button
-        type="button"
+      <Button
+        size="lg"
         autoFocus={!question}
         onClick={onContinue}
-        className="h-14 w-full max-w-sm rounded-2xl bg-primary px-5 text-lg text-primary-foreground transition-all hover:bg-primary/95 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px"
+        className="w-full max-w-sm"
       >
         {t.activity.toDashboard}
-      </button>
+      </Button>
     </main>
   );
 }

@@ -51,6 +51,8 @@ If a request conflicts with a rule, say so, explain who it affects, and suggest 
 
 ### Predictable and calm
 - Every activity keeps the same shape: instruction, attempt, feedback, next, completion screen. Tell the child which question they are on.
+- Every child screen except a lesson uses `ChildScreen`: the same four-place menu, the settings and language top right, then the title. A lesson shows no menu, only "Take a break", and its instruction stays at the same height.
+- Each place has one quiet colour (`learn`, `talk`, `day`, `calm` in `globals.css`), always together with its name and picture. Do not use these colours for anything else, such as right or not yet.
 - One instruction at a time, short sentences, familiar words, no sarcasm, idioms or metaphors.
 - Do not add decoration that carries no meaning. No flashing or bouncing.
 - Calm Mode, Reduce Motion and the device's reduced-motion setting must all be respected by anything that moves.

@@ -15,6 +15,11 @@ const ne = {
     listen: "सुन्नुहोस्",
     home: "हाम्रो साथी, गृहपृष्ठ",
   },
+  nav: {
+    menu: "मुख्य मेनु",
+    learn: "सिक्ने",
+    onThisPage: "यो पृष्ठमा",
+  },
   interests: {
     dinosaur: "डायनोसोर",
     vehicle: "सवारी साधन",
@@ -468,6 +473,11 @@ const en: Messages = {
     close: "Close",
     listen: "Listen",
     home: "Hamro Saathi home",
+  },
+  nav: {
+    menu: "Main menu",
+    learn: "Learn",
+    onThisPage: "On this page",
   },
   interests: {
     dinosaur: "Dinosaurs",

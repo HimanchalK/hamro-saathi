@@ -15,7 +15,7 @@ export function TakeBreakLink() {
       href="/dashboard"
       className={buttonVariants({
         variant: "outline",
-        className: "h-11 gap-2 px-4",
+        className: "min-h-12",
       })}
     >
       <Pause aria-hidden="true" />

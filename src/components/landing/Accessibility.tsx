@@ -15,7 +15,7 @@ export function Accessibility() {
   const { t } = useLanguage();
   return (
     <section
-      className="bg-muted/60 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="bg-muted/60 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       aria-labelledby="accessibility-heading"
     >
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">

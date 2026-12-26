@@ -27,15 +27,16 @@ export function ChoiceActivity({
   const [options] = useState(() => shuffle(item.options));
 
   return (
-    <div className="flex flex-col items-center gap-8 flex-1 justify-center">
+    <div className="flex flex-1 flex-col items-center gap-6 pt-2 sm:pt-8 sm:gap-8">
       <Prompt item={item} />
 
       {children}
 
       <div
         className={cn(
-          "grid w-full max-w-sm grid-cols-2 gap-4",
+          "grid w-full max-w-sm grid-cols-2 gap-3 sm:max-w-md sm:gap-4",
           options.length === 3 && "sm:max-w-xl sm:grid-cols-3",
+          options.length === 4 && "md:max-w-3xl md:grid-cols-4",
         )}
       >
         {options.map((option) => (

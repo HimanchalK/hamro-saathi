@@ -11,7 +11,7 @@ export function Prompt({ item }: { item: LessonItem }) {
   const text = item.prompt[language];
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      <h1 id="activity-prompt" className="text-center text-3xl font-semibold">
+      <h1 id="activity-prompt" className="text-center text-3xl leading-snug font-semibold sm:text-4xl sm:leading-snug">
         {text}
       </h1>
       <ListenButton text={text} />

@@ -88,12 +88,12 @@ export function BackupCard({
         >
           {text.title}
         </h3>
-        <p className="text-sm text-muted-foreground">{text.body}</p>
-        <p className="text-sm font-medium text-foreground">{text.private}</p>
+        <p className="text-base text-muted-foreground">{text.body}</p>
+        <p className="text-base font-medium text-foreground">{text.private}</p>
 
         {status?.kind === "confirm" ? (
           <div className="space-y-3">
-            <p role="alert" className="text-sm font-medium text-foreground">
+            <p role="alert" className="text-base font-medium text-foreground">
               {text.replaceConfirm(status.names)}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -140,7 +140,7 @@ export function BackupCard({
           }}
         />
 
-        <p role="status" className="text-sm text-foreground">
+        <p role="status" className="text-base text-foreground">
           {status === null || status.kind === "confirm"
             ? null
             : status.kind === "opened"

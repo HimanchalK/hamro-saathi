@@ -60,6 +60,10 @@ The chosen interest decides which pictures appear in matching and counting. The 
 
 ---
 
+### The Same Menu Everywhere
+
+Learn, I want to say, My Day and Calm Corner are always in the same order: at the bottom of a phone, at the top of a larger screen. Each has its own quiet colour, always with its name and an icon. Lessons hide the menu, so there is one thing to look at.
+
 ### Guided Learning Dashboard
 
 Children see lessons as

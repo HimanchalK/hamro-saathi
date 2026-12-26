@@ -16,7 +16,7 @@ export function DayList({ items, onToggle }: DayListProps) {
   const { language, t } = useLanguage();
   return (
     <section aria-labelledby="day-list" className="space-y-3">
-      <h2 id="day-list" className="text-xl font-semibold">
+      <h2 id="day-list" className="text-2xl font-semibold">
         {t.day.list}
       </h2>
       <ol className="grid gap-3 sm:grid-cols-2">

@@ -30,22 +30,24 @@ export function NextLesson({ progress, interest, started }: NextLessonProps) {
   }
 
   return (
-    <section className="grid items-center gap-6 rounded-3xl bg-secondary/60 p-5 ring-1 ring-border sm:grid-cols-2 sm:p-8">
+    <section className="grid items-center gap-6 rounded-3xl bg-learn-soft p-5 ring-1 ring-border sm:grid-cols-2 sm:p-8">
       <div className="space-y-4">
         <div>
           <p className="text-lg font-medium text-primary">{t.dashboard.next}</p>
-          <h2 className="text-3xl font-semibold">{lesson.title[language]}</h2>
+          <h2 className="text-3xl leading-snug font-semibold sm:text-4xl sm:leading-snug">{lesson.title[language]}</h2>
           <p className="text-lg text-muted-foreground">{lesson.description[language]}</p>
         </div>
         <Link
           href={`/activity/${lesson.id}`}
-          className={buttonVariants({ size: "lg", className: "w-full text-lg sm:w-auto sm:min-w-48" })}
+          className={buttonVariants({ size: "lg", className: "w-full text-xl sm:w-auto sm:min-w-56" })}
         >
           <Play aria-hidden="true" />
           {started ? t.dashboard.resume : t.dashboard.startLesson}
         </Link>
       </div>
-      <LessonPicture activity={lesson.activity_type} interest={interest} />
+      <div className="order-first sm:order-none">
+        <LessonPicture activity={lesson.activity_type} interest={interest} large />
+      </div>
     </section>
   );
 }

@@ -13,18 +13,18 @@ export function Inside() {
   const { language, t } = useLanguage();
   return (
     <section
-      className="px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8"
+      className="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8"
       aria-labelledby="inside-heading"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
+        <div className="mb-10 max-w-2xl">
           <h2
             id="inside-heading"
             className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
           >
             {t.landing.insideTitle}
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">
+          <p className="mt-3 text-lg text-muted-foreground">
             {t.landing.insideIntro}
           </p>
         </div>

@@ -12,7 +12,7 @@ export function CTA() {
   const { t } = useLanguage();
   return (
     <section
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8"
       aria-labelledby="cta-heading"
     >
       <div className="mx-auto max-w-2xl text-center">

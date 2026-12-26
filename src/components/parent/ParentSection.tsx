@@ -16,7 +16,8 @@ export function ParentSection({
     <section aria-labelledby={id} className="space-y-4">
       <h2
         id={id}
-        className="border-b border-border pb-2 text-2xl font-semibold text-foreground"
+        tabIndex={-1}
+        className="scroll-mt-6 text-3xl font-semibold text-foreground outline-none"
       >
         {title}
       </h2>

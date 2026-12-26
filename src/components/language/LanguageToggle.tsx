@@ -19,11 +19,11 @@ export function LanguageToggle({ className }: { className?: string }) {
       lang={other}
       onClick={() => setLanguage(other)}
       className={cn(
-        "inline-flex h-11 items-center gap-2 rounded-2xl border border-border bg-card px-4 text-sm font-medium text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
+        "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl border border-border bg-card px-4 text-base font-medium text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
         className,
       )}
     >
-      <Languages className="size-4" strokeWidth={1.5} aria-hidden="true" />
+      <Languages className="size-5" aria-hidden="true" />
       {other === "en" ? "English" : "नेपाली"}
     </button>
   );

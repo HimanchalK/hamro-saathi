@@ -17,11 +17,11 @@ export function SavedData() {
     <Card>
       <CardContent className="space-y-3 py-5">
         <h3 className="text-lg font-semibold">{t.parent.dataTitle}</h3>
-        <p className="text-sm text-muted-foreground">{t.parent.dataBody}</p>
+        <p className="text-base text-muted-foreground">{t.parent.dataBody}</p>
 
         {confirming ? (
           <div className="space-y-3">
-            <p role="alert" className="text-sm font-medium text-foreground">
+            <p role="alert" className="text-base font-medium text-foreground">
               {t.parent.dataConfirm}
             </p>
             <div className="flex flex-wrap gap-3">

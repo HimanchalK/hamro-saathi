@@ -12,7 +12,7 @@ export default function CalmPage() {
   if (!child) return <LoadingScreen />;
 
   return (
-    <ChildScreen title={t.calm.title} intro={t.calm.intro}>
+    <ChildScreen title={t.calm.title} intro={t.calm.intro} picture="cards/breathe.png">
       <CalmCorner />
     </ChildScreen>
   );

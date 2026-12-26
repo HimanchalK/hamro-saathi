@@ -152,7 +152,7 @@ export function LessonPlayer({
         tabIndex={-1}
         aria-labelledby="activity-prompt"
         inert={!isAnswering}
-        className="flex flex-col min-h-screen p-4 outline-none"
+        className="mx-auto flex min-h-screen w-full max-w-5xl flex-col p-4 outline-none sm:px-6 sm:py-6"
       >
         <div className="mb-6 flex items-center gap-4">
           <ProgressBar

@@ -4,11 +4,12 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/i18n/useLanguage";
+import { cn } from "@/lib/utils";
 
 const TOOLS = [
-  { id: "talk", href: "/talk", image: "talk" },
-  { id: "day", href: "/my-day", image: "day" },
-  { id: "calm", href: "/calm", image: "breathe" },
+  { id: "talk", href: "/talk", image: "talk", tone: "bg-talk-soft" },
+  { id: "day", href: "/my-day", image: "day", tone: "bg-day-soft" },
+  { id: "calm", href: "/calm", image: "breathe", tone: "bg-calm-soft" },
 ] as const;
 
 export function Tools() {
@@ -19,14 +20,19 @@ export function Tools() {
         {t.dashboard.tools}
       </h2>
       <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-        {TOOLS.map(({ id, href, image }) => (
+        {TOOLS.map(({ id, href, image, tone }) => (
           <li key={id}>
             <Link
               href={href}
-              className="flex h-full items-center gap-4 rounded-2xl bg-card p-4 ring-1 ring-border outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+              className={cn(
+                "flex h-full items-center gap-4 rounded-2xl p-4 ring-1 ring-border outline-none hover:ring-2 hover:ring-foreground/40 focus-visible:ring-3 focus-visible:ring-ring sm:flex-col sm:items-start lg:flex-row lg:items-center",
+                tone,
+              )}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is */}
-              <img src={`/images/cards/${image}.png`} alt="" className="size-16 shrink-0 object-contain p-1" />
+              <span className="picture-surface shrink-0 rounded-xl p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is */}
+                <img src={`/images/cards/${image}.png`} alt="" className="size-16 object-contain" />
+              </span>
               <span>
                 <span className="block font-heading text-xl font-semibold">{t[id].title}</span>
                 <span className="block text-base text-muted-foreground">{t[id].short}</span>

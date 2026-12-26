@@ -12,7 +12,7 @@ export default function MyDayPage() {
   if (!child) return <LoadingScreen />;
 
   return (
-    <ChildScreen title={t.day.title} intro={t.day.intro}>
+    <ChildScreen title={t.day.title} intro={t.day.intro} picture="cards/day.png">
       <DayPlan key={child.id} childId={child.id} />
     </ChildScreen>
   );

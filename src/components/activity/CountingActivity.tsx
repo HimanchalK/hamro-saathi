@@ -27,7 +27,7 @@ export function CountingActivity({ item, onAnswer }: CountingActivityProps) {
   };
 
   return (
-    <div className="flex flex-col items-center gap-8 flex-1 justify-center">
+    <div className="flex flex-1 flex-col items-center gap-5 pt-2 sm:pt-8 sm:gap-8">
       <Prompt item={item} />
 
       {/* one place per thing to count, in rows of five; the status says it aloud */}
@@ -64,12 +64,12 @@ export function CountingActivity({ item, onAnswer }: CountingActivityProps) {
           item.labels[item.image_name][language],
         )}
         onClick={handleTap}
-        className="rounded-2xl p-3 outline-none focus-visible:ring-3 focus-visible:ring-ring active:scale-95 transition-transform"
+        className="rounded-3xl border-2 border-primary bg-learn-soft p-4 outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-ring active:scale-95 transition-transform"
       >
         <img
           src={`/images/${item.image_name}`}
           alt=""
-          className="w-40 h-40 object-contain"
+          className="picture-surface size-36 rounded-2xl object-contain p-2 sm:size-40"
         />
       </button>
     </div>

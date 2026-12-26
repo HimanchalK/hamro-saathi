@@ -5,6 +5,7 @@
 
 import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
+import { Face } from "@/components/emotion/Face";
 import { cn } from "@/lib/utils";
 import type { Emotion } from "@/types/emotion";
 
@@ -14,13 +15,7 @@ interface EmotionCheckProps {
   className?: string;
 }
 
-type Option = { id: Emotion; emoji: string };
-
-const OPTIONS: readonly Option[] = [
-  { id: "happy", emoji: "🙂" },
-  { id: "neutral", emoji: "😐" },
-  { id: "sad", emoji: "🙁" },
-];
+const OPTIONS: readonly Emotion[] = ["happy", "neutral", "sad"];
 
 export function EmotionCheck({
   onChoose,
@@ -33,7 +28,7 @@ export function EmotionCheck({
   return (
     <main
       className={cn(
-        "flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center",
+        "flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-6 text-center",
         className,
       )}
     >
@@ -41,30 +36,28 @@ export function EmotionCheck({
         <p className="text-base font-medium text-muted-foreground">
           {t.activity.moodIntro}
         </p>
-        <h1 className="text-3xl font-semibold font-heading font-medium text-foreground">
+        <h1 className="text-3xl leading-snug font-semibold text-foreground sm:text-4xl sm:leading-snug">
           {t.activity.moodQuestion}
         </h1>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 sm:gap-4">
-        {OPTIONS.map((opt) => {
-          const active = selected === opt.id;
+      <div className="grid w-full max-w-lg grid-cols-3 gap-3 sm:gap-4">
+        {OPTIONS.map((id) => {
+          const active = selected === id;
           return (
             <button
-              key={opt.id}
+              key={id}
               type="button"
               aria-pressed={active}
-              onClick={() => setSelected(opt.id)}
+              onClick={() => setSelected(id)}
               className={cn(
-                "flex h-32 w-28 sm:h-36 sm:w-36 flex-col items-center justify-center gap-2 rounded-2xl bg-card ring-1 ring-border transition-all",
+                "flex min-h-36 flex-col sm:min-h-44 items-center justify-center gap-2 rounded-2xl bg-card ring-1 ring-border transition-all",
                 "hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
-                active && "ring-2 ring-primary bg-primary/5",
+                active && "bg-learn-soft ring-4 ring-primary",
               )}
             >
-              <span aria-hidden="true" className="text-5xl">
-                {opt.emoji}
-              </span>
-              <span className="text-base text-foreground">{t.activity.moods[opt.id]}</span>
+              <Face emotion={id} className="size-16 sm:size-20" />
+              <span className="text-lg font-medium text-foreground">{t.activity.moods[id]}</span>
             </button>
           );
         })}

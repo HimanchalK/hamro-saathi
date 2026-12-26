@@ -4,6 +4,7 @@
 
 import { formatNumber } from "@/i18n/format";
 import { useLanguage } from "@/i18n/useLanguage";
+import { cn } from "@/lib/utils";
 import type { ActivityType, InterestTag } from "@/types";
 
 const Picture = ({ src, silhouette }: { src: string; silhouette?: boolean }) => (
@@ -18,9 +19,11 @@ const Picture = ({ src, silhouette }: { src: string; silhouette?: boolean }) => 
 export function LessonPicture({
   activity,
   interest,
+  large = false,
 }: {
   activity: ActivityType;
   interest: InterestTag;
+  large?: boolean;
 }) {
   const { language } = useLanguage();
   const [a, b] = [1, 4].map((n) => `${interest}/${interest}${n}.png`);
@@ -28,7 +31,10 @@ export function LessonPicture({
   return (
     <div
       aria-hidden="true"
-      className="picture-surface flex h-24 items-center justify-center gap-2 rounded-xl px-3 text-neutral-700" // the surface is always light
+      className={cn(
+        "picture-surface flex items-center justify-center rounded-xl text-neutral-700", // the surface is always light
+        large ? "h-36 gap-4 px-5 sm:h-48 [&_img]:size-20 sm:[&_img]:size-24" : "h-24 gap-1.5 px-2",
+      )}
     >
       {activity === "matching" ? (
         <>
@@ -55,7 +61,7 @@ export function LessonPicture({
           <Picture src={a} />
           <Picture src={b} />
           <Picture src={a} />
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-dashed border-current text-xl font-semibold">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-dashed border-current text-xl font-semibold">
             ?
           </span>
         </>

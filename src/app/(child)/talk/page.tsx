@@ -12,7 +12,7 @@ export default function TalkPage() {
   if (!child) return <LoadingScreen />;
 
   return (
-    <ChildScreen title={t.talk.title} intro={t.talk.intro}>
+    <ChildScreen title={t.talk.title} intro={t.talk.intro} picture="cards/talk.png">
       <TalkBoard key={child.id} childId={child.id} />
     </ChildScreen>
   );

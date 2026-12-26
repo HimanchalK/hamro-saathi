@@ -14,10 +14,10 @@ export function Hero() {
   const { language, t } = useLanguage();
   return (
     <section
-      className="px-4 pt-6 pb-20 sm:px-6 sm:pb-28 lg:px-8 lg:pt-12"
+      className="px-4 pt-6 pb-16 sm:px-6 sm:pb-24 lg:px-8 lg:pt-10"
       aria-labelledby="hero-heading"
     >
-      <div className="mx-auto max-w-7xl w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="mx-auto max-w-6xl w-full grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         {/* Text Content */}
         <div className="flex flex-col gap-6 max-w-xl">
           <div className="flex flex-col gap-3">
@@ -38,7 +38,7 @@ export function Hero() {
             </p>
           </div>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md">
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
             {t.landing.intro}
           </p>
 
@@ -51,7 +51,7 @@ export function Hero() {
               className={buttonVariants({
                 variant: "secondary",
                 size: "lg",
-                className: "gap-2",
+                className: "gap-2 sm:hidden", // in the header on wider screens,
               })}
             >
               <Users className="h-5 w-5" />

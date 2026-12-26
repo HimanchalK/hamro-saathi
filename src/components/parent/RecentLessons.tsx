@@ -21,15 +21,15 @@ export function RecentLessons({ lessons }: RecentLessonsProps) {
         <h3 className="text-lg font-semibold">{t.parent.recent}</h3>
 
         {lessons.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {t.parent.noLessons}
           </p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="divide-y divide-border">
             {lessons.map((l) => (
               <li
                 key={`${l.lessonId}-${l.completedAt}`}
-                className="flex items-center gap-3 rounded-xl bg-muted/40 p-3"
+                className="flex items-center gap-3 py-3"
               >
                 <div
                   aria-hidden="true"
@@ -50,17 +50,17 @@ export function RecentLessons({ lessons }: RecentLessonsProps) {
                     <Lock className="size-5" strokeWidth={1.5} />
                   )}
                 </div>
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-sm font-medium text-foreground">
+                <div className="grid min-w-0 flex-1 gap-x-4 sm:grid-cols-[1fr_auto]">
+                  <p className="text-base font-medium text-foreground">
                     {l.title[language]}
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-base text-muted-foreground">
                     {t.activities[l.activity_type]}
                     {typeof l.score === "number" && typeof l.total === "number"
                       ? ` · ${t.parent.firstTryOf(l.score, l.total)}`
                       : ""}
                   </p>
-                  <p className="text-sm text-muted-foreground tabular-nums">
+                  <p className="text-base text-muted-foreground tabular-nums sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:self-center">
                     {l.completedAt ? formatDate(l.completedAt, language) : "—"}
                   </p>
                 </div>
