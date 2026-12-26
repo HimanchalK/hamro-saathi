@@ -330,7 +330,8 @@ const ne = {
       highContrast: { label: "गाढा रङ", body: "अक्षर र बटन प्रस्ट देखिने" },
       colorblindMode: { label: "रङ दृष्टिमैत्री", body: "रङ छुट्याउन गाह्रो हुनेका लागि" },
       calmMode: { label: "शान्त मोड", body: "नरम र शान्त रङ" },
-      dyslexiaFont: { label: "डिस्लेक्सियामैत्री फन्ट", body: "पढ्न सजिलो फन्ट" },
+      darkMode: { label: "अँध्यारो पृष्ठभूमि", body: "कम उज्यालो स्क्रिन" },
+      dyslexiaFont: { label: "डिस्लेक्सियामैत्री फन्ट", body: "फराकिलो अक्षर र बढी खाली ठाउँ" },
     },
   },
 };
@@ -658,7 +659,8 @@ const en: Messages = {
       highContrast: { label: "High contrast", body: "Clearer text and buttons" },
       colorblindMode: { label: "Colour-blind friendly", body: "For people who find colours hard to tell apart" },
       calmMode: { label: "Calm mode", body: "Softer, quieter colours" },
-      dyslexiaFont: { label: "Dyslexia-friendly font", body: "Easier-to-read font" },
+      darkMode: { label: "Dark background", body: "A less bright screen" },
+      dyslexiaFont: { label: "Dyslexia-friendly font", body: "Wider letters and more space" },
     },
   },
 };

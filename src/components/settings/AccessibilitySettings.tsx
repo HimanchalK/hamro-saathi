@@ -12,6 +12,7 @@ const OPTIONS = [
   "highContrast",
   "colorblindMode",
   "calmMode",
+  "darkMode",
   "dyslexiaFont",
 ] as const;
 

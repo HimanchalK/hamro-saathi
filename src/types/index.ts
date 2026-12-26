@@ -46,4 +46,5 @@ export interface AccessibilitySettings {
   reduceMotion: boolean;
   muteSounds: boolean;
   highContrast: boolean;
+  darkMode: boolean;
 }
