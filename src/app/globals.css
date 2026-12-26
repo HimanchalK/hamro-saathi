@@ -129,7 +129,7 @@ html[data-dark-mode="on"] {
   --destructive: oklch(0.68 0.13 25);
 
   --border: oklch(0.34 0.01 230);
-  --input: oklch(0.34 0.01 230);
+  --input: oklch(0.6 0.015 230); /* 3:1, so the edge of a text box can be seen */
   --ring: var(--primary);
 
   --sidebar: var(--card);
@@ -190,6 +190,12 @@ html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *::after {
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) { scroll-behavior: auto; }
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .confetti { display: none; }
 
+/* The breathing circle. With less motion it keeps its size, because a sudden
+   jump would be worse than the movement, and only its shade changes. */
+.breath { scale: 0.62; }
+.breath[data-breath="in"] { scale: 1; background-color: color-mix(in oklab, var(--primary) 26%, transparent); }
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .breath { scale: 1; }
+
 /* The device's own setting counts too, whatever is chosen in the app. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -199,6 +205,7 @@ html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .confetti { display: n
     transition-duration: 0.001ms !important;
   }
   html { scroll-behavior: auto; }
+  .breath { scale: 1; }
 }
 
 html[data-high-contrast="on"] {

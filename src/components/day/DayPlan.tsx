@@ -9,12 +9,14 @@ import { DayEditor } from "@/components/day/DayEditor";
 import { DayList } from "@/components/day/DayList";
 import { NowNext } from "@/components/day/NowNext";
 import { Button } from "@/components/ui/button";
+import { useFocusNext } from "@/hooks/useFocusNext";
 import { useLanguage } from "@/i18n/useLanguage";
 import { getPlan, savePlan, type PlanItem } from "@/services/plan";
 
 export function DayPlan({ childId }: { childId: string }) {
   const { t } = useLanguage();
   const [items, setItems] = useState(() => getPlan(childId));
+  const focusNext = useFocusNext();
   const [editing, setEditing] = useState(items.length === 0);
 
   // The plan can be open in two tabs, so every change starts from what is
@@ -37,7 +39,14 @@ export function DayPlan({ childId }: { childId: string }) {
 
   if (editing) {
     return (
-      <DayEditor items={items} onChange={change} onFinish={() => setEditing(false)} />
+      <DayEditor
+        items={items}
+        onChange={change}
+        onFinish={() => {
+          focusNext("day-now");
+          setEditing(false);
+        }}
+      />
     );
   }
 
@@ -46,17 +55,30 @@ export function DayPlan({ childId }: { childId: string }) {
 
   return (
     <div className="space-y-8">
-      <NowNext items={items} onDone={toggle} />
+      <NowNext
+        items={items}
+        onDone={(id) => {
+          // the button goes away with the last item
+          if (items.filter((i) => !i.done).length === 1) focusNext("day-now");
+          toggle(id);
+        }}
+      />
       <DayList items={items} onToggle={toggle} />
       <div className="no-print flex flex-wrap gap-3">
-        <Button variant="outline" onClick={() => setEditing(true)}>
+        <Button variant="outline" onClick={() => {
+            focusNext("day-edit");
+            setEditing(true);
+          }}>
           <Pencil aria-hidden="true" />
           {t.day.edit}
         </Button>
         {items.some((i) => i.done) ? (
           <Button
             variant="outline"
-            onClick={() => change((saved) => saved.map((i) => ({ ...i, done: false })))}
+            onClick={() => {
+              focusNext("day-now");
+              change((saved) => saved.map((i) => ({ ...i, done: false })));
+            }}
           >
             <RotateCcw aria-hidden="true" />
             {t.day.restart}

@@ -2,13 +2,14 @@
 // Responsibility: the profiles on this device, for siblings or a classroom:
 // show another one, add, rename, or remove one child's data.
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useFocusNext } from "@/hooks/useFocusNext";
 import { useLanguage } from "@/i18n/useLanguage";
 import {
   MAX_NAME_LENGTH,
@@ -34,17 +35,10 @@ export function ChildrenCard({
   const text = t.parent.children;
   const [editing, setEditing] = useState<Editing>(null);
   const [name, setName] = useState("");
-  // the element to focus once the list has been drawn again
-  const focusNext = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (!focusNext.current) return;
-    document.getElementById(focusNext.current)?.focus();
-    focusNext.current = null;
-  });
+  const focusNext = useFocusNext();
 
   function close(focusId: string) {
-    focusNext.current = focusId;
+    focusNext(focusId);
     setEditing(null);
   }
 
@@ -102,7 +96,7 @@ export function ChildrenCard({
                         <Button
                           aria-label={text.forName(child.name, text.show)}
                           onClick={() => {
-                            focusNext.current = "children-title";
+                            focusNext("children-title");
                             setEditing(null);
                             setActiveChildId(child.id);
                           }}

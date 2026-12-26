@@ -8,7 +8,7 @@ import type { Language } from "./language";
 const ne = {
   common: {
     continue: "अघि बढ्नुहोस्",
-    loading: "लोड हुँदैछ...",
+    loading: "लोड हुँदै छ...",
     start: "सुरु गर्नुहोस्",
     back: "फर्कनुहोस्",
     close: "बन्द गर्नुहोस्",
@@ -32,7 +32,7 @@ const ne = {
     otherName: "Hamro Saathi",
     tagline: "सिकाइको कोमल साथी",
     intro:
-      "अटिजम भएका र फरक तरिकाले सिक्ने बालबालिकाका लागि शान्त ठाउँ। मन पर्ने चित्रसँग सिक्ने, चित्रले भन्ने र दिनको योजना बनाउने, आफ्नै गतिमा।",
+      "अटिजम भएका र फरक तरिकाले सिक्ने बालबालिकाका लागि शान्त ठाउँ। मन पर्ने चित्रसँग सिक्ने, चित्र देखाएर भन्ने र दिनको योजना बनाउने, आफ्नै गतिमा।",
     startLearning: "सिक्न सुरु गर्नुहोस्",
     keepLearning: "सिक्ने ठाउँ खोल्नुहोस्",
     tryDemo: "डेमो हेर्नुहोस्",
@@ -78,7 +78,7 @@ const ne = {
     features: {
       activities: {
         title: "मन पर्ने चित्रसँग पाँच गतिविधि",
-        body: "डायनोसोर, सवारी साधन वा जनावरका चित्रले जोडा, गन्ती, क्रम, ढाँचा र छायाँ मिलाउने।",
+        body: "डायनोसोर, सवारी साधन वा जनावरका चित्रले जोडा मिलाउने, गन्ती गर्ने, क्रम मिलाउने, ढाँचा र छायाँ चिन्ने।",
       },
       talk: {
         title: "मलाई भन्नु छ",
@@ -94,15 +94,15 @@ const ne = {
       },
       feedback: {
         title: "कोमल प्रतिक्रिया",
-        body: "समयको दबाब छैन, अंक काटिँदैन। नमिले फेरि प्रयास गर्न सकिन्छ।",
+        body: "समयको दबाब छैन, अङ्क काटिँदैन। नमिले फेरि प्रयास गर्न सकिन्छ।",
       },
       parents: {
         title: "अभिभावक ड्यासबोर्ड",
-        body: "पूरा भएका पाठ हेर्नुहोस्, एकभन्दा बढी बच्चाको प्रोफाइल राख्नुहोस् र जानकारीको प्रति बचत गर्नुहोस्।",
+        body: "पूरा भएका पाठ हेर्नुहोस्, एकभन्दा बढी बच्चाको प्रोफाइल राख्नुहोस् र जानकारीको प्रतिलिपि राख्नुहोस्।",
       },
     },
     stepsTitle: "यसरी चल्छ",
-    stepsIntro: "शान्त र रमाइलो सिकाइका तीन सजिला चरण।",
+    stepsIntro: "शान्त र रमाइलो सिकाइका तीन चरण।",
     steps: [
       {
         title: "रुचि छान्नुहोस्",
@@ -117,7 +117,7 @@ const ne = {
         body: "अभिभावकले बच्चाको प्रगति हेर्न र साना सफलतामा सँगै खुसी हुन सक्छन्।",
       },
     ],
-    accessTitle: "सबैका लागि पहुँचयोग्य",
+    accessTitle: "आफूअनुसार मिलाउन मिल्ने",
     accessIntro: "हरेक बच्चा फरक तरिकाले सिक्छ। त्यसैले सेटिङ उनीहरूअनुसार मिलाउन सकिन्छ।",
     access: {
       calm: {
@@ -125,7 +125,7 @@ const ne = {
         body: "नरम रङ र कम हलचल। चाहेमा अँध्यारो पृष्ठभूमि र बन्द आवाज पनि।",
       },
       font: {
-        title: "पढ्न फराकिलो अक्षर",
+        title: "पढ्न सहज हुने अक्षर",
         body: "अक्षर ठूलो बनाउन, र शब्द तथा हरफबीच बढी खाली ठाउँ राख्न सकिन्छ।",
       },
       input: {
@@ -145,7 +145,7 @@ const ne = {
   },
   onboarding: {
     title: "हाम्रो साथीमा स्वागत छ",
-    intro: "दुई सजिला चरणमा सिक्ने ठाउँ तयार गरौँ।",
+    intro: "दुई चरणमा सिक्ने ठाउँ तयार गरौँ।",
     step: (current: number, total: number) => `चरण ${n(current)} / ${n(total)}`,
     nameTitle: "तपाईंको नाम के हो?",
     nameHint: "यो नाम तपाईंको सिक्ने ठाउँमा देखिन्छ।",
@@ -158,7 +158,7 @@ const ne = {
       vehicle: "कार, ट्रक र रेल",
       animal: "साना र ठूला जनावर",
     },
-    creating: "तपाईंको सिक्ने ठाउँ बन्दैछ...",
+    creating: "तपाईंको सिक्ने ठाउँ बन्दै छ...",
     failed: "सुरु गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
   },
   demo: {
@@ -187,7 +187,7 @@ const ne = {
     newAchievement: "नयाँ उपलब्धि",
     achievementStatus: {
       locked: "बाँकी",
-      in_progress: "हुँदैछ",
+      in_progress: "हुँदै छ",
       unlocked: "पाइयो",
     },
     settings: "सेटिङ",
@@ -196,16 +196,25 @@ const ne = {
     title: "मलाई भन्नु छ",
     short: "चित्र देखाएर भन्ने",
     intro: "एउटा चित्र थिच्नुहोस् र अरूलाई देखाउनुहोस्।",
-    groups: { needs: "मलाई चाहियो", answers: "जवाफ", feelings: "मलाई यस्तो छ" },
+    groups: {
+      now: "अहिले नै भन्नु छ",
+      needs: "मलाई चाहियो",
+      answers: "जवाफ",
+      feelings: "मलाई यस्तो लागेको छ",
+    },
     own: "आफ्नै कार्ड",
     ownIntro: "परिवारले धेरै प्रयोग गर्ने कुरा यहाँ लेख्न सक्नुहुन्छ। यो यही उपकरणमा रहन्छ।",
     ownLabel: "के लेख्ने?",
     add: "कार्ड थप्नुहोस्",
+    edit: "कार्ड हटाउनुहोस्",
+    editDone: "कार्ड हटाउन सकियो",
+    added: (text: string) => `कार्ड थपियो: ${text}`,
+    removed: (text: string) => `कार्ड हटाइयो: ${text}`,
     remove: (text: string) => `हटाउनुहोस्: ${text}`,
   },
   day: {
     title: "मेरो दिन",
-    short: "अब के, त्यसपछि के",
+    short: "अहिले के, त्यसपछि के",
     intro: "दिनको योजना चित्रमा। मन लागेको बेला बदल्न सकिन्छ।",
     now: "अहिले",
     next: "त्यसपछि",
@@ -237,11 +246,11 @@ const ne = {
     title: "शान्त कुना",
     short: "एकछिन आराम गर्ने ठाउँ",
     intro: "मन लागेसम्म यहाँ बस्न सक्नुहुन्छ।",
-    breathe: "बिस्तारै सास",
+    breathe: "बिस्तारै सास फेरौँ",
     press: "थिच्नुहोस्",
     breath: { in: "सास लिनुहोस्", out: "सास छोड्नुहोस्" },
-    breatheHelp: "थिच्दा गोलो ठूलो वा सानो हुन्छ। आफ्नै गतिमा थिच्नुहोस्।",
-    ideas: "मलाई के मन पर्छ?",
+    breatheHelp: "थिच्दा गोलो फेरिन्छ। आफ्नै गतिमा थिच्नुहोस्।",
+    ideas: "के गर्दा राम्रो लाग्छ?",
     ideasIntro: "एउटा छानेर नजिकको मान्छेलाई देखाउन सक्नुहुन्छ।",
   },
   activity: {
@@ -342,10 +351,10 @@ const ne = {
   },
   parent: {
     label: "अभिभावक ड्यासबोर्ड",
-    dataTitle: "सुरक्षित जानकारी",
+    dataTitle: "राखिएको जानकारी",
     dataBody:
       "यही ब्राउजरमा मात्र यी कुरा राखिन्छन्: बच्चाको नाम, रुचि, पूरा गरेका पाठ, उत्तर र समय, निरन्तरता, छानेको तह, पाठमा रोकिएको ठाउँ, अन्तिम पटक छानेको मुड, दिनको योजना र आफैँ बनाएका बोल्ने कार्ड। यो कतै पठाइँदैन।",
-    dataDelete: "सुरक्षित जानकारी मेटाउनुहोस्",
+    dataDelete: "राखिएको जानकारी मेटाउनुहोस्",
     dataConfirm: "यस उपकरणमा भएका सबै बच्चाको जानकारी मेटिनेछ। यो फिर्ता ल्याउन सकिँदैन।",
     dataKeep: "नमेटाउनुहोस्",
     dataDeleteNow: "सबै मेटाउनुहोस्",
@@ -366,10 +375,11 @@ const ne = {
       settings: "सेटिङ",
       data: "यस उपकरणको जानकारी",
     },
-    weekdays: ["आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि"],
+    weekdays: ["आइत", "सोम", "मङ्गल", "बुध", "बिही", "शुक्र", "शनि"],
     firstTry: "पहिलो पटकमै मिलेका उत्तर",
     firstTryOf: (matched: number, total: number) =>
       `${n(total)} मध्ये ${n(matched)} पहिलो पटकमै मिल्यो`,
+    noneFinished: "पाठ पूरा गरिएको छैन।",
     otherAnswers: "अन्य उत्तर",
     today: "आज",
     activeDays: "पाठ पूरा गरेका दिन",
@@ -437,12 +447,12 @@ const ne = {
     options: {
       largeText: { label: "ठूलो अक्षर", body: "अक्षर ठूलो बनाउनुहोस्" },
       reduceMotion: { label: "कम हलचल", body: "एनिमेसन कम गर्नुहोस्" },
-      muteSounds: { label: "आवाज बन्द", body: "प्रतिक्रियाको आवाज बन्द गर्नुहोस्" },
-      highContrast: { label: "गाढा रङ", body: "अक्षर र बटन प्रस्ट देखिने" },
+      muteSounds: { label: "आवाज बन्द", body: "उत्तरपछि आउने आवाज मात्र बन्द हुन्छ" },
+      highContrast: { label: "प्रस्ट रङ", body: "अक्षर र बटन प्रस्ट देखिने" },
       colorblindMode: { label: "रङ दृष्टिमैत्री", body: "रङ छुट्याउन गाह्रो हुनेका लागि" },
       calmMode: { label: "शान्त मोड", body: "नरम र शान्त रङ" },
       darkMode: { label: "अँध्यारो पृष्ठभूमि", body: "कम उज्यालो स्क्रिन" },
-      dyslexiaFont: { label: "डिस्लेक्सियामैत्री फन्ट", body: "फराकिलो अक्षर र बढी खाली ठाउँ" },
+      dyslexiaFont: { label: "डिस्लेक्सियामैत्री फन्ट", body: "शब्द र हरफबीच बढी खाली ठाउँ" },
     },
   },
 };
@@ -546,7 +556,7 @@ const en: Messages = {
       },
     },
     stepsTitle: "How It Works",
-    stepsIntro: "Three simple steps to calmer, more enjoyable learning.",
+    stepsIntro: "Three steps to calmer, more enjoyable learning.",
     steps: [
       {
         title: "Choose an Interest",
@@ -590,7 +600,7 @@ const en: Messages = {
   },
   onboarding: {
     title: "Welcome to Hamro Saathi",
-    intro: "Let's set up your learning space in two simple steps.",
+    intro: "Let's set up your learning space in two steps.",
     step: (current, total) => `Step ${current} of ${total}`,
     nameTitle: "What's your name?",
     nameHint: "It will appear in your learning space.",
@@ -640,11 +650,15 @@ const en: Messages = {
     title: "I want to say",
     short: "Say it with a picture",
     intro: "Press a picture and show it to someone.",
-    groups: { needs: "I need", answers: "Answers", feelings: "I feel" },
+    groups: { now: "Right now", needs: "I need", answers: "Answers", feelings: "I feel" },
     own: "Our own cards",
     ownIntro: "Add things your family often says. They stay on this device.",
     ownLabel: "What should it say?",
     add: "Add card",
+    edit: "Remove cards",
+    editDone: "Finish removing",
+    added: (text) => `Card added: ${text}`,
+    removed: (text) => `Card removed: ${text}`,
     remove: (text) => `Remove: ${text}`,
   },
   day: {
@@ -684,7 +698,7 @@ const en: Messages = {
     breathe: "Slow breaths",
     press: "Press here",
     breath: { in: "Breathe in", out: "Breathe out" },
-    breatheHelp: "The circle grows or shrinks when you press it. Go at your own pace.",
+    breatheHelp: "The circle changes when you press it. Go at your own pace.",
     ideas: "What would feel good?",
     ideasIntro: "You can choose one and show it to someone near you.",
   },
@@ -812,6 +826,7 @@ const en: Messages = {
     firstTry: "Answers matched on the first try",
     firstTryOf: (matched: number, total: number) =>
       `${matched} of ${total} matched on the first try`,
+    noneFinished: "No lessons finished.",
     otherAnswers: "Other answers",
     today: "Today",
     activeDays: "Days with a finished lesson",
@@ -881,12 +896,12 @@ const en: Messages = {
     options: {
       largeText: { label: "Large text", body: "Make text larger" },
       reduceMotion: { label: "Reduce motion", body: "Fewer animations" },
-      muteSounds: { label: "Mute sounds", body: "Turn off sound feedback" },
+      muteSounds: { label: "Mute sounds", body: "Turns off only the sounds after an answer" },
       highContrast: { label: "High contrast", body: "Clearer text and buttons" },
       colorblindMode: { label: "Colour-blind friendly", body: "For people who find colours hard to tell apart" },
       calmMode: { label: "Calm mode", body: "Softer, quieter colours" },
       darkMode: { label: "Dark background", body: "A less bright screen" },
-      dyslexiaFont: { label: "Dyslexia-friendly font", body: "Wider letters and more space" },
+      dyslexiaFont: { label: "Dyslexia-friendly font", body: "Wider English letters, and more space between words and lines" },
     },
   },
 };

@@ -35,7 +35,7 @@ export function ProgressChart({
       <CardContent className="space-y-4 py-5">
         <div className="space-y-1">
           <p className="text-lg font-medium text-foreground">
-            {t.parent.firstTryOf(matched, total)}
+            {total > 0 ? t.parent.firstTryOf(matched, total) : t.parent.noneFinished}
           </p>
           <p className="text-sm text-muted-foreground">
             {t.parent.activeDays}: {t.activity.counted(activeDays, 7)}
@@ -74,7 +74,9 @@ export function ProgressChart({
                   : "–"}
               </span>
               <span className="sr-only">
-                {t.parent.firstTryOf(p.correct, p.total)}
+                {p.total > 0
+                  ? t.parent.firstTryOf(p.correct, p.total)
+                  : t.parent.noneFinished}
               </span>
             </li>
           ))}

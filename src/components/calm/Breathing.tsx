@@ -1,9 +1,9 @@
 // components/calm/Breathing.tsx
-// Responsibility: a circle that grows and shrinks when the child presses it.
+// Responsibility: a circle that grows and shrinks when the child presses it
+// (with less motion it only changes shade, see .breath in globals.css).
 // The child sets the pace: there is no timer, count or goal.
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/useLanguage";
 
 export function Breathing() {
@@ -26,18 +26,19 @@ export function Breathing() {
       >
         <span
           aria-hidden="true"
-          className={cn(
-            "col-start-1 row-start-1 size-64 rounded-full bg-primary/15 ring-2 ring-primary/40 transition-transform duration-[3000ms] ease-in-out",
-            breath === "in" ? "scale-100" : "scale-[0.62]",
-          )}
+          data-breath={breath}
+          className="breath col-start-1 row-start-1 size-64 rounded-full bg-primary/15 ring-2 ring-primary/40 transition-all duration-[3000ms] ease-in-out"
         />
         <span
-          role="status"
           className="z-10 col-start-1 row-start-1 max-w-36 font-heading text-2xl font-semibold text-foreground"
         >
           {breath === null ? t.calm.press : t.calm.breath[breath]}
         </span>
       </button>
+      {/* outside the button, which would otherwise have no name of its own */}
+      <p role="status" className="sr-only">
+        {breath === null ? "" : t.calm.breath[breath]}
+      </p>
       <p id="calm-breathe-help" className="max-w-md text-base text-muted-foreground">
         {t.calm.breatheHelp}
       </p>

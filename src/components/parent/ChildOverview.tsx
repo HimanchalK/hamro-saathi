@@ -46,7 +46,10 @@ export function ChildOverview({
 
         <dl className="grid gap-3 pt-2 sm:grid-cols-3">
           <Stat label={t.parent.interest} value={t.interests[child.interest_tag]} />
-          <Stat label={t.parent.streak} value={t.parent.days(currentStreak)} />
+          {/* a streak that ended is not announced */}
+          {currentStreak > 0 ? (
+            <Stat label={t.parent.streak} value={t.parent.days(currentStreak)} />
+          ) : null}
           <Stat
             label={t.parent.completed}
             value={t.activity.counted(completedLessons, totalLessons)}

@@ -15,6 +15,7 @@ import { INTERESTS } from "@/data/interests";
 import { useChild } from "@/hooks/useChild";
 import { useLanguage } from "@/i18n/useLanguage";
 import { DEMO_CHILD_ID } from "@/services/demo";
+import { focusOnOpen } from "@/lib/focusOnOpen";
 import { getLevel } from "@/services/level";
 import { getProgress } from "@/services/progress";
 import { getPosition } from "@/services/resume";
@@ -59,7 +60,11 @@ export default function DashboardPage() {
             alt=""
             className="size-16 shrink-0 object-contain p-1"
           />
-          <h1 className="text-3xl font-semibold wrap-anywhere sm:text-4xl">
+          <h1
+            ref={focusOnOpen}
+            tabIndex={-1}
+            className="text-3xl font-semibold wrap-anywhere outline-none sm:text-4xl"
+          >
             {t.dashboard.hello(isDemo ? t.demo.childName : child.name)}
           </h1>
         </div>

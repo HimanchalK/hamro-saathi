@@ -12,7 +12,7 @@ export interface TalkCard {
   readonly sentence: Localized;
 }
 
-export type TalkGroup = "answers" | "needs" | "feelings";
+export type TalkGroup = "now" | "answers" | "needs" | "feelings";
 
 const card = (
   id: string,
@@ -27,27 +27,31 @@ const card = (
 });
 
 export const TALK_CARDS: Readonly<Record<TalkGroup, readonly TalkCard[]>> = {
+  // what a child may need to say in a hurry, so it is always at the top
+  now: [
+    card("stop", ["रोक्नुहोस्", "कृपया रोक्नुहोस्।"], ["Stop", "Please stop."]),
+    card("help", ["मद्दत", "मलाई मद्दत चाहियो।"], ["Help", "I need help."]),
+    card("hurt", ["दुख्यो", "मलाई दुखेको छ।"], ["It hurts", "Something hurts."]),
+    card("dont-want", ["चाहिँदैन", "मलाई यो चाहिँदैन।"], ["I don't want it", "I don't want this."]),
+    card("toilet", ["शौचालय", "मलाई शौचालय जानु छ।"], ["Toilet", "I need the toilet."]),
+    card("no-touch", ["नछुनुहोस्", "कृपया मलाई नछुनुहोस्।"], ["Don't touch", "Please don't touch me."]),
+  ],
   answers: [
     card("yes", ["हो", "हो।"], ["Yes", "Yes."]),
     card("no", ["होइन", "होइन।"], ["No", "No."]),
-    card("stop", ["रोक्नुहोस्", "कृपया रोक्नुहोस्।"], ["Stop", "Please stop."]),
     card("wait", ["पर्खनुहोस्", "कृपया एकछिन पर्खनुहोस्।"], ["Wait", "Please wait a little."]),
     card("finished", ["सकियो", "मेरो सकियो।"], ["Finished", "I am finished."]),
     card("confused", ["बुझिनँ", "मैले बुझिनँ। फेरि भन्नुहोस्।"], ["I don't understand", "I don't understand. Please say it again."]),
   ],
   needs: [
-    card("help", ["मद्दत", "मलाई मद्दत चाहियो।"], ["Help", "I need help."]),
-    card("toilet", ["शौचालय", "मलाई शौचालय जानु छ।"], ["Toilet", "I need the toilet."]),
     card("water", ["पानी", "मलाई पानी चाहियो।"], ["Water", "I want water."]),
     card("rice", ["खाना", "मलाई खाना चाहियो।"], ["Food", "I want food."]),
     card("rest", ["विश्राम", "मलाई विश्राम चाहियो।"], ["Rest", "I need a rest."]),
     card("noise", ["धेरै आवाज", "यहाँ धेरै आवाज छ।"], ["Too loud", "It is too loud here."]),
     card("alone", ["एक्लै", "म केही बेर एक्लै बस्न चाहन्छु।"], ["Alone", "I want to be alone for a while."]),
-    card("no-touch", ["नछुनुहोस्", "कृपया मलाई नछुनुहोस्।"], ["Don't touch", "Please don't touch me."]),
     card("home", ["घर", "म घर जान चाहन्छु।"], ["Home", "I want to go home."]),
   ],
   feelings: [
-    card("hurt", ["दुख्यो", "मलाई दुखेको छ।"], ["It hurts", "Something hurts."]),
     card("tired", ["थकाइ", "मलाई थकाइ लागेको छ।"], ["Tired", "I am tired."]),
     card("happy", ["खुसी", "म खुसी छु।"], ["Happy", "I am happy."]),
     card("sad", ["दुखी", "म दुखी छु।"], ["Sad", "I am sad."]),
@@ -60,7 +64,7 @@ export const TALK_CARDS: Readonly<Record<TalkGroup, readonly TalkCard[]>> = {
 
 // Things that some children find calming. Choosing one shows it to an adult.
 export const CALM_CARDS: readonly TalkCard[] = [
-  card("quiet-place", ["शान्त ठाउँ", "म शान्त ठाउँमा जान चाहन्छु।"], ["Quiet place", "I want to go somewhere quiet."], "cards/alone.png"),
+  card("quiet-place", ["शान्त ठाउँ", "म शान्त ठाउँमा जान चाहन्छु।"], ["Quiet place", "I want to go somewhere quiet."]),
   card("headphones", ["हेडफोन", "म हेडफोन लगाउन चाहन्छु।"], ["Headphones", "I want to wear headphones."]),
   card("blanket", ["ओढ्ने", "मलाई ओढ्ने चाहियो।"], ["Blanket", "I want a blanket."]),
   card("squeeze", ["हातले थिच्ने", "म नरम कुरा हातले थिच्न चाहन्छु।"], ["Squeeze", "I want something soft to squeeze."]),

@@ -21,6 +21,7 @@ export default function OnboardingPage() {
   const router = useRouter();
 
   const [step, setStep] = useState(1);
+  const [returning, setReturning] = useState(false);
 
   const [name, setName] = useState("");
 
@@ -78,6 +79,7 @@ export default function OnboardingPage() {
             value={name}
             onChange={setName}
             onContinue={handleNameContinue}
+            returning={returning}
           />
         )}
 
@@ -86,7 +88,10 @@ export default function OnboardingPage() {
             selected={interest}
             onSelect={setInterest}
             onContinue={handleInterestContinue}
-            onBack={() => setStep(1)}
+            onBack={() => {
+              setReturning(true);
+              setStep(1);
+            }}
           />
         )}
 

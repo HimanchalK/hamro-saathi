@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useLanguage } from "@/i18n/useLanguage";
 
 const TOOLS = [
-  { id: "talk", href: "/talk", image: "help" },
-  { id: "day", href: "/my-day", image: "school" },
+  { id: "talk", href: "/talk", image: "talk" },
+  { id: "day", href: "/my-day", image: "day" },
   { id: "calm", href: "/calm", image: "breathe" },
 ] as const;
 

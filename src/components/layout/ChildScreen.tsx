@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { LanguageToggle } from "@/components/language/LanguageToggle";
 import { buttonVariants } from "@/components/ui/button";
+import { focusOnOpen } from "@/lib/focusOnOpen";
 import { useLanguage } from "@/i18n/useLanguage";
 
 interface ChildScreenProps {
@@ -27,7 +28,9 @@ export function ChildScreen({ title, intro, children }: ChildScreenProps) {
         <LanguageToggle />
       </div>
       <div className="space-y-1">
-        <h1 className="text-3xl font-semibold text-foreground">{title}</h1>
+        <h1 ref={focusOnOpen} tabIndex={-1} className="text-3xl font-semibold text-foreground outline-none">
+          {title}
+        </h1>
         <p className="no-print text-lg text-muted-foreground">{intro}</p>
       </div>
       {children}

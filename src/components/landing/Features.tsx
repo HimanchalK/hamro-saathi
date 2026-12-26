@@ -5,8 +5,8 @@ import { useLanguage } from "@/i18n/useLanguage";
 
 const FEATURES = [
   { id: "activities", image: "dinosaur/dinosaur1" },
-  { id: "talk", image: "cards/help" },
-  { id: "day", image: "cards/school" },
+  { id: "talk", image: "cards/talk" },
+  { id: "day", image: "cards/day" },
   { id: "calm", image: "cards/breathe" },
   { id: "feedback", image: "cards/happy" },
   { id: "parents", image: "cards/grandparents" },

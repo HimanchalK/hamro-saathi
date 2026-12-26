@@ -3,12 +3,13 @@
 // speaking. What is chosen is not saved or counted.
 
 import { useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Check, Pencil, Plus, Trash2 } from "lucide-react";
 import { PictureButton } from "@/components/talk/PictureButton";
 import { ShowCard } from "@/components/talk/ShowCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TALK_CARDS, type TalkCard, type TalkGroup } from "@/data/cards";
+import { useFocusNext } from "@/hooks/useFocusNext";
 import { useLanguage } from "@/i18n/useLanguage";
 import {
   addOwnCard,
@@ -19,7 +20,7 @@ import {
   type OwnCard,
 } from "@/services/ownCards";
 
-const GROUPS: readonly TalkGroup[] = ["needs", "answers", "feelings"];
+const GROUPS: readonly TalkGroup[] = ["now", "needs", "answers", "feelings"];
 export const PICTURE_GRID = "grid grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5";
 
 export function TalkBoard({ childId }: { childId: string }) {
@@ -27,9 +28,34 @@ export function TalkBoard({ childId }: { childId: string }) {
   const [shown, setShown] = useState<TalkCard | OwnCard | null>(null);
   const [own, setOwn] = useState(() => getOwnCards(childId));
   const [text, setText] = useState("");
+  // Removing is a separate step, so a child reaching for a card cannot delete it.
+  const [removing, setRemoving] = useState(false);
+  const [status, setStatus] = useState("");
+  const focusNext = useFocusNext();
+
+  function add() {
+    if (!text.trim()) return;
+    const next = addOwnCard(childId, text);
+    // the button is disabled until there is text, and the form goes when full
+    focusNext(next.length < MAX_OWN_CARDS ? "talk-own-text" : "talk-own");
+    setOwn(next);
+    setStatus(t.talk.added(text.trim()));
+    setText("");
+  }
+
+  function remove(index: number) {
+    const neighbour = own[index + 1] ?? own[index - 1];
+    focusNext(neighbour ? `talk-remove-${neighbour.id}` : "talk-own");
+    setOwn(removeOwnCard(childId, own[index].id));
+    setStatus(t.talk.removed(own[index].text));
+    if (!neighbour) setRemoving(false);
+  }
 
   return (
     <div className="space-y-10">
+      <p role="status" className="sr-only">
+        {status}
+      </p>
       {GROUPS.map((group) => (
         <section key={group} aria-labelledby={`talk-${group}`} className="space-y-3">
           <h2 id={`talk-${group}`} className="text-xl font-semibold">
@@ -50,7 +76,7 @@ export function TalkBoard({ childId }: { childId: string }) {
 
       <section aria-labelledby="talk-own" className="space-y-3">
         <div>
-          <h2 id="talk-own" className="text-xl font-semibold">
+          <h2 id="talk-own" tabIndex={-1} className="text-xl font-semibold outline-none">
             {t.talk.own}
           </h2>
           <p className="text-base text-muted-foreground">{t.talk.ownIntro}</p>
@@ -58,7 +84,7 @@ export function TalkBoard({ childId }: { childId: string }) {
 
         {own.length > 0 ? (
           <ul className="grid gap-3 sm:grid-cols-2">
-            {own.map((card) => (
+            {own.map((card, index) => (
               <li key={card.id} className="flex items-stretch gap-2">
                 <button
                   type="button"
@@ -67,13 +93,16 @@ export function TalkBoard({ childId }: { childId: string }) {
                 >
                   {card.text}
                 </button>
-                <Button
-                  variant="outline"
-                  aria-label={t.talk.remove(card.text)}
-                  onClick={() => setOwn(removeOwnCard(childId, card.id))}
-                >
-                  <Trash2 aria-hidden="true" />
-                </Button>
+                {removing ? (
+                  <Button
+                    id={`talk-remove-${card.id}`}
+                    variant="outline"
+                    aria-label={t.talk.remove(card.text)}
+                    onClick={() => remove(index)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </Button>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -84,13 +113,13 @@ export function TalkBoard({ childId }: { childId: string }) {
             className="flex flex-col gap-3 sm:flex-row sm:items-end"
             onSubmit={(event) => {
               event.preventDefault();
-              setOwn(addOwnCard(childId, text));
-              setText("");
+              add();
             }}
           >
             <label className="flex-1 space-y-1 text-base">
               <span>{t.talk.ownLabel}</span>
               <Input
+                id="talk-own-text"
                 value={text}
                 maxLength={MAX_OWN_TEXT}
                 onChange={(event) => setText(event.target.value)}
@@ -102,6 +131,13 @@ export function TalkBoard({ childId }: { childId: string }) {
               {t.talk.add}
             </Button>
           </form>
+        ) : null}
+
+        {own.length > 0 ? (
+          <Button variant="outline" onClick={() => setRemoving(!removing)}>
+            {removing ? <Check aria-hidden="true" /> : <Pencil aria-hidden="true" />}
+            {removing ? t.talk.editDone : t.talk.edit}
+          </Button>
         ) : null}
       </section>
 

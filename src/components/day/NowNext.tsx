@@ -21,12 +21,25 @@ export function NowNext({ items, onDone }: NowNextProps) {
       {now ? (
         <div className="grid items-stretch gap-3 sm:grid-cols-[3fr_auto_2fr]">
           <div className="flex flex-col items-center gap-3 rounded-3xl bg-card p-6 text-center ring-2 ring-primary">
-            <h2 className="text-xl font-semibold text-primary">{t.day.now}</h2>
+            <h2
+              id="day-now"
+              tabIndex={-1}
+              className="text-xl font-semibold text-primary outline-none"
+            >
+              {t.day.now}
+            </h2>
             <PlanPicture item={now} className="size-40 object-contain p-1" />
             <p className="font-heading text-3xl font-semibold wrap-anywhere">
               {planLabel(now, language)}
             </p>
-            <Button size="lg" onClick={() => onDone(now.id)}>
+            <Button
+              size="lg"
+              onClick={(event) => {
+                // The button stays here for the next item, so the second press
+                // of a double press would tick something not done yet.
+                if (event.detail <= 1) onDone(now.id);
+              }}
+            >
               <Check aria-hidden="true" />
               {t.day.done}
             </Button>
@@ -51,7 +64,9 @@ export function NowNext({ items, onDone }: NowNextProps) {
         </div>
       ) : (
         <div className="rounded-3xl bg-card p-8 text-center ring-1 ring-border">
-          <h2 className="text-2xl font-semibold">{t.day.allDone}</h2>
+          <h2 id="day-now" tabIndex={-1} className="text-2xl font-semibold outline-none">
+            {t.day.allDone}
+          </h2>
         </div>
       )}
     </section>

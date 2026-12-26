@@ -11,14 +11,8 @@ import type { Language } from "@/i18n/language";
 function subscribe(onChange: () => void): () => void {
   if (!("speechSynthesis" in window)) return () => {};
   window.speechSynthesis.addEventListener?.("voiceschanged", onChange);
-  // the settings page changes this attribute when sounds are muted
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributeFilter: ["data-mute-sounds"],
-  });
   return () => {
     window.speechSynthesis.removeEventListener?.("voiceschanged", onChange);
-    observer.disconnect();
   };
 }
 
@@ -29,16 +23,15 @@ function findVoice(language: Language) {
     .find((v) => v.localService && v.lang.toLowerCase().startsWith(language));
 }
 
-const isMuted = () =>
-  document.documentElement.getAttribute("data-mute-sounds") === "on";
-
-// Returns null when the device has no voice for this language, or when sounds
-// are off, so a button that would do nothing is never shown.
+// Returns null when the device has no voice for this language, so a button that
+// would do nothing is never shown. "Mute sounds" does not count here: it is for
+// sounds that play by themselves after an answer, and hiding this button would
+// take away help with reading.
 export function useSpeech(): ((text: string) => void) | null {
   const { language } = useLanguage();
   const available = useSyncExternalStore(
     subscribe,
-    () => !isMuted() && findVoice(language) !== undefined,
+    () => findVoice(language) !== undefined,
     () => false,
   );
   if (!available) return null;

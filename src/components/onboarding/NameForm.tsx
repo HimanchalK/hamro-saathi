@@ -8,9 +8,11 @@ interface NameFormProps {
   value: string;
   onChange: (value: string) => void;
   onContinue: () => void;
+  // coming back to change the name, not on the first visit
+  returning: boolean;
 }
 
-export function NameForm({ value, onChange, onContinue }: NameFormProps) {
+export function NameForm({ value, onChange, onContinue, returning }: NameFormProps) {
   const { t } = useLanguage();
   return (
     <div className="mx-auto w-full max-w-md space-y-5">
@@ -24,6 +26,7 @@ export function NameForm({ value, onChange, onContinue }: NameFormProps) {
       </div>
 
       <Input
+        autoFocus={returning}
         type="text"
         placeholder={t.onboarding.namePlaceholder}
         value={value}

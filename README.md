@@ -88,7 +88,7 @@ This creates a predictable learning path and reduces confusion.
 
 These never lock, and nothing in them is scored.
 
-- **I want to say (मलाई भन्नु छ):** picture cards for needs, answers and feelings. A card fills the screen so someone else can read it. Families can add cards in their own words.
+- **I want to say (मलाई भन्नु छ):** picture cards for needs, answers and feelings, with the most urgent ones ("Stop", "It hurts", "I don't want it") first. A card fills the screen so someone else can read it. Families can add cards in their own words.
 - **My Day (मेरो दिन):** a picture plan showing what is now and what comes next. Families build it from 29 pictures or their own words, tick things off, and can print it. It uses no clock, reminders or automatic resets.
 - **Calm Corner (शान्त कुना):** a breathing circle that moves only when it is pressed, and pictures of things that may feel good, to show to an adult.
 
@@ -145,7 +145,7 @@ Features include:
 - High contrast and large text
 - Every activity can be completed with a keyboard alone
 - Pictures and moves are described for screen readers
-- A Listen button for instructions and talk cards, on devices that have their own voice for the language. Many devices have no Nepali voice, and then the button is not shown. Names and text a family typed are never read aloud, because some browsers send text to a server to be spoken.
+- A Listen button for instructions and talk cards, on devices that have their own voice for the language. Many devices have no Nepali voice, and then the button is not shown. Names and text a family typed are never read aloud, because some browsers send text to a server to be spoken. "Mute sounds" turns off only the sounds after an answer, not this button.
 
 ---
 

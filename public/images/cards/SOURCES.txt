@@ -1,5 +1,6 @@
 Pictograms: Sergio Palao / ARASAAC (https://arasaac.org), property of the Government of Aragon, CC BY-NC-SA 4.0.
 Resized and reduced to 128 colours. no-touch.png adds a cross to pictogram 34098.
+change.png was drawn for this project.
 
 yes.png  https://arasaac.org/pictograms/en/5583
 no.png  https://arasaac.org/pictograms/en/5525
@@ -43,7 +44,6 @@ visit.png  https://arasaac.org/pictograms/en/4772
 walk.png  https://arasaac.org/pictograms/en/8651
 medicine.png  https://arasaac.org/pictograms/en/8163
 grandparents.png  https://arasaac.org/pictograms/en/30482
-change.png  https://arasaac.org/pictograms/en/40019
 out.png  https://arasaac.org/pictograms/en/28689
 breathe.png  https://arasaac.org/pictograms/en/34508
 headphones.png  https://arasaac.org/pictograms/en/11208
@@ -52,8 +52,12 @@ squeeze.png  https://arasaac.org/pictograms/en/11180
 stretch.png  https://arasaac.org/pictograms/en/36637
 sock.png  https://arasaac.org/pictograms/en/8339
 shoe.png  https://arasaac.org/pictograms/en/14534
-laces.png  https://arasaac.org/pictograms/en/37934
+laces.png  https://arasaac.org/pictograms/en/17026
 undress.png  https://arasaac.org/pictograms/en/11233
 shower.png  https://arasaac.org/pictograms/en/26803
 shampoo.png  https://arasaac.org/pictograms/en/2699
 towel.png  https://arasaac.org/pictograms/en/2593
+dont-want.png  https://arasaac.org/pictograms/en/29129
+quiet-place.png  https://arasaac.org/pictograms/en/32826
+day.png  https://arasaac.org/pictograms/en/3071
+talk.png  https://arasaac.org/pictograms/en/31882

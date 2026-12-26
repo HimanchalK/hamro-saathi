@@ -1,8 +1,8 @@
 // components/onboarding/InterestSelector.tsx
-import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { INTERESTS } from "@/data/interests";
+import { focusOnOpen } from "@/lib/focusOnOpen";
 import { useLanguage } from "@/i18n/useLanguage";
 import type { Interest } from "@/types";
 
@@ -21,15 +21,12 @@ export function InterestSelector({
 }: InterestSelectorProps) {
   const { t } = useLanguage();
 
-  // The name form is gone, so tell keyboard and screen reader users where they are.
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => titleRef.current?.focus(), []);
-
   return (
     <div className="w-full space-y-6">
       <div className="space-y-1">
         <h2
-          ref={titleRef}
+          // the name form is gone, so say where the child is now
+          ref={focusOnOpen}
           id="interest-title"
           tabIndex={-1}
           className="text-2xl font-medium text-foreground outline-none"

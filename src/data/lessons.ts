@@ -9,7 +9,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "matching",
     activity_type: "matching",
     interest_tag: null,
-    title: { ne: "मिल्ने चित्र", en: "Matching Pictures" },
+    title: { ne: "जोडा मिलाउने", en: "Matching Pictures" },
     description: { ne: "उस्तै चित्र छान्नुहोस्", en: "Choose the same picture" },
     sort_order: 1,
   },
@@ -42,7 +42,7 @@ export const LESSONS: readonly Lesson[] = [
     activity_type: "shadows",
     interest_tag: null,
     title: { ne: "छायाँ", en: "Shadows" },
-    description: { ne: "छायाँको चित्र छान्नुहोस्", en: "Find the picture for each shadow" },
+    description: { ne: "छायाँ कुन चित्रको हो, छान्नुहोस्", en: "Find the picture for each shadow" },
     sort_order: 5,
   },
 ];
