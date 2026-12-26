@@ -27,7 +27,7 @@ export function InterestSettings({ childId, onChange }: InterestSettingsProps) {
 
   return (
     <fieldset>
-      <legend className="text-xl font-semibold text-foreground">
+      <legend className="font-heading text-xl font-semibold text-foreground">
         {t.interestSettings.title}
       </legend>
       <p className="text-base text-muted-foreground">{t.interestSettings.intro}</p>

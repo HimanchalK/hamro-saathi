@@ -85,7 +85,7 @@ export function Hero() {
                   alt=""
                   width={80}
                   height={80}
-                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+                  className="picture-surface size-16 rounded-xl object-contain p-1"
                 />
                 {t.interests[id]}
               </li>

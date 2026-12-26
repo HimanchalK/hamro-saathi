@@ -28,11 +28,7 @@ export function ProgressIndicator({
             key={i}
             className={cn(
               "h-3 w-3 rounded-full transition-colors duration-300",
-              i < currentStep
-                ? "bg-primary"
-                : i === currentStep
-                  ? "bg-primary ring-2 ring-primary/30"
-                  : "bg-muted",
+              i < currentStep ? "bg-primary" : "bg-card ring-2 ring-input ring-inset",
             )}
           />
         ))}

@@ -268,6 +268,7 @@ html[data-dark-mode="on"] img[src^="/images/"]:not(.silhouette) {
   background: oklch(0.96 0.008 95);
   border-radius: 0.75rem;
 }
+html[data-dark-mode="on"] .picture-surface img[src^="/images/"] { background: none; }
 
 /* A silhouette is drawn from the picture itself, always on a light surface. */
 .silhouette { filter: brightness(0); }
