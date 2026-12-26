@@ -13,14 +13,14 @@ export function WelcomeCard({
   children,
 }: WelcomeCardProps) {
   return (
-    <Card className="w-full max-w-md mx-auto rounded-2xl shadow-card">
-      <CardContent className="flex flex-col items-center text-center p-8 sm:p-10 space-y-6">
+    <Card className="w-full max-w-2xl mx-auto rounded-3xl">
+      <CardContent className="flex flex-col items-center text-center p-5 sm:p-10 space-y-6">
         {/* Title & description */}
         <div className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             {title}
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-sm">
+          <p className="text-lg text-muted-foreground">
             {description}
           </p>
         </div>

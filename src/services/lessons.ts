@@ -3,7 +3,9 @@
 
 import counting from "@/data/counting.json";
 import matching from "@/data/matching.json";
+import patterns from "@/data/patterns.json";
 import sequencing from "@/data/sequencing.json";
+import shadows from "@/data/shadows.json";
 import { PICTURES } from "@/data/pictures";
 import { messages } from "@/i18n/messages";
 import { LESSONS } from "@/data/lessons";
@@ -65,6 +67,37 @@ export async function getLessonItems(
             image_name: c.image,
             correct_answer: String(c.target),
             options: [],
+            labels: PICTURES,
+          }),
+        );
+    case "patterns":
+      return patterns
+        .filter((p) => p.theme === theme && p.level === level)
+        .map((p, i) =>
+          toItem(i, {
+            prompt: {
+              ne: messages.ne.activity.patternPrompt,
+              en: messages.en.activity.patternPrompt,
+            },
+            image_name: p.sequence[0],
+            sequence: p.sequence,
+            correct_answer: p.correct,
+            options: p.options,
+            labels: PICTURES,
+          }),
+        );
+    case "shadows":
+      return shadows
+        .filter((s) => s.theme === theme && s.levels.includes(level))
+        .map((s, i) =>
+          toItem(i, {
+            prompt: {
+              ne: messages.ne.activity.shadowPrompt,
+              en: messages.en.activity.shadowPrompt,
+            },
+            image_name: s.image,
+            correct_answer: s.image,
+            options: s.options,
             labels: PICTURES,
           }),
         );

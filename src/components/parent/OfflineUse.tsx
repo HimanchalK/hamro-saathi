@@ -21,9 +21,9 @@ export function OfflineUse() {
   }, []);
 
   return (
-    <Card className="rounded-2xl bg-card">
-      <CardContent className="space-y-3 p-5 sm:p-6">
-        <h2 className="text-lg font-semibold">{t.offline.title}</h2>
+    <Card>
+      <CardContent className="space-y-3 py-5">
+        <h3 className="text-lg font-semibold">{t.offline.title}</h3>
         <p role="status" className="text-sm font-medium text-foreground">
           {t.offline.status[status]}
         </p>

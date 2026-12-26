@@ -5,8 +5,7 @@
 import { LESSONS } from "@/data/lessons";
 import { daysAgo, localDay } from "@/lib/date";
 import { readJSON, writeJSON } from "@/lib/storage";
-import type { ActivityType } from "@/types/activity";
-import type { ParentInsights, StrengthRow } from "@/types/parent";
+import type { ActivityRow, ParentInsights } from "@/types/parent";
 
 export interface LearningSession {
   readonly lessonId: string;
@@ -18,7 +17,8 @@ export interface LearningSession {
 }
 
 const MAX_SESSIONS = 200;
-const STRONG_ACCURACY = 0.8;
+// below this share of first-try answers, playing together again is suggested
+const SUGGEST_BELOW = 0.8;
 
 const key = (childId: string) => `hamro:sessions:${childId}`;
 
@@ -51,30 +51,20 @@ export function getParentInsights(childId: string): ParentInsights {
     };
   });
 
-  const strengths: StrengthRow[] = [];
-  const needsPractice: StrengthRow[] = [];
-  let favourite: { type: ActivityType; plays: number } | null = null;
-
-  for (const lesson of LESSONS) {
+  const activities: ActivityRow[] = LESSONS.map((lesson) => {
     const played = sessions.filter((s) => s.lessonId === lesson.id);
-    if (played.length === 0) continue;
+    return {
+      activity: lesson.activity_type,
+      lessons: played.length,
+      firstTry: played.reduce((sum, s) => sum + s.firstTry, 0),
+      total: played.reduce((sum, s) => sum + s.total, 0),
+    };
+  });
+  const mostPlayed = activities.reduce<ActivityRow | null>(
+    (most, row) => (row.lessons > (most?.lessons ?? 0) ? row : most),
+    null,
+  );
 
-    if (!favourite || played.length > favourite.plays) {
-      favourite = { type: lesson.activity_type, plays: played.length };
-    }
-
-    const correct = played.reduce((sum, s) => sum + s.firstTry, 0);
-    const total = played.reduce((sum, s) => sum + s.total, 0);
-    const activity = lesson.activity_type;
-    if (correct / total >= STRONG_ACCURACY) {
-      strengths.push({ activity, count: correct });
-    } else {
-      needsPractice.push({ activity, count: total - correct });
-    }
-  }
-
-  const correct = sessions.reduce((sum, s) => sum + s.firstTry, 0);
-  const total = sessions.reduce((sum, s) => sum + s.total, 0);
   const learningMs = sessions.reduce(
     (sum, s) => sum + (Date.parse(s.endedAt) - Date.parse(s.startedAt)),
     0,
@@ -82,13 +72,16 @@ export function getParentInsights(childId: string): ParentInsights {
 
   return {
     weekly,
-    strengths,
-    needsPractice,
+    activities,
+    suggestions: activities
+      .filter((r) => r.total > 0 && r.firstTry / r.total < SUGGEST_BELOW)
+      .map((r) => r.activity),
     summary: {
       activeDays: weekly.filter((d) => d.total > 0).length,
-      averageAccuracy: total > 0 ? correct / total : null,
+      firstTry: sessions.reduce((sum, s) => sum + s.firstTry, 0),
+      total: sessions.reduce((sum, s) => sum + s.total, 0),
       timeLearningMinutes: Math.round(learningMs / 60_000),
-      favouriteActivity: favourite?.type ?? null,
+      mostPlayed: mostPlayed?.activity ?? null,
       recentSessions: sessions
         .slice(-5)
         .reverse()

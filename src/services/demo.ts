@@ -3,12 +3,14 @@
 // onboarding. Every start creates a fresh copy in the visitor's own browser,
 // and leaving returns to whichever profile was active before.
 
+import { EXAMPLE_DAYS } from "@/data/cards";
 import { LESSONS } from "@/data/lessons";
 import { daysAgo, localDay } from "@/lib/date";
 import { readJSON, removeKey, writeJSON } from "@/lib/storage";
 import { saveSessions } from "@/services/analytics";
 import { saveChild } from "@/services/children";
 import { clearLevels, setLevel } from "@/services/level";
+import { newItem, savePlan } from "@/services/plan";
 import { saveCompletions } from "@/services/progress";
 import { clearPosition } from "@/services/resume";
 import { getActiveChildId, setActiveChildId } from "@/services/session";
@@ -61,7 +63,19 @@ export function startDemo(): void {
     days: 2,
     best: 2,
   });
+  savePlan(
+    DEMO_CHILD_ID,
+    EXAMPLE_DAYS.morning.map((card, i) => ({ ...newItem({ card }), done: i < 2 })),
+  );
   setActiveChildId(DEMO_CHILD_ID);
+}
+
+// The family's own profile, also while the demo is open.
+export function getOwnChildId(): string | null {
+  const active = getActiveChildId();
+  return active === DEMO_CHILD_ID
+    ? readJSON<string | null>(PREVIOUS_KEY, null)
+    : active;
 }
 
 export function exitDemo(): void {

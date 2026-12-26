@@ -1,36 +1,20 @@
 // components/parent/InsightsGrid.tsx
-// Responsibility: layout that renders Parent Insights (Phase 9) tiles.
-// Takes the InsightSummary defined in types/parent and produces a
-// consistent responsive grid.
+// Responsibility: figures over every finished lesson, as plain counts.
 
 import { useLanguage } from "@/i18n/useLanguage";
-import { RecentLessons } from "./RecentLessons";
-import { formatNumber } from "@/i18n/format";
 import { InsightTile } from "./InsightTile";
 import type { InsightSummary } from "@/types/parent";
 
-interface InsightsGridProps {
-  summary: InsightSummary;
-  className?: string;
-}
-
-export function InsightsGrid({
-  summary,
-  className,
-}: InsightsGridProps) {
-  const { language, t } = useLanguage();
+export function InsightsGrid({ summary }: { summary: InsightSummary }) {
+  const { t } = useLanguage();
   return (
-    <div className={"grid gap-4 sm:grid-cols-2 " + (className ?? "")}>
+    <div className="grid gap-4 md:grid-cols-3">
       <InsightTile
-        label={t.parent.activeDays}
-        value={t.activity.counted(summary.activeDays, 7)}
-      />
-      <InsightTile
-        label={t.parent.accuracy}
+        label={t.parent.firstTry}
         value={
-          summary.averageAccuracy === null
+          summary.total === 0
             ? "—"
-            : `${formatNumber(Math.round(summary.averageAccuracy * 100), language)}%`
+            : t.activity.counted(summary.firstTry, summary.total)
         }
       />
       <InsightTile
@@ -38,14 +22,11 @@ export function InsightsGrid({
         value={t.parent.minutes(summary.timeLearningMinutes)}
       />
       <InsightTile
-        label={t.parent.favourite}
+        label={t.parent.mostPlayed}
         value={
-          summary.favouriteActivity
-            ? t.activities[summary.favouriteActivity]
-            : "—"
+          summary.mostPlayed ? t.activities[summary.mostPlayed] : "—"
         }
       />
-      <RecentLessons lessons={summary.recentSessions} className="sm:col-span-2" />
     </div>
   );
 }

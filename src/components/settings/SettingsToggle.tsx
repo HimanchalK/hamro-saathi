@@ -28,11 +28,11 @@ export function SettingsToggle({
       )}
     >
       <span className="space-y-0.5">
-        <span className="block text-sm font-medium text-foreground">
+        <span className="block text-base font-medium text-foreground">
           {label}
         </span>
         {description ? (
-          <span className="block text-sm text-muted-foreground">
+          <span className="block text-base text-muted-foreground">
             {description}
           </span>
         ) : null}
@@ -42,7 +42,7 @@ export function SettingsToggle({
         role="switch"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-6 accent-primary"
+        className="size-7 shrink-0 accent-primary"
       />
     </label>
   );

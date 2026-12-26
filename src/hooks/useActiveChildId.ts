@@ -4,11 +4,15 @@
 // profile has been created on this device.
 
 import { useSyncExternalStore } from "react";
-import { getActiveChildId } from "@/services/session";
+import { getActiveChildId, subscribeToActiveChild } from "@/services/session";
 
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
+  const unsubscribe = subscribeToActiveChild(onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    unsubscribe();
+  };
 }
 
 export function useActiveChildId(): string | null | undefined {

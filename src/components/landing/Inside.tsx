@@ -7,7 +7,7 @@
 import Image from "next/image";
 import { useLanguage } from "@/i18n/useLanguage";
 
-const SCREENS = ["matching", "sequencing", "parent"] as const;
+const SCREENS = ["matching", "day", "parent"] as const;
 
 export function Inside() {
   const { language, t } = useLanguage();
@@ -44,7 +44,7 @@ export function Inside() {
                 <h3 className="text-lg font-semibold text-foreground">
                   {t.landing.inside[id].title}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-base leading-relaxed text-muted-foreground">
                   {t.landing.inside[id].body}
                 </p>
               </div>

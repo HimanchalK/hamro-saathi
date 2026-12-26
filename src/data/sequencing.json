@@ -191,5 +191,97 @@
         }
       }
     ]
+  },
+  {
+    "prompt": {
+      "ne": "बाहिर जान तयार हुने क्रम मिलाउनुहोस्",
+      "en": "Put getting ready to go out in order"
+    },
+    "levels": {
+      "1": [0, 1, 3],
+      "2": [0, 1, 2, 3]
+    },
+    "steps": [
+      {
+        "image": "cards/sock.png",
+        "label": {
+          "ne": "मोजा लगाउने",
+          "en": "Put on socks"
+        }
+      },
+      {
+        "image": "cards/shoe.png",
+        "label": {
+          "ne": "जुत्ता लगाउने",
+          "en": "Put on shoes"
+        }
+      },
+      {
+        "image": "cards/laces.png",
+        "label": {
+          "ne": "तुना बाँध्ने",
+          "en": "Tie the laces"
+        }
+      },
+      {
+        "image": "cards/out.png",
+        "label": {
+          "ne": "बाहिर जाने",
+          "en": "Go out"
+        }
+      }
+    ]
+  },
+  {
+    "prompt": {
+      "ne": "नुहाउने क्रम मिलाउनुहोस्",
+      "en": "Put having a bath in order"
+    },
+    "note": {
+      "ne": "यो एउटा तरिका हो। तपाईंको घरमा नुहाउने तरिका फरक हुन सक्छ।",
+      "en": "This is one way. Bath time at your home may be different."
+    },
+    "levels": {
+      "1": [0, 1, 4],
+      "2": [0, 1, 3, 4],
+      "3": [0, 1, 2, 3, 4]
+    },
+    "steps": [
+      {
+        "image": "cards/undress.png",
+        "label": {
+          "ne": "लुगा फुकाल्ने",
+          "en": "Take off clothes"
+        }
+      },
+      {
+        "image": "cards/shower.png",
+        "label": {
+          "ne": "पानीले भिज्ने",
+          "en": "Get wet with water"
+        }
+      },
+      {
+        "image": "cards/shampoo.png",
+        "label": {
+          "ne": "स्याम्पु लगाउने",
+          "en": "Put on shampoo"
+        }
+      },
+      {
+        "image": "cards/towel.png",
+        "label": {
+          "ne": "रुमालले पुछ्ने",
+          "en": "Dry with a towel"
+        }
+      },
+      {
+        "image": "cards/dress.png",
+        "label": {
+          "ne": "लुगा लगाउने",
+          "en": "Get dressed"
+        }
+      }
+    ]
   }
 ]

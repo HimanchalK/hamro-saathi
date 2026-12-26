@@ -73,12 +73,16 @@ function checkDescribed(where, image) {
   if (!described.includes(`"${image}"`)) report(where, `No description in pictures.ts for ${image}`);
 }
 
+function checkChoices(where, correct, options) {
+  if (!options.includes(correct)) report(where, "The correct picture is not one of the options.");
+  if (new Set(options).size !== options.length) report(where, "The same option appears twice.");
+  if (options.length < 2 || options.length > 4) report(where, "Use 2 to 4 options.");
+}
+
 const matching = json("src/data/matching.json");
 matching.forEach((item, i) => {
   const where = `src/data/matching.json, item ${i + 1}`;
-  if (!item.options.includes(item.correct)) report(where, "The correct picture is not one of the options.");
-  if (new Set(item.options).size !== item.options.length) report(where, "The same option appears twice.");
-  if (item.options.length < 2 || item.options.length > 4) report(where, "Use 2 to 4 options.");
+  checkChoices(where, item.correct, item.options);
   for (const image of new Set([item.image, ...item.options])) {
     checkPicture(where, image);
     checkDescribed(where, image);
@@ -93,7 +97,36 @@ counting.forEach((item, i) => {
   checkDescribed(where, item.image);
 });
 
-for (const [name, items] of [["matching", matching], ["counting", counting]]) {
+const patterns = json("src/data/patterns.json");
+patterns.forEach((item, i) => {
+  const where = `src/data/patterns.json, item ${i + 1}`;
+  checkChoices(where, item.correct, item.options);
+  for (const image of new Set([...item.sequence, ...item.options])) {
+    checkPicture(where, image);
+    checkDescribed(where, image);
+  }
+  // The shortest repeat of what is shown must be at most 4 long, shown at least
+  // once in full with more after it, and decide the next picture.
+  const shown = item.sequence;
+  const period = [1, 2, 3, 4].find((p) => shown.every((image, n) => n < p || image === shown[n - p]));
+  if (!period || shown.length <= period) {
+    report(where, "Show a pattern that repeats every 4 pictures or fewer: one whole repeat and some of the next.");
+  } else if (item.correct !== shown[shown.length - period]) {
+    report(where, "The correct picture does not continue the pattern.");
+  }
+});
+
+const shadows = json("src/data/shadows.json");
+shadows.forEach((item, i) => {
+  const where = `src/data/shadows.json, item ${i + 1}`;
+  checkChoices(where, item.image, item.options);
+  for (const image of new Set([item.image, ...item.options])) {
+    checkPicture(where, image);
+    checkDescribed(where, image);
+  }
+});
+
+for (const [name, items] of [["matching", matching], ["counting", counting], ["patterns", patterns], ["shadows", shadows]]) {
   for (const level of LEVELS) {
     const counts = INTERESTS.map(
       (interest) => items.filter((item) => item.theme === interest && (item.levels ?? [item.level]).includes(level)).length,

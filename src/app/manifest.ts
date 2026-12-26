@@ -7,7 +7,14 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "हाम्रो साथी",
     description: SITE_DESCRIPTION,
     lang: "ne",
-    start_url: "/",
+    // goes on to onboarding when the device has no profile yet
+    start_url: "/dashboard",
+    scope: "/",
+    shortcuts: [
+      { name: "मलाई भन्नु छ · I want to say", short_name: "मलाई भन्नु छ", url: "/talk" },
+      { name: "मेरो दिन · My Day", short_name: "मेरो दिन", url: "/my-day" },
+      { name: "शान्त कुना · Calm Corner", short_name: "शान्त कुना", url: "/calm" },
+    ],
     display: "standalone",
     background_color: "#fcfaf3",
     theme_color: "#fcfaf3",

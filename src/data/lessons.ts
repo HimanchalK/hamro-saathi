@@ -29,4 +29,20 @@ export const LESSONS: readonly Lesson[] = [
     description: { ne: "चित्रहरू सही क्रममा राख्नुहोस्", en: "Place the pictures in the right order" },
     sort_order: 3,
   },
+  {
+    id: "patterns",
+    activity_type: "patterns",
+    interest_tag: null,
+    title: { ne: "ढाँचा", en: "Patterns" },
+    description: { ne: "अब कुन चित्र आउँछ, छान्नुहोस्", en: "Choose what comes next" },
+    sort_order: 4,
+  },
+  {
+    id: "shadows",
+    activity_type: "shadows",
+    interest_tag: null,
+    title: { ne: "छायाँ", en: "Shadows" },
+    description: { ne: "छायाँको चित्र छान्नुहोस्", en: "Find the picture for each shadow" },
+    sort_order: 5,
+  },
 ];

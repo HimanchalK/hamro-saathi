@@ -14,7 +14,7 @@ export function Footer() {
 
   return (
     <footer className="space-y-3 border-t border-border px-4 py-8 sm:px-6 lg:px-8">
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-base text-muted-foreground">
         {t.landing.developedBy}{" "}
         <a
           href={DEVELOPER.url}
@@ -25,7 +25,7 @@ export function Footer() {
           {DEVELOPER.name}
         </a>
       </p>
-      <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+      <p className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
         {t.landing.pictogramCredit}{" "}
         <a href="https://arasaac.org" lang="en" className={LINK}>
           ARASAAC

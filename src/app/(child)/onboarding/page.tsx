@@ -2,7 +2,10 @@
 
 import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
 import { WelcomeCard } from "@/components/onboarding/WelcomeCard";
 import { ProgressIndicator } from "@/components/onboarding/ProgressIndicator";
@@ -24,6 +27,7 @@ export default function OnboardingPage() {
   const [interest, setInterest] = useState<Interest | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   function handleNameContinue() {
     if (!name.trim()) return;
@@ -48,15 +52,21 @@ export default function OnboardingPage() {
     } catch (error) {
       console.error(error);
 
-      alert(t.onboarding.failed);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 py-16">
-      <LanguageToggle />
+    <main className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-4 py-6">
+      <div className="flex w-full max-w-2xl items-center justify-between gap-3">
+        <Link href="/" className={buttonVariants({ variant: "outline" })}>
+          <ArrowLeft aria-hidden="true" />
+          {t.common.back}
+        </Link>
+        <LanguageToggle />
+      </div>
       <WelcomeCard
         title={t.onboarding.title}
         description={t.onboarding.intro}
@@ -76,12 +86,18 @@ export default function OnboardingPage() {
             selected={interest}
             onSelect={setInterest}
             onContinue={handleInterestContinue}
+            onBack={() => setStep(1)}
           />
         )}
 
         {loading && (
-          <p className="mt-6 text-sm text-muted-foreground">
+          <p className="mt-6 text-base text-muted-foreground">
             {t.onboarding.creating}
+          </p>
+        )}
+        {failed && (
+          <p role="alert" className="mt-6 text-base text-foreground">
+            {t.onboarding.failed}
           </p>
         )}
       </WelcomeCard>

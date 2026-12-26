@@ -25,7 +25,7 @@ export function LevelSettings({ childId }: { childId: string }) {
         <h2 className="text-xl font-semibold text-foreground">
           {t.levels.title}
         </h2>
-        <p className="text-sm text-muted-foreground">{t.levels.intro}</p>
+        <p className="text-base text-muted-foreground">{t.levels.intro}</p>
       </div>
 
       {LESSONS.map(({ id, activity_type: activity }) => (
@@ -50,10 +50,10 @@ export function LevelSettings({ childId }: { childId: string }) {
                   className="size-6 shrink-0 accent-primary"
                 />
                 <span>
-                  <span className="block text-sm font-medium text-foreground">
+                  <span className="block text-base font-medium text-foreground">
                     {t.levels.names[level]}
                   </span>
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="block text-base text-muted-foreground">
                     {t.levels.about[activity][level]}
                   </span>
                 </span>

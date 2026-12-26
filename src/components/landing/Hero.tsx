@@ -6,8 +6,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { DemoButton } from "@/components/landing/DemoButton";
+import { StartLink } from "@/components/landing/StartLink";
 import { INTERESTS } from "@/data/interests";
-import { Sparkles, Users } from "lucide-react";
+import { Users } from "lucide-react";
 
 export function Hero() {
   const { language, t } = useLanguage();
@@ -22,7 +23,7 @@ export function Hero() {
           <div className="flex flex-col gap-3">
             <p
               lang={language === "ne" ? "en" : "ne"}
-              className="text-sm font-medium text-primary"
+              className="text-lg font-medium text-primary"
             >
               {t.landing.otherName}
             </p>
@@ -42,14 +43,7 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-4">
-            <Link
-              href="/onboarding"
-              prefetch
-              className={buttonVariants({ size: "lg", className: "gap-2" })}
-            >
-              <Sparkles className="h-5 w-5" />
-              {t.landing.startLearning}
-            </Link>
+            <StartLink />
             <DemoButton />
             <Link
               href="/parent"
@@ -65,7 +59,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="text-base text-muted-foreground mt-2">
             {t.landing.note}
           </p>
         </div>

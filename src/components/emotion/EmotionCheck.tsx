@@ -38,10 +38,10 @@ export function EmotionCheck({
       )}
     >
       <div className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-base font-medium text-muted-foreground">
           {t.activity.moodIntro}
         </p>
-        <h1 className="text-2xl font-heading font-medium text-foreground">
+        <h1 className="text-3xl font-semibold font-heading font-medium text-foreground">
           {t.activity.moodQuestion}
         </h1>
       </div>
@@ -64,7 +64,7 @@ export function EmotionCheck({
               <span aria-hidden="true" className="text-5xl">
                 {opt.emoji}
               </span>
-              <span className="text-sm text-foreground">{t.activity.moods[opt.id]}</span>
+              <span className="text-base text-foreground">{t.activity.moods[opt.id]}</span>
             </button>
           );
         })}

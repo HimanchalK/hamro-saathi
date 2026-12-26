@@ -13,12 +13,12 @@ interface NameFormProps {
 export function NameForm({ value, onChange, onContinue }: NameFormProps) {
   const { t } = useLanguage();
   return (
-    <div className="w-full space-y-5">
+    <div className="mx-auto w-full max-w-md space-y-5">
       <div className="space-y-2">
-        <h2 className="text-xl font-medium text-foreground">
+        <h2 className="text-2xl font-medium text-foreground">
           {t.onboarding.nameTitle}
         </h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           {t.onboarding.nameHint}
         </p>
       </div>
@@ -27,8 +27,9 @@ export function NameForm({ value, onChange, onContinue }: NameFormProps) {
         type="text"
         placeholder={t.onboarding.namePlaceholder}
         value={value}
+        maxLength={40}
         onChange={(e) => onChange(e.target.value)}
-        className="h-14 text-lg rounded-xl border-muted-foreground/20 bg-background px-5 focus-visible:ring-primary"
+        className="h-14 text-lg px-5"
         aria-label={t.onboarding.nameTitle}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing) onContinue();
@@ -38,11 +39,12 @@ export function NameForm({ value, onChange, onContinue }: NameFormProps) {
 
       <Button
         onClick={onContinue}
+        disabled={!value.trim()}
         size="lg"
         className="w-full sm:w-auto text-base"
       >
         {t.common.continue}
-        <ArrowRight className="ml-2 h-5 w-5" />
+        <ArrowRight aria-hidden="true" />
       </Button>
     </div>
   );

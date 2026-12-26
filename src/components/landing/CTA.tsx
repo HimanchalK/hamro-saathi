@@ -1,15 +1,12 @@
 // components/landing/CTA.tsx
-// Responsibility: bottom-of-landing call-to-action. "Start Learning" routes
-// to /onboarding. If a child session already exists, the dashboard itself
-// handles continuing (see dashboard redirect).
+// Responsibility: bottom-of-landing call-to-action. See StartLink for
+// where the main button leads.
 
 "use client";
 
 import { useLanguage } from "@/i18n/useLanguage";
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { StartLink } from "@/components/landing/StartLink";
 import { DemoButton } from "@/components/landing/DemoButton";
-import { Sparkles } from "lucide-react";
 
 export function CTA() {
   const { t } = useLanguage();
@@ -29,17 +26,10 @@ export function CTA() {
           {t.landing.ctaBody}
         </p>
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-3">
-          <Link
-            href="/onboarding"
-            prefetch
-            className={buttonVariants({ size: "lg", className: "gap-2" })}
-          >
-            <Sparkles className="h-5 w-5" />
-            {t.landing.startLearning}
-          </Link>
+          <StartLink />
           <DemoButton />
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">
+        <p className="mt-4 text-base text-muted-foreground">
           {t.landing.note}
         </p>
       </div>

@@ -11,17 +11,14 @@ import type { RecentLesson } from "@/types/parent";
 
 interface RecentLessonsProps {
   lessons: readonly RecentLesson[];
-  className?: string;
 }
 
-export function RecentLessons({ lessons, className }: RecentLessonsProps) {
+export function RecentLessons({ lessons }: RecentLessonsProps) {
   const { language, t } = useLanguage();
   return (
-    <Card className={cn("rounded-2xl bg-card", className)}>
-      <CardContent className="p-5 sm:p-6 space-y-3">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {t.parent.recent}
-        </p>
+    <Card>
+      <CardContent className="space-y-3 py-5">
+        <h3 className="text-lg font-semibold">{t.parent.recent}</h3>
 
         {lessons.length === 0 ? (
           <p className="text-sm text-muted-foreground">
@@ -54,19 +51,19 @@ export function RecentLessons({ lessons, className }: RecentLessonsProps) {
                   )}
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="truncate text-sm font-medium text-foreground">
+                  <p className="text-sm font-medium text-foreground">
                     {l.title[language]}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t.activities[l.activity_type]}
                     {typeof l.score === "number" && typeof l.total === "number"
-                      ? ` · ${t.activity.counted(l.score, l.total)}`
+                      ? ` · ${t.parent.firstTryOf(l.score, l.total)}`
                       : ""}
                   </p>
+                  <p className="text-sm text-muted-foreground tabular-nums">
+                    {l.completedAt ? formatDate(l.completedAt, language) : "—"}
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground tabular-nums">
-                  {l.completedAt ? formatDate(l.completedAt, language) : "—"}
-                </p>
               </li>
             ))}
           </ul>

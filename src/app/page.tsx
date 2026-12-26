@@ -21,7 +21,7 @@ const STRUCTURED_DATA = {
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   image: `${SITE_URL}/opengraph-image.png`,
-  screenshot: ["matching", "sequencing", "parent"].map(
+  screenshot: ["matching", "day", "parent"].map(
     (name) => `${SITE_URL}/screenshots/${name}-en.webp`,
   ),
   applicationCategory: "EducationalApplication",

@@ -75,7 +75,7 @@ export function About() {
         <dl className="divide-y divide-border border-y border-border">
           {facts.map(({ label, value }) => (
             <div key={label} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dt className="text-base text-muted-foreground">{label}</dt>
               <dd className="font-medium leading-relaxed text-foreground sm:col-span-2">
                 {value}
               </dd>

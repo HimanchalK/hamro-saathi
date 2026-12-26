@@ -14,10 +14,10 @@ export function ProgressIndicator({
   const { t } = useLanguage();
   return (
     <div
-      className="flex items-center justify-center gap-4 py-6"
+      className="flex items-center justify-center gap-4 pb-6"
     >
       {/* Step count text */}
-      <p className="text-sm text-muted-foreground">
+      <p className="text-base text-muted-foreground">
         {t.onboarding.step(currentStep, totalSteps)}
       </p>
 

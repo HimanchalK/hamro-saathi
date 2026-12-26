@@ -43,7 +43,7 @@ export function CompletionScreen({
   return (
     <main className="flex flex-col items-center justify-center min-h-screen gap-6 p-6 text-center">
       <StarBurst size={88} className="motion-reduce:animate-none" />
-      <h1 className="text-2xl font-heading text-foreground">
+      <h1 className="text-3xl font-semibold font-heading text-foreground">
         {t.activity.done}
       </h1>
       <p className="text-lg text-muted-foreground">

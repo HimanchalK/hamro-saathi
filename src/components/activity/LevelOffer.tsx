@@ -79,7 +79,7 @@ export function LevelOffer({
           <p ref={textRef} tabIndex={-1} className="outline-none">
             {about(chosen)}
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {t.levels.changeLater}
           </p>
         </div>

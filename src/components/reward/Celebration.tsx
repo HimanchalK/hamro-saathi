@@ -37,9 +37,9 @@ export function Celebration({
       <Confetti pieces={18} />
       <StarBurst size={104} />
       <div className="relative mt-6 space-y-1">
-        <p className="text-2xl font-heading text-foreground">{title}</p>
+        <p className="text-3xl font-semibold font-heading text-foreground">{title}</p>
         {message ? (
-          <p className="text-sm text-muted-foreground">{message}</p>
+          <p className="text-base text-muted-foreground">{message}</p>
         ) : null}
       </div>
       {onClose ? (

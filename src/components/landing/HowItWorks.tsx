@@ -43,7 +43,7 @@ export function HowItWorks() {
               <h3 className="mt-5 text-lg font-semibold text-foreground">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-xs">
+              <p className="mt-2 text-base text-muted-foreground leading-relaxed max-w-xs">
                 {item.body}
               </p>
 
@@ -54,8 +54,8 @@ export function HowItWorks() {
                   aria-hidden="true"
                 >
                   <div className="flex items-center justify-center w-full">
-                    <div className="h-[2px] bg-teal-200 flex-1" />
-                    <ArrowRight className="h-4 w-4 text-teal-300 flex-shrink-0 -ml-1" />
+                    <div className="h-[2px] bg-border flex-1" />
+                    <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0 -ml-1" />
                   </div>
                 </div>
               )}

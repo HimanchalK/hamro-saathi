@@ -30,7 +30,7 @@ export function InterestSettings({ childId, onChange }: InterestSettingsProps) {
       <legend className="text-xl font-semibold text-foreground">
         {t.interestSettings.title}
       </legend>
-      <p className="text-sm text-muted-foreground">{t.interestSettings.intro}</p>
+      <p className="text-base text-muted-foreground">{t.interestSettings.intro}</p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {INTERESTS.map(({ id, picture }) => (

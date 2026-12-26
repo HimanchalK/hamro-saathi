@@ -4,7 +4,6 @@
 
 import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import type { Child } from "@/types";
 
 interface ChildOverviewProps {
@@ -26,8 +25,8 @@ export function ChildOverview({
 }: ChildOverviewProps) {
   const { t } = useLanguage();
   return (
-    <Card className={cn("rounded-2xl bg-card", className)}>
-      <CardContent className="p-5 sm:p-6 space-y-3">
+    <Card className={className}>
+      <CardContent className="space-y-3 py-5">
         <div className="flex items-center gap-3">
           <div
             aria-hidden="true"
@@ -35,11 +34,11 @@ export function ChildOverview({
           >
             {EMOJI[child.interest_tag]}
           </div>
-          <div className="space-y-0.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-sm text-muted-foreground">
               {t.parent.child}
             </p>
-            <p className="text-lg font-heading font-medium text-foreground">
+            <p className="break-words text-lg font-heading font-medium text-foreground">
               {child.name}
             </p>
           </div>
@@ -61,8 +60,8 @@ export function ChildOverview({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-muted/40 p-3">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-sm font-medium text-foreground">{value}</dd>
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="text-base font-medium text-foreground">{value}</dd>
     </div>
   );
 }

@@ -23,6 +23,7 @@ import {
 import { useLanguage } from "@/i18n/useLanguage";
 import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
+import { Prompt } from "@/components/activity/Prompt";
 import { Hint } from "@/components/activity/Hint";
 import { SequenceCard } from "@/components/activity/SequenceCard";
 
@@ -118,14 +119,12 @@ export function SequencingActivity({
   return (
     <div className="flex flex-col items-center gap-6 flex-1 justify-center px-4">
       <div className="space-y-2 text-center">
-        <h1 id="activity-prompt" className="text-xl sm:text-2xl font-medium">
-          {item.prompt[language]}
-        </h1>
-        <p className="text-sm text-muted-foreground">
+        <Prompt item={item} />
+        <p className="text-lg text-muted-foreground">
           {t.activity.sequenceHelp}
         </p>
         {item.note ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-lg text-muted-foreground">
             {item.note[language]}
           </p>
         ) : null}

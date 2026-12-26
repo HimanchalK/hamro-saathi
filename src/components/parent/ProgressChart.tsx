@@ -1,75 +1,96 @@
 // components/parent/ProgressChart.tsx
-// Responsibility: minimal inline bar chart rendered with design tokens only
-// (no charting library). Shows weekly activity out of total answers.
+// Responsibility: the last 7 days, as totals and one bar per day (plain CSS, no
+// charting library). Filled and outlined parts differ by shape, not only colour,
+// and every bar also has its numbers written beside it.
 
-import { useLanguage } from "@/i18n/useLanguage";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { formatNumber } from "@/i18n/format";
+import { useLanguage } from "@/i18n/useLanguage";
+import { localDay } from "@/lib/date";
 import type { WeeklyActivityPoint } from "@/types/parent";
 
-interface ProgressChartProps {
-  points: readonly WeeklyActivityPoint[];
-  className?: string;
-}
-
 // local midnight, not UTC
-function weekday(date: string): number {
+export function weekday(date: string): number {
   return new Date(`${date}T00:00`).getDay();
 }
 
-export function ProgressChart({ points, className }: ProgressChartProps) {
-  const { t } = useLanguage();
-  const maxTotal = Math.max(1, ...points.map((p) => p.total || 0));
+const FILLED = "bg-primary";
+const OUTLINED = "border-2 border-primary";
+
+export function ProgressChart({
+  points,
+  activeDays,
+}: {
+  points: readonly WeeklyActivityPoint[];
+  activeDays: number;
+}) {
+  const { language, t } = useLanguage();
+  const maxTotal = Math.max(1, ...points.map((p) => p.total));
+  const matched = points.reduce((sum, p) => sum + p.correct, 0);
+  const total = points.reduce((sum, p) => sum + p.total, 0);
+  const today = localDay();
 
   return (
-    <Card className={cn("rounded-2xl bg-card", className)}>
-      <CardContent className="p-5 sm:p-6 space-y-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            {t.parent.weeklyProgress}
+    <Card>
+      <CardContent className="space-y-4 py-5">
+        <div className="space-y-1">
+          <p className="text-lg font-medium text-foreground">
+            {t.parent.firstTryOf(matched, total)}
           </p>
-          <p className="text-lg font-heading font-medium text-foreground">
-            {t.parent.last7Days}
+          <p className="text-sm text-muted-foreground">
+            {t.parent.activeDays}: {t.activity.counted(activeDays, 7)}
           </p>
         </div>
 
-        {points.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t.parent.noData}
-          </p>
-        ) : (
-          <ul className="space-y-2">
-            {points.map((p) => {
-              const ratio = p.total / maxTotal;
-              const correctRatio =
-                p.total > 0 ? Math.min(1, p.correct / p.total) : 0;
-              return (
-                <li key={p.date} className="flex items-center gap-3">
-                  <span className="w-14 text-xs text-muted-foreground">
-                    {t.parent.weekdays[weekday(p.date)]}
-                  </span>
-                  <div
-                    role="img"
-                    aria-label={t.parent.correctOf(p.correct, p.total)}
-                    className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-muted"
-                  >
-                    <div
-                      className="absolute inset-y-0 left-0 rounded-full bg-primary/30"
-                      style={{ width: `${ratio * 100}%` }}
-                    />
-                    <div
-                      className="absolute inset-y-0 left-0 rounded-full bg-primary"
-                      style={{ width: `${ratio * correctRatio * 100}%` }}
-                    />
-                  </div>
-                  <span className="w-14 text-right text-xs text-muted-foreground tabular-nums">
-                    {t.activity.counted(p.correct, p.total)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <ul className="space-y-3">
+          {points.map((p) => (
+            <li key={p.date} className="flex items-center gap-3">
+              <span className="w-12 shrink-0 text-sm text-foreground">
+                {p.date === today
+                  ? t.parent.today
+                  : t.parent.weekdays[weekday(p.date)]}
+              </span>
+              <span aria-hidden="true" className="flex h-3 flex-1">
+                <span
+                  className={FILLED}
+                  style={{ width: `${(p.correct / maxTotal) * 100}%` }}
+                />
+                {p.total > p.correct ? (
+                  <span
+                    className={OUTLINED}
+                    style={{
+                      width: `${((p.total - p.correct) / maxTotal) * 100}%`,
+                    }}
+                  />
+                ) : null}
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-16 shrink-0 text-right text-sm tabular-nums text-muted-foreground"
+              >
+                {formatNumber(p.correct, language)}/
+                {formatNumber(p.total, language)}
+              </span>
+              <span className="sr-only">
+                {t.parent.firstTryOf(p.correct, p.total)}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <ul
+          aria-hidden="true"
+          className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground"
+        >
+          <li className="flex items-center gap-2">
+            <span className={`size-3 ${FILLED}`} />
+            {t.parent.firstTry}
+          </li>
+          <li className="flex items-center gap-2">
+            <span className={`size-3 ${OUTLINED}`} />
+            {t.parent.otherAnswers}
+          </li>
+        </ul>
       </CardContent>
     </Card>
   );

@@ -66,7 +66,7 @@ export function AchievementCard({
 
           <span
             className={cn(
-              "text-xs font-medium",
+              "text-base font-medium",
               unlocked ? "text-primary" : "text-muted-foreground",
             )}
           >
@@ -76,7 +76,7 @@ export function AchievementCard({
 
         <div className="space-y-0.5">
           <p className="font-medium text-foreground">{achievement.title[language]}</p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {achievement.description[language]}
           </p>
         </div>
@@ -91,7 +91,7 @@ export function AchievementCard({
                 }}
               />
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               {t.activity.counted(progress, achievement.goal)}
             </p>
           </div>
