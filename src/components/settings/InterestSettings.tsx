@@ -27,16 +27,16 @@ export function InterestSettings({ childId, onChange }: InterestSettingsProps) {
 
   return (
     <fieldset>
-      <legend className="text-xl font-semibold text-foreground">
+      <legend className="font-heading text-2xl font-semibold text-foreground">
         {t.interestSettings.title}
       </legend>
-      <p className="text-sm text-muted-foreground">{t.interestSettings.intro}</p>
+      <p className="text-base text-muted-foreground">{t.interestSettings.intro}</p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {INTERESTS.map(({ id, picture }) => (
           <label
             key={id}
-            className="flex min-h-20 items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-border has-checked:ring-2 has-checked:ring-primary"
+            className="flex min-h-20 items-center gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-border cursor-pointer has-checked:ring-2 has-checked:ring-primary"
           >
             <input
               type="radio"

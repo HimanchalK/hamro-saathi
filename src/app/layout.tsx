@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Baloo_2, Inter, Lexend, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { LanguageReady } from "@/components/language/LanguageReady";
 import { DEFAULT_LANGUAGE, LANGUAGE_SCRIPT } from "@/i18n/language";
 import { DEVELOPER, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Nepali and English letters are both sent with the app, so text looks the same
+// on every phone and offline. The offline worker saves the preloaded files.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const devanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const heading = Baloo_2({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-baloo",
 });
+const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -76,13 +77,15 @@ export default function RootLayout({
       data-reduce-motion="off"
       data-mute-sounds="off"
       data-high-contrast="off"
+      data-dark-mode="off"
       className={cn(
         "h-full",
         "antialiased",
-        geistSans.variable,
-        geistMono.variable,
         "font-sans",
         inter.variable,
+        devanagari.variable,
+        heading.variable,
+        lexend.variable,
       )}
     >
       <head>
@@ -99,8 +102,8 @@ export default function RootLayout({
               if (!raw) { /* nothing stored, keep SSR defaults */ }
               else {
                 var s = JSON.parse(raw);
-                var m = ['calmMode','dyslexiaFont','colorblindMode','largeText','reduceMotion','muteSounds','highContrast'];
-                var d = ['data-calm-mode','data-dyslexia-font','data-colorblind-mode','data-large-text','data-reduce-motion','data-mute-sounds','data-high-contrast'];
+                var m = ['calmMode','dyslexiaFont','colorblindMode','largeText','reduceMotion','muteSounds','highContrast','darkMode'];
+                var d = ['data-calm-mode','data-dyslexia-font','data-colorblind-mode','data-large-text','data-reduce-motion','data-mute-sounds','data-high-contrast','data-dark-mode'];
                 var h = document.documentElement;
                 for (var i = 0; i < m.length; i++) {
                   if (s[m[i]]) { h.setAttribute(d[i], 'on'); }

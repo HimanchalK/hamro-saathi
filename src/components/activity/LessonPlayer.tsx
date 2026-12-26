@@ -9,8 +9,10 @@ import { CountingActivity } from "@/components/activity/CountingActivity";
 import { FeedbackModal } from "@/components/activity/FeedbackModal";
 import { LevelOffer } from "@/components/activity/LevelOffer";
 import { MatchingActivity } from "@/components/activity/MatchingActivity";
+import { PatternActivity } from "@/components/activity/PatternActivity";
 import { ProgressBar } from "@/components/activity/ProgressBar";
 import { SequencingActivity } from "@/components/activity/SequencingActivity";
+import { ShadowActivity } from "@/components/activity/ShadowActivity";
 import { TakeBreakLink } from "@/components/activity/TakeBreakLink";
 import { useActivityEngine } from "@/hooks/useActivity";
 import { useAudio } from "@/hooks/useAudio";
@@ -139,6 +141,8 @@ export function LessonPlayer({
     matching: MatchingActivity,
     counting: CountingActivity,
     sequencing: SequencingActivity,
+    patterns: PatternActivity,
+    shadows: ShadowActivity,
   }[lesson.activity_type];
 
   return (
@@ -148,7 +152,7 @@ export function LessonPlayer({
         tabIndex={-1}
         aria-labelledby="activity-prompt"
         inert={!isAnswering}
-        className="flex flex-col min-h-screen p-4 outline-none"
+        className="mx-auto flex min-h-screen w-full max-w-5xl flex-col p-4 outline-none sm:px-6 sm:py-6"
       >
         <div className="mb-6 flex items-center gap-4">
           <ProgressBar

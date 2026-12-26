@@ -18,13 +18,13 @@ export function AchievementNote({ achievement }: { achievement: Achievement }) {
         <Star className="size-5" fill="currentColor" strokeWidth={1.5} />
       </div>
       <div className="space-y-0.5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="text-base font-medium text-muted-foreground">
           {t.dashboard.newAchievement}
         </p>
         <p className="font-heading text-base font-medium">
           {achievement.title[language]}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           {achievement.description[language]}
         </p>
       </div>

@@ -23,6 +23,8 @@ import {
 import { useLanguage } from "@/i18n/useLanguage";
 import { shuffle } from "@/lib/shuffle";
 import { LessonItem } from "@/types/activity";
+import { Button } from "@/components/ui/button";
+import { Prompt } from "@/components/activity/Prompt";
 import { Hint } from "@/components/activity/Hint";
 import { SequenceCard } from "@/components/activity/SequenceCard";
 
@@ -116,16 +118,14 @@ export function SequencingActivity({
   };
 
   return (
-    <div className="flex flex-col items-center gap-6 flex-1 justify-center px-4">
+    <div className="flex flex-1 flex-col items-center gap-6 pt-2 sm:pt-8">
       <div className="space-y-2 text-center">
-        <h1 id="activity-prompt" className="text-xl sm:text-2xl font-medium">
-          {item.prompt[language]}
-        </h1>
-        <p className="text-sm text-muted-foreground">
+        <Prompt item={item} />
+        <p className="text-lg text-muted-foreground">
           {t.activity.sequenceHelp}
         </p>
         {item.note ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-lg text-muted-foreground">
             {item.note[language]}
           </p>
         ) : null}
@@ -164,15 +164,15 @@ export function SequencingActivity({
 
       <Hint text={hint} onAsk={showHint} />
 
-      <button
-        type="button"
+      <Button
+        size="lg"
         onClick={() =>
           onAnswer(order.every((image, i) => image === item.options[i]))
         }
-        className="w-full max-w-xs py-3 rounded-2xl bg-primary text-primary-foreground text-base font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 transition-transform"
+        className="w-full max-w-xs"
       >
         {t.activity.check}
-      </button>
+      </Button>
     </div>
   );
 }

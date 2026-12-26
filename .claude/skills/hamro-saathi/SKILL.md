@@ -11,10 +11,10 @@ The users are children who may be sensitive to surprise, noise, pressure and amb
 
 ## How the app works today
 
-- Next.js App Router, TypeScript, Tailwind. Routes: `/`, `/onboarding`, `/dashboard`, `/activity/[lessonId]`, `/settings`, `/parent`.
+- Next.js App Router, TypeScript, Tailwind. Routes: `/`, `/onboarding`, `/dashboard`, `/activity/[lessonId]`, `/talk`, `/my-day`, `/calm`, `/settings`, `/parent`.
 - **There is no AI, backend, account or analytics.** "Adaptive" behaviour means plain rules running in the browser. Do not describe the app as AI-powered in the UI or README.
 - Everything is saved in localStorage through `src/lib/storage.ts`.
-- Interface text: `src/i18n/messages.ts`. Lessons: `src/data/`. Logic: `src/services/`.
+- Interface text: `src/i18n/messages.ts`. Lessons and picture cards: `src/data/`. Logic: `src/services/`, tested in `tests/` with `npm test`.
 - The app works offline after the first visit through a service worker (`src/offline/worker.js`, built by `src/app/sw.js/route.ts`). A new page must be added to `PAGES` there, and a new top-level folder in `public/` to `PUBLIC`. Never put anything about a child in its caches.
 
 Extend these places. Do not add a parallel `src/ai/` structure or a second way to store data.
@@ -51,15 +51,18 @@ If a request conflicts with a rule, say so, explain who it affects, and suggest 
 
 ### Predictable and calm
 - Every activity keeps the same shape: instruction, attempt, feedback, next, completion screen. Tell the child which question they are on.
+- Every child screen except a lesson uses `ChildScreen`: the same four-place menu, the settings and language top right, then the title. A lesson shows no menu, only "Take a break", and its instruction stays at the same height.
+- Each place has one quiet colour (`learn`, `talk`, `day`, `calm` in `globals.css`), always together with its name and picture. Do not use these colours for anything else, such as right or not yet.
 - One instruction at a time, short sentences, familiar words, no sarcasm, idioms or metaphors.
 - Do not add decoration that carries no meaning. No flashing or bouncing.
 - Calm Mode, Reduce Motion and the device's reduced-motion setting must all be respected by anything that moves.
+- The talk cards, day plan and calm corner are supports, not lessons: never lock, score, count or report on them.
 - Sound is optional, quiet, only follows a child's action, and never carries information that is not also on screen.
 
 ### Accessible
 - Every action works by touch, mouse and keyboard, and never by dragging alone.
 - Never signal anything by colour alone; pair it with text, an icon or a shape.
-- Text contrast is at least 4.5:1. Use theme tokens (`text-foreground`, `bg-primary`), not fixed colours, so High Contrast works.
+- Text contrast is at least 4.5:1. Use theme tokens (`text-foreground`, `bg-primary`), not fixed colours, so High Contrast and the dark background work.
 - Pictures have a description in both languages. After a screen changes, focus goes somewhere sensible.
 - No italics or tightly packed text.
 
@@ -70,8 +73,9 @@ If a request conflicts with a rule, say so, explain who it affects, and suggest 
 
 ### Privacy
 - A child's name, answers, mood and history never leave the device: no external APIs, analytics, ads, error trackers or remote logging.
+- Only the app's own text may be read aloud (`src/hooks/useSpeech.ts`), never a name or anything a family typed: some browsers send it to a server.
 - Collect only what a feature needs. Never ask for a diagnosis, medical history, contact details, school, photo or location.
-- Any new saved key starts with `hamro:` so "Delete saved data" on the parent page removes it. If you save a new kind of information, update the text there that tells parents what is stored.
+- Any new saved key starts with `hamro:` so "Delete saved data" on the parent page removes it. A key about one child is `hamro:<kind>:<childId>`, and its kind must also be added to `src/services/backup.ts`. If you save a new kind of information, update the text there that tells parents what is stored.
 
 ### Parents
 - Report what happened ("2 of 4 on the first try"), and keep suggestions visibly separate and optional ("You could try...").

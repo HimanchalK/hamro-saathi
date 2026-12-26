@@ -45,7 +45,7 @@ export function About() {
 
   return (
     <section
-      className="px-4 pt-20 sm:px-6 sm:pt-28 lg:px-8"
+      className="px-4 pt-16 sm:px-6 sm:pt-24 lg:px-8"
       aria-labelledby="about-heading"
     >
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
@@ -75,7 +75,7 @@ export function About() {
         <dl className="divide-y divide-border border-y border-border">
           {facts.map(({ label, value }) => (
             <div key={label} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dt className="text-base text-muted-foreground">{label}</dt>
               <dd className="font-medium leading-relaxed text-foreground sm:col-span-2">
                 {value}
               </dd>

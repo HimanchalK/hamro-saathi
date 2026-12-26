@@ -10,11 +10,13 @@
 **Theme:** _Empowering Education Through Technology_  
 **Hackathon working title:** `GMC_DeployOrDie` (this repository's original name)
 
-| Child dashboard | Matching activity |
+| Child's home screen | My Day |
 | --- | --- |
-| ![Child dashboard with progress, streak and the next lesson](docs/screenshots/dashboard.png) | ![Matching activity with four dinosaur pictures](docs/screenshots/matching.png) |
-| **Sequencing activity** | **Parent dashboard** |
-| ![Sequencing activity with morning routine pictures](docs/screenshots/sequencing.png) | ![Parent dashboard with weekly progress and insights](docs/screenshots/parent.png) |
+| ![Home screen with the next lesson, three tools and the lesson path](docs/screenshots/dashboard.png) | ![My Day with the current and next part of the day in pictures](docs/screenshots/day.png) |
+| **Talk cards** | **Patterns** |
+| ![Picture cards for needs, answers and feelings](docs/screenshots/talk.png) | ![A row of dinosaurs with an empty last place and pictures to choose from](docs/screenshots/patterns.png) |
+| **Matching** | **Parent dashboard** |
+| ![Matching activity with four dinosaur pictures](docs/screenshots/matching.png) | ![Parent dashboard with the last seven days and answers by activity](docs/screenshots/parent.png) |
 
 ---
 
@@ -58,6 +60,10 @@ The chosen interest decides which pictures appear in matching and counting. The 
 
 ---
 
+### The Same Menu Everywhere
+
+Learn, I want to say, My Day and Calm Corner are always in the same order: at the bottom of a phone, at the top of a larger screen. Each has its own quiet colour, always with its name and an icon. Lessons hide the menu, so there is one thing to look at.
+
 ### Guided Learning Dashboard
 
 Children see lessons as
@@ -70,29 +76,31 @@ This creates a predictable learning path and reduces confusion.
 
 ---
 
-### Three Core Learning Activities
+### Five Learning Activities
 
-### 🧩 Matching
-
-Choose the picture that matches the prompt.
-
----
-
-### 🔢 Counting
-
-Tap the object until the required number is reached.
+| Activity | What the child does |
+| --- | --- |
+| 🧩 **Matching** | Choose the picture that is the same. |
+| 🔢 **Counting** | Tap to count. Each tap fills one numbered place, so the number and the amount appear together. |
+| 📖 **Sequencing** | Put everyday steps in order: brushing teeth, washing hands, going out, having a bath, the morning, a growing plant. Pictures can be dragged, tapped into place, or moved with the keyboard. |
+| 🔁 **Patterns** | See a row of pictures and choose what comes next. |
+| 🌗 **Shadows** | Choose the picture that makes the shadow. |
 
 ---
 
-### 📖 Sequencing
+### Supports That Are There at Any Time
 
-Arrange everyday steps in the correct order: brushing teeth, washing hands, the morning routine and a growing plant. Pictures can be dragged, tapped into place, or moved with the keyboard.
+These never lock, and nothing in them is scored.
+
+- **I want to say (मलाई भन्नु छ):** picture cards for needs, answers and feelings, with the most urgent ones ("Stop", "It hurts", "I don't want it") first. A card fills the screen so someone else can read it. Families can add cards in their own words.
+- **My Day (मेरो दिन):** a picture plan showing what is now and what comes next. Families build it from 29 pictures or their own words, tick things off, and can print it. It uses no clock, reminders or automatic resets.
+- **Calm Corner (शान्त कुना):** a breathing circle that moves only when it is pressed, and pictures of things that may feel good, to show to an adult.
 
 ---
 
 ### Levels the Child Chooses
 
-Each activity has three levels: *Starting*, *Practising* and *Exploring*. They change how many pictures there are to choose from, how high the counting goes and how many steps a sequence has.
+Each activity has three levels: *Starting*, *Practising* and *Exploring*. They change how many pictures there are to choose from, how high the counting goes, how many steps a sequence has and how long a pattern is.
 
 After two finished lessons the app may **ask** whether the child would like to try a different level next time. It never changes a level by itself, and the child or a parent can pick any level at any time in Settings or on the parent dashboard. These are simple rules that run on the device, not AI.
 
@@ -121,7 +129,7 @@ The whole interface is available in both languages, one at a time, with a switch
 
 ### Works Without Internet
 
-Opening the learning space or the parent dashboard once saves the app on the device (about 4.5 MB). After that, every page and lesson opens offline. The parent dashboard says when it is ready. The landing page alone downloads nothing extra.
+Opening the learning space or the parent dashboard once saves the app on the device (about 5.5 MB). After that, every page and lesson opens offline. The parent dashboard says when it is ready. The landing page alone downloads nothing extra.
 
 Safari on iPhone, iPad and Mac [deletes a site's saved data after 7 days without use](https://webkit.org/tracking-prevention/), including progress. Apps added to the Home Screen on iPhone and iPad are exempt.
 
@@ -134,24 +142,25 @@ Designed with accessibility in mind.
 Features include:
 
 - Calm Mode
+- Dark background
 - Reduced motion
-- Dyslexia-friendly font
+- A wider font (Lexend) with more space between words and lines
 - Colourblind-friendly palette
 - High contrast and large text
 - Every activity can be completed with a keyboard alone
 - Pictures and moves are described for screen readers
+- A Listen button for instructions and talk cards, on devices that have their own voice for the language. Many devices have no Nepali voice, and then the button is not shown. Names and text a family typed are never read aloud, because some browsers send text to a server to be spoken. "Mute sounds" turns off only the sounds after an answer, not this button.
 
 ---
 
 # Parent / Caregiver Features
 
-- Child profile
-- Learning progress
-- Completed lessons
-- Current lesson status
-- Accessibility preferences
-- Learning streak
-- Weekly activity, accuracy, strengths and areas to practise
+- Profiles for more than one child on a device
+- Finished lessons, the last seven days, and answers matched on the first try for each activity
+- A summary to print for a teacher or therapist
+- A copy of all data as one file, which can be opened on another device
+- Interest, activity levels and offline status
+- Delete one child's data, or everything
 
 Future versions will include:
 
@@ -206,12 +215,13 @@ This allows:
 There is no backend. Everything is saved in the browser's Local Storage:
 
 - Child profiles and the active child
+- The day plan and the family's own talk cards
 - Lesson progress and session history
 - Learning streak and latest mood
 - Chosen activity levels
 - Accessibility settings
 
-A child's data never leaves the device, and there is no account to create. Parents can delete everything from the parent dashboard. Clearing the browser's data also clears progress.
+A child's data never leaves the device, and there is no account to create. Parents can delete everything from the parent dashboard. Clearing the browser's data also clears progress, so the parent dashboard can save a copy as a file. That file contains the child's name and progress: keep it somewhere private.
 
 ---
 
@@ -237,40 +247,20 @@ A child's data never leaves the device, and there is no account to create. Paren
 
 ```
 src
-│
 ├── app
-│   ├── (child)
-│   │     ├── onboarding
-│   │     ├── dashboard
-│   │     ├── activity
-│   │     └── settings
-│   │
-│   └── parent
-│
-├── components
-│   ├── activity
-│   ├── dashboard
-│   ├── onboarding
+│   ├── (child)        onboarding, dashboard, activity, talk, my-day, calm, settings
 │   ├── parent
-│   ├── settings
-│   └── ui
-│
-├── i18n
-│   └── messages.ts
-│
+│   └── sw.js          builds the offline worker
+├── components         one folder per screen or feature
+├── data               lessons (JSON), picture cards and descriptions
 ├── hooks
-│
-├── services
-│
-├── data
-│   ├── lessons.ts
-│   ├── matching.json
-│   ├── counting.json
-│   └── sequencing.json
-│
-├── types
-│
-└── lib
+├── i18n               all interface text, in Nepali and English
+├── lib                storage, dates and site details
+├── offline            the service worker
+├── services           progress, levels, plan, backup and other logic
+└── types
+tests                  unit tests for the services and lesson data
+scripts                the guideline check
 ```
 
 ---
@@ -301,7 +291,13 @@ Every change follows the project rules in [.claude/skills/hamro-saathi/SKILL.md]
 npm run check:guidelines
 ```
 
-This runs automatically before every build and fails it if a rule it can check is broken.
+This runs automatically before every build and fails it if a rule it can check is broken. Also run:
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+```
 
 ---
 
@@ -309,15 +305,13 @@ This runs automatically before every build and fails it if a rule it can check i
 
 ✅ Interest-based onboarding
 
-✅ Child dashboard
+✅ Child's home screen
 
 ✅ Progress tracking
 
-✅ Matching activities
+✅ Matching, counting, sequencing, patterns and shadows
 
-✅ Counting activities
-
-✅ Sequencing activities
+✅ Talk cards, My Day and Calm Corner
 
 ✅ Three levels per activity, chosen by the child or parent
 
@@ -329,7 +323,7 @@ This runs automatically before every build and fails it if a rule it can check i
 
 ✅ Nepali and English interface
 
-✅ Parent dashboard
+✅ Parent dashboard with several profiles, printing and backup
 
 ✅ Demo mode with a sample child
 
@@ -341,8 +335,9 @@ This project is an MVP built during a hackathon.
 
 Current limitations include:
 
-- Limited activity library
-- Progress is stored per browser, with no sync or backup
+- Progress is stored per browser. It can be moved with a file, but does not sync
+- New Nepali text and lessons still need review by people who work with children
+- Not yet tested with autistic children, families or screen reader users
 - Small content dataset
 - Basic parent analytics
 

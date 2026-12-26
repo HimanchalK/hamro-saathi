@@ -1,6 +1,9 @@
-import { useLanguage } from "@/i18n/useLanguage";
+// components/activity/ProgressBar.tsx
+// Responsibility: which question this is, in words and as one mark for each.
 
-// ProgressBar.tsx
+import { useLanguage } from "@/i18n/useLanguage";
+import { cn } from "@/lib/utils";
+
 interface ProgressBarProps {
   current: number;
   total: number;
@@ -8,17 +11,23 @@ interface ProgressBarProps {
 
 export function ProgressBar({ current, total }: ProgressBarProps) {
   const { t } = useLanguage();
-  const percent = total > 0 ? ((current + 1) / total) * 100 : 0;
 
   return (
-    <div
-      role="img"
-      aria-label={t.activity.questionProgress(current + 1, total)}
-      className="w-full h-3 rounded-full bg-muted">
-      <div
-        className="h-full rounded-full bg-primary transition-all"
-        style={{ width: `${percent}%` }}
-      />
+    <div className="min-w-0 flex-1 space-y-1.5">
+      <p className="text-base font-medium text-foreground">
+        {t.activity.questionProgress(current + 1, total)}
+      </p>
+      <div aria-hidden="true" className="flex max-w-md gap-1.5">
+        {Array.from({ length: total }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "h-3 flex-1 rounded-full border-2",
+              i <= current ? "border-primary bg-primary" : "border-input bg-card",
+            )}
+          />
+        ))}
+      </div>
     </div>
   );
 }

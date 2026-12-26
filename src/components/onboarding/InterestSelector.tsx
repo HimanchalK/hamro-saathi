@@ -1,84 +1,80 @@
 // components/onboarding/InterestSelector.tsx
-import { useLanguage } from "@/i18n/useLanguage";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { INTERESTS } from "@/data/interests";
-import { ArrowRight } from "lucide-react";
-
+import { focusOnOpen } from "@/lib/focusOnOpen";
+import { useLanguage } from "@/i18n/useLanguage";
 import type { Interest } from "@/types";
 
 interface InterestSelectorProps {
   selected: Interest | null;
   onSelect: (interest: Interest) => void;
   onContinue: () => void;
+  onBack: () => void;
 }
 
 export function InterestSelector({
   selected,
   onSelect,
   onContinue,
+  onBack,
 }: InterestSelectorProps) {
   const { t } = useLanguage();
+
   return (
     <div className="w-full space-y-6">
-      <div className="space-y-2">
-        <h2 className="text-xl font-medium text-foreground">
+      <div className="space-y-1">
+        <h2
+          // the name form is gone, so say where the child is now
+          ref={focusOnOpen}
+          id="interest-title"
+          tabIndex={-1}
+          className="text-2xl font-medium text-foreground outline-none"
+        >
           {t.onboarding.interestTitle}
         </h2>
-        <p className="text-sm text-muted-foreground">
-          {t.onboarding.interestHint}
-        </p>
+        <p className="text-base text-muted-foreground">{t.onboarding.interestHint}</p>
       </div>
 
-      {/* Interest cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div role="radiogroup" aria-labelledby="interest-title" className="grid gap-3 sm:grid-cols-3">
         {INTERESTS.map(({ id, picture }) => (
-          <Card
+          <label
             key={id}
-            role="button"
-            tabIndex={0}
-            aria-pressed={selected === id}
-            onClick={() => onSelect(id)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onSelect(id);
-              }
-            }}
-            className={cn(
-              "cursor-pointer transition-all duration-200 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary",
-              selected === id
-                ? "border-primary bg-primary/5 shadow-card ring-1 ring-primary/30"
-                : "border-border bg-card hover:bg-accent/30",
-            )}
+            className="relative flex cursor-pointer items-center gap-4 rounded-2xl bg-card p-4 text-left ring-1 ring-border hover:bg-muted has-checked:bg-primary/5 has-checked:ring-3 has-checked:ring-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring sm:flex-col sm:text-center"
           >
-            <CardContent className="flex flex-col items-center text-center p-6 space-y-3">
-              {/* eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is */}
-              <img
-                src={`/images/${picture}`}
-                alt=""
-                className="size-20 object-contain"
-              />
-              <div>
-                <h3 className="font-medium text-foreground">{t.interests[id]}</h3>
-                <p className="text-sm text-muted-foreground">{t.onboarding.interestBody[id]}</p>
-              </div>
-            </CardContent>
-          </Card>
+            <input
+              type="radio"
+              name="interest"
+              checked={selected === id}
+              onChange={() => onSelect(id)}
+              className="peer sr-only"
+            />
+            <Check
+              aria-hidden="true"
+              className="absolute top-3 right-3 hidden size-7 rounded-full bg-primary p-1 text-primary-foreground peer-checked:block"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element -- saved for offline use as it is */}
+            <img src={`/images/${picture}`} alt="" className="size-20 shrink-0 object-contain sm:size-28" />
+            <span>
+              <span className="block font-heading text-xl font-semibold">{t.interests[id]}</span>
+              <span className="block text-base text-muted-foreground">
+                {t.onboarding.interestBody[id]}
+              </span>
+            </span>
+          </label>
         ))}
       </div>
 
-      {/* Continue button */}
-      <Button
-        onClick={onContinue}
-        disabled={!selected}
-        size="lg"
-        className="w-full sm:w-auto text-base"
-      >
-        {t.common.continue}
-        <ArrowRight className="ml-2 h-5 w-5" />
-      </Button>
+      <div className="flex flex-col-reverse justify-center gap-3 sm:flex-row">
+        <Button variant="outline" size="lg" onClick={onBack}>
+          <ArrowLeft aria-hidden="true" />
+          {t.onboarding.changeName}
+        </Button>
+        <Button size="lg" onClick={onContinue} disabled={!selected}>
+          {t.common.continue}
+          <ArrowRight aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   );
 }

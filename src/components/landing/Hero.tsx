@@ -6,23 +6,24 @@ import Link from "next/link";
 import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { DemoButton } from "@/components/landing/DemoButton";
+import { StartLink } from "@/components/landing/StartLink";
 import { INTERESTS } from "@/data/interests";
-import { Sparkles, Users } from "lucide-react";
+import { Users } from "lucide-react";
 
 export function Hero() {
   const { language, t } = useLanguage();
   return (
     <section
-      className="px-4 pt-6 pb-20 sm:px-6 sm:pb-28 lg:px-8 lg:pt-12"
+      className="px-4 pt-6 pb-16 sm:px-6 sm:pb-24 lg:px-8 lg:pt-10"
       aria-labelledby="hero-heading"
     >
-      <div className="mx-auto max-w-7xl w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="mx-auto max-w-6xl w-full grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         {/* Text Content */}
         <div className="flex flex-col gap-6 max-w-xl">
           <div className="flex flex-col gap-3">
             <p
               lang={language === "ne" ? "en" : "ne"}
-              className="text-sm font-medium text-primary"
+              className="text-lg font-medium text-primary"
             >
               {t.landing.otherName}
             </p>
@@ -37,19 +38,12 @@ export function Hero() {
             </p>
           </div>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md">
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
             {t.landing.intro}
           </p>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-4">
-            <Link
-              href="/onboarding"
-              prefetch
-              className={buttonVariants({ size: "lg", className: "gap-2" })}
-            >
-              <Sparkles className="h-5 w-5" />
-              {t.landing.startLearning}
-            </Link>
+            <StartLink />
             <DemoButton />
             <Link
               href="/parent"
@@ -57,7 +51,7 @@ export function Hero() {
               className={buttonVariants({
                 variant: "secondary",
                 size: "lg",
-                className: "gap-2",
+                className: "gap-2 sm:hidden", // in the header on wider screens,
               })}
             >
               <Users className="h-5 w-5" />
@@ -65,7 +59,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="text-base text-muted-foreground mt-2">
             {t.landing.note}
           </p>
         </div>
@@ -91,7 +85,7 @@ export function Hero() {
                   alt=""
                   width={80}
                   height={80}
-                  className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+                  className="picture-surface size-16 rounded-xl object-contain p-1"
                 />
                 {t.interests[id]}
               </li>

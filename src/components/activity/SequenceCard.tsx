@@ -43,7 +43,7 @@ export function SequenceCard({
       aria-pressed={selected || isDragging}
       onClick={onSelect}
       className={cn(
-        "w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 shrink-0 rounded-xl border-2 border-border bg-card p-2 shadow-sm touch-none cursor-grab active:cursor-grabbing outline-none focus-visible:ring-3 focus-visible:ring-ring",
+        "size-24 sm:size-32 md:size-36 shrink-0 rounded-xl border-2 border-border bg-card p-2 shadow-sm touch-none cursor-grab active:cursor-grabbing outline-none focus-visible:ring-3 focus-visible:ring-ring",
         selected && "border-primary bg-primary/10 ring-3 ring-primary/40",
       )}
     >

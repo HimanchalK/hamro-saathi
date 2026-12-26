@@ -8,7 +8,8 @@ export type AchievementId =
   | "completed_theme"
   | "streak_3"
   | "perfect_score"
-  | "explorer";
+  | "explorer"
+  | "all_lessons";
 
 export type AchievementStatus = "locked" | "in_progress" | "unlocked";
 

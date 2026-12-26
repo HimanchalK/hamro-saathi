@@ -41,10 +41,6 @@ export function setLevel(
   });
 }
 
-export function clearLevels(childId: string): void {
-  writeJSON(key(childId), {});
-}
-
 // The neighbouring level to offer after a finished lesson, or null. Stopping
 // part-way is not a finished lesson, so it never leads to an offer.
 export function getLevelOffer(childId: string, lessonId: string): Level | null {

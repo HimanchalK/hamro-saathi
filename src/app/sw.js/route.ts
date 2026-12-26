@@ -14,6 +14,9 @@ const PAGES = [
   "/onboarding",
   "/dashboard",
   "/settings",
+  "/talk",
+  "/my-day",
+  "/calm",
   "/parent",
   ...LESSONS.map(({ id }) => `/activity/${id}`),
 ];
@@ -43,8 +46,7 @@ async function getAssets(): Promise<Record<string, string>> {
   }
 
   // Next.js already puts a content hash in these names. Of the fonts, only
-  // the preloaded ones (".p.") hold the Latin letters the app uses; Nepali
-  // text is shown in the device's own font.
+  // the preloaded ones (".p.") hold the Nepali and Latin letters the app uses.
   for (const file of (await listFiles(staticFolder)).sort()) {
     const path = `/_next/static${file.slice(staticFolder.length).replaceAll("\\", "/")}`;
     if (/\/chunks\/.+\.(js|css)$/.test(path) || /\.p\.[^/]+\.woff2$/.test(path)) {

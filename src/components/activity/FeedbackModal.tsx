@@ -3,6 +3,9 @@
 // activity behind it is inert while this is open, so focus stays here.
 
 import { useLanguage } from "@/i18n/useLanguage";
+import { Check, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { FeedbackState } from "@/types/activity";
 
 interface FeedbackModalProps {
@@ -26,24 +29,30 @@ export function FeedbackModal({
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="feedback-message"
-      className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/20"
+      className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/30"
     >
-      <div className="bg-card rounded-t-3xl sm:rounded-3xl p-6 w-full sm:max-w-sm flex flex-col items-center gap-4">
-        <p className="text-3xl" aria-hidden="true">
-          {isCorrect ? "🎉" : "🙂"}
-        </p>
-        <p id="feedback-message" className="text-xl text-center">
+      <div className="bg-card rounded-t-3xl sm:rounded-3xl p-6 pb-8 w-full sm:max-w-md sm:p-8 flex flex-col items-center gap-4">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "grid size-20 place-items-center rounded-full",
+            isCorrect ? "bg-primary text-primary-foreground" : "bg-learn-soft text-learn",
+          )}
+        >
+          {isCorrect ? <Check className="size-11" strokeWidth={3} /> : <RotateCcw className="size-10" />}
+        </span>
+        <p id="feedback-message" className="text-center font-heading text-3xl leading-snug font-semibold">
           {isCorrect ? t.activity.correct : t.activity.retry}
         </p>
-        <button
-          type="button"
+        <Button
+          size="lg"
           autoFocus
           onClick={onContinue}
           disabled={isSaving}
-          className="w-full py-4 rounded-2xl bg-primary text-primary-foreground text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="w-full text-xl"
         >
           {isSaving ? "..." : isCorrect ? t.activity.next : t.activity.tryAgain}
-        </button>
+        </Button>
       </div>
     </div>
   );

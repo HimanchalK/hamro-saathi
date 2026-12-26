@@ -3,12 +3,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/i18n/useLanguage";
 import { deleteSavedData } from "@/services/privacy";
-
-const BUTTON =
-  "h-12 rounded-2xl border border-border px-5 text-sm text-foreground transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30";
 
 export function SavedData() {
   const { t } = useLanguage();
@@ -16,45 +14,42 @@ export function SavedData() {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <Card className="rounded-2xl bg-card">
-      <CardContent className="space-y-3 p-5 sm:p-6">
-        <h2 className="text-lg font-semibold">{t.parent.dataTitle}</h2>
-        <p className="text-sm text-muted-foreground">{t.parent.dataBody}</p>
+    <Card>
+      <CardContent className="space-y-3 py-5">
+        <h3 className="text-lg font-semibold">{t.parent.dataTitle}</h3>
+        <p className="text-base text-muted-foreground">{t.parent.dataBody}</p>
 
         {confirming ? (
           <div className="space-y-3">
-            <p role="alert" className="text-sm font-medium text-foreground">
+            <p role="alert" className="text-base font-medium text-foreground">
               {t.parent.dataConfirm}
             </p>
             <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
+              <Button
+                variant="outline"
                 autoFocus
-                className={BUTTON}
                 onClick={() => setConfirming(false)}
               >
                 {t.parent.dataKeep}
-              </button>
-              <button
-                type="button"
-                className={BUTTON}
+              </Button>
+              <Button
+                variant="destructive"
                 onClick={() => {
                   deleteSavedData();
                   router.push("/");
                 }}
               >
                 {t.parent.dataDeleteNow}
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
-          <button
-            type="button"
-            className={BUTTON}
+          <Button
+            variant="outline"
             onClick={() => setConfirming(true)}
           >
             {t.parent.dataDelete}
-          </button>
+          </Button>
         )}
       </CardContent>
     </Card>

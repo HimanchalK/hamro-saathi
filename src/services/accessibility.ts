@@ -3,6 +3,7 @@
 // applies them to <html> as data attributes / classes so global CSS can
 // react. The service is backend-agnostic and runs only in the browser.
 
+import { readJSON, writeJSON } from "@/lib/storage";
 import type { AccessibilitySettings } from "@/types";
 
 const STORAGE_KEY = "hamro:accessibility";
@@ -15,22 +16,18 @@ export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   reduceMotion: false,
   muteSounds: false,
   highContrast: false,
+  darkMode: false,
 };
 
 function read(): AccessibilitySettings {
-  if (typeof window === "undefined") return DEFAULT_ACCESSIBILITY;
-  const raw = window.localStorage.getItem(STORAGE_KEY);
-  if (!raw) return DEFAULT_ACCESSIBILITY;
-  try {
-    return { ...DEFAULT_ACCESSIBILITY, ...(JSON.parse(raw) as Partial<AccessibilitySettings>) };
-  } catch {
-    return DEFAULT_ACCESSIBILITY;
-  }
+  return {
+    ...DEFAULT_ACCESSIBILITY,
+    ...readJSON<Partial<AccessibilitySettings>>(STORAGE_KEY, {}),
+  };
 }
 
 function write(settings: AccessibilitySettings): void {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  writeJSON(STORAGE_KEY, settings);
 }
 
 const DATA_ATTRS = [
@@ -41,6 +38,7 @@ const DATA_ATTRS = [
   "data-reduce-motion",
   "data-mute-sounds",
   "data-high-contrast",
+  "data-dark-mode",
 ] as const;
 
 const KEYS = [
@@ -51,6 +49,7 @@ const KEYS = [
   "reduceMotion",
   "muteSounds",
   "highContrast",
+  "darkMode",
 ] as const;
 
 export function applySettings(settings: AccessibilitySettings): void {

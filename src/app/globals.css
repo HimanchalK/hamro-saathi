@@ -2,14 +2,21 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-dark-mode="on"] *));
 
 @theme inline {
+  --color-learn: var(--learn);
+  --color-learn-soft: var(--learn-soft);
+  --color-talk: var(--talk);
+  --color-talk-soft: var(--talk-soft);
+  --color-day: var(--day);
+  --color-day-soft: var(--day-soft);
+  --color-calm: var(--calm);
+  --color-calm-soft: var(--calm-soft);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), var(--font-devanagari), sans-serif;
+  --font-heading: var(--font-baloo), var(--font-devanagari), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -62,7 +69,7 @@
 
   /* Brand */
   /* dark enough for 4.5:1 text contrast on the page and on tinted cards */
-  --primary: oklch(0.51 0.09 200);
+  --primary: oklch(0.47 0.085 200);
   --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.94 0.025 145);
@@ -70,17 +77,17 @@
 
   /* Soft surfaces */
   --muted: oklch(0.96 0.012 95);
-  --muted-foreground: oklch(0.52 0.02 230);
+  --muted-foreground: oklch(0.46 0.02 230);
 
   --accent: oklch(0.92 0.05 90);
   --accent-foreground: var(--foreground);
 
   /* Feedback */
-  --destructive: oklch(0.68 0.13 25);
+  --destructive: oklch(0.5 0.15 25);
 
   /* Borders */
-  --border: oklch(0.91 0.01 95);
-  --input: oklch(0.91 0.01 95);
+  --border: oklch(0.89 0.012 95);
+  --input: oklch(0.62 0.02 200);
 
   --ring: var(--primary);
 
@@ -91,7 +98,7 @@
   --chart-4: oklch(0.72 0.09 40);
   --chart-5: oklch(0.7 0.08 260);
 
-  --radius: 1rem;
+  --radius: 0.8rem;
 
   /* Sidebar */
   --sidebar: oklch(0.98 0.008 95);
@@ -104,7 +111,8 @@
   --sidebar-ring: var(--ring);
 }
 
-.dark {
+html[data-dark-mode="on"] {
+  color-scheme: dark;
   --background: oklch(0.2 0.01 230);
   --foreground: oklch(0.96 0 0);
 
@@ -129,7 +137,7 @@
   --destructive: oklch(0.68 0.13 25);
 
   --border: oklch(0.34 0.01 230);
-  --input: oklch(0.34 0.01 230);
+  --input: oklch(0.6 0.015 230); /* 3:1, so the edge of a text box can be seen */
   --ring: var(--primary);
 
   --sidebar: var(--card);
@@ -151,6 +159,11 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
   }
   html {
     scroll-behavior: smooth;
@@ -185,6 +198,12 @@ html:is([data-reduce-motion="on"], [data-calm-mode="on"]) *::after {
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) { scroll-behavior: auto; }
 html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .confetti { display: none; }
 
+/* The breathing circle. With less motion it keeps its size, because a sudden
+   jump would be worse than the movement, and only its shade changes. */
+.breath { scale: 0.62; }
+.breath[data-breath="in"] { scale: 1; background-color: color-mix(in oklab, var(--primary) 26%, transparent); }
+html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .breath { scale: 1; }
+
 /* The device's own setting counts too, whatever is chosen in the app. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -194,6 +213,7 @@ html:is([data-reduce-motion="on"], [data-calm-mode="on"]) .confetti { display: n
     transition-duration: 0.001ms !important;
   }
   html { scroll-behavior: auto; }
+  .breath { scale: 1; }
 }
 
 html[data-high-contrast="on"] {
@@ -217,7 +237,7 @@ html[data-high-contrast="on"] {
 html[data-colorblind-mode="on"] {
   --primary: oklch(0.5 0.18 30);
   --accent: oklch(0.7 0.18 200);
-  --secondary: oklch(0.78 0.14 60);
+  --secondary: oklch(0.92 0.045 70);
   --muted-foreground: oklch(0.45 0.02 230);
   --chart-1: oklch(0.55 0.2 30);
   --chart-2: oklch(0.7 0.18 200);
@@ -229,13 +249,159 @@ html[data-calm-mode="on"] {
   --accent: oklch(0.93 0.02 95);
 }
 
+/* Dark background together with another colour setting. */
+html[data-dark-mode="on"][data-calm-mode="on"] {
+  --primary: oklch(0.76 0.04 200);
+  --accent: oklch(0.32 0.015 95);
+}
+html[data-dark-mode="on"][data-colorblind-mode="on"] {
+  --primary: oklch(0.79 0.12 70);
+  --accent: oklch(0.36 0.06 230);
+  --secondary: oklch(0.34 0.04 60);
+  --muted-foreground: oklch(0.78 0.01 230);
+}
+html[data-dark-mode="on"][data-high-contrast="on"] {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(1 0 0);
+  --primary: oklch(0.88 0.15 95);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.92 0 0);
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(0.95 0 0);
+  --input: oklch(0.95 0 0);
+  --ring: oklch(0.88 0.15 95);
+}
+
+/* The pictures are drawn with black lines, so they keep a light background. */
+html[data-dark-mode="on"] img[src^="/images/"]:not(.silhouette) {
+  background: oklch(0.96 0.008 95);
+  border-radius: 0.75rem;
+}
+html[data-dark-mode="on"] .picture-surface img[src^="/images/"] { background: none; }
+
+/* A silhouette is drawn from the picture itself, always on a light surface. */
+.silhouette { filter: brightness(0); }
+.picture-surface { background: oklch(0.98 0.004 95); }
+
+/* Lexend has wide, clear Latin letters. It has no Nepali letters, so Nepali
+   keeps its font and gets more room between words and lines instead. */
+html[data-dyslexia-font="on"] :is(body, h1, h2, h3, .font-heading) {
+  font-family: var(--font-lexend), var(--font-devanagari), sans-serif;
+}
 html[data-dyslexia-font="on"] body {
-  font-family: "Comic Sans MS", "Trebuchet MS", "Verdana", sans-serif;
   letter-spacing: 0.02em;
-  word-spacing: 0.08em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+html[data-dyslexia-font="on"]:lang(ne) body { letter-spacing: normal; }
+
+@media print {
+  .no-print { display: none !important; }
+  html { color-scheme: light; }
+  body { background: white; }
 }
 
 html[data-mute-sounds="on"] audio { display: none; }
+
+/* One quiet colour for each place in the app, used in its menu item, its tile
+   and its screen. The name and a picture are always there too, so the colour
+   never has to be told apart. The plain one is for text, the soft one for
+   surfaces. Keep this block after the other colours. */
+:root {
+  --learn: var(--primary);
+  --learn-soft: oklch(0.95 0.017 200);
+  --talk: oklch(0.45 0.1 255);
+  --talk-soft: oklch(0.95 0.018 255);
+  --day: oklch(0.45 0.08 65);
+  --day-soft: oklch(0.955 0.032 88);
+  --calm: oklch(0.43 0.075 150);
+  --calm-soft: oklch(0.95 0.021 150);
+}
+html[data-calm-mode="on"] {
+  --learn-soft: oklch(0.95 0.01 200);
+  --talk: oklch(0.45 0.04 255);
+  --talk-soft: oklch(0.95 0.01 255);
+  --day: oklch(0.45 0.035 65);
+  --day-soft: oklch(0.95 0.015 88);
+  --calm: oklch(0.43 0.035 150);
+  --calm-soft: oklch(0.95 0.012 150);
+}
+html[data-dark-mode="on"] {
+  --learn-soft: oklch(0.29 0.03 200);
+  --talk: oklch(0.8 0.08 255);
+  --talk-soft: oklch(0.29 0.035 255);
+  --day: oklch(0.83 0.08 80);
+  --day-soft: oklch(0.29 0.03 80);
+  --calm: oklch(0.81 0.08 150);
+  --calm-soft: oklch(0.29 0.03 150);
+}
+html[data-dark-mode="on"][data-calm-mode="on"] {
+  --learn-soft: oklch(0.28 0.012 200);
+  --talk: oklch(0.8 0.03 255);
+  --talk-soft: oklch(0.28 0.012 255);
+  --day: oklch(0.83 0.03 80);
+  --day-soft: oklch(0.28 0.012 80);
+  --calm: oklch(0.81 0.03 150);
+  --calm-soft: oklch(0.28 0.012 150);
+}
+html[data-high-contrast="on"] {
+  --talk: var(--primary);
+  --day: var(--primary);
+  --calm: var(--primary);
+  --learn-soft: oklch(0.96 0 0);
+  --talk-soft: oklch(0.96 0 0);
+  --day-soft: oklch(0.96 0 0);
+  --calm-soft: oklch(0.96 0 0);
+}
+html[data-dark-mode="on"][data-high-contrast="on"] {
+  --learn-soft: oklch(0.2 0 0);
+  --talk-soft: oklch(0.2 0 0);
+  --day-soft: oklch(0.2 0 0);
+  --calm-soft: oklch(0.2 0 0);
+}
+
+/* On or off is shown by where the knob is and by a tick, not only by colour. */
+.switch {
+  appearance: none;
+  display: inline-grid;
+  align-items: center;
+  width: 3.5rem;
+  height: 2rem;
+  padding: 0.1875rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2px solid var(--input);
+  border-radius: 999px;
+  background: var(--card);
+  transition: background-color 150ms;
+}
+.switch::before {
+  content: "";
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--input);
+  font: 700 0.875rem/1 sans-serif;
+  color: var(--primary);
+  transition: translate 150ms;
+}
+.switch:checked { border-color: var(--primary); background: var(--primary); }
+.switch:checked::before { content: "\2713"; translate: 1.5rem 0; background: var(--primary-foreground); }
+@media (forced-colors: active) {
+  .switch::before { background: CanvasText; }
+  .switch:checked::before { background: Highlight; }
+}
+
+/* The menu at the bottom of small screens must not cover what has the focus. */
+html:has(.child-menu) { scroll-padding-block: 1rem 6rem; }
 
 
 /* See i18n/language.ts: wait for the right language before showing text. */

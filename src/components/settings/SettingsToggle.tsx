@@ -22,17 +22,17 @@ export function SettingsToggle({
   return (
     <label
       className={cn(
-        "flex items-center justify-between gap-4 rounded-2xl bg-card px-5 py-4 ring-1 ring-border",
+        "flex cursor-pointer items-center justify-between gap-4 rounded-2xl bg-card px-5 py-4 ring-1 ring-border",
         "transition-all hover:bg-muted/40 focus-within:bg-muted/40",
         className,
       )}
     >
       <span className="space-y-0.5">
-        <span className="block text-sm font-medium text-foreground">
+        <span className="block text-base font-medium text-foreground">
           {label}
         </span>
         {description ? (
-          <span className="block text-sm text-muted-foreground">
+          <span className="block text-base text-muted-foreground">
             {description}
           </span>
         ) : null}
@@ -42,7 +42,7 @@ export function SettingsToggle({
         role="switch"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-6 accent-primary"
+        className="switch outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
       />
     </label>
   );

@@ -6,7 +6,7 @@ import type { Lesson } from "@/types/activity";
 
 export type Interest = "dinosaur" | "vehicle" | "animal";
 
-export type ActivityType = "matching" | "counting" | "sequencing";
+export type { ActivityType } from "@/types/activity";
 
 export type ProgressStatus = "locked" | "current" | "completed";
 
@@ -46,4 +46,5 @@ export interface AccessibilitySettings {
   reduceMotion: boolean;
   muteSounds: boolean;
   highContrast: boolean;
+  darkMode: boolean;
 }
