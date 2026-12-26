@@ -20,10 +20,29 @@ import { getLevel } from "@/services/level";
 import type { Level } from "@/types/activity";
 
 export function Activity({ lessonId }: { lessonId: string }) {
+  const router = useRouter();
+  const childId = useActiveChildId();
+
+  useEffect(() => {
+    if (childId === null) router.replace("/onboarding");
+  }, [childId, router]);
+
+  if (!childId) return <LoadingScreen />;
+  // The key starts the lesson afresh if another tab switches to a different
+  // child, so one child's answers are never saved for another.
+  return <ActivityForChild key={childId} childId={childId} lessonId={lessonId} />;
+}
+
+function ActivityForChild({
+  childId,
+  lessonId,
+}: {
+  childId: string;
+  lessonId: string;
+}) {
   const { t } = useLanguage();
   const router = useRouter();
   const [emotionDone, setEmotionDone] = useState(false);
-  const childId = useActiveChildId();
   // Read once on opening, so choosing another level at the end of a lesson
   // applies to the next one and not to the screen the child is looking at.
   const [setup, setSetup] = useState<{
@@ -32,11 +51,6 @@ export function Activity({ lessonId }: { lessonId: string }) {
   } | null>(null);
 
   useEffect(() => {
-    if (childId === undefined) return; // still hydrating
-    if (childId === null) {
-      router.replace("/onboarding");
-      return;
-    }
     let cancelled = false;
     getChild(childId).then((child) => {
       if (cancelled) return;
@@ -60,7 +74,7 @@ export function Activity({ lessonId }: { lessonId: string }) {
     setup?.level ?? 1,
   );
 
-  if (loading || !childId || !setup) return <LoadingScreen />;
+  if (loading || !setup) return <LoadingScreen />;
   if (error || !lesson || items.length === 0) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">

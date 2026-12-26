@@ -44,6 +44,11 @@ const has = (v: unknown, shape: Record<string, Check>) =>
   isObject(v) &&
   Object.entries(shape).every(([name, check]) => check(v[name]));
 
+// each named count is no larger than the next one
+const inOrder = (v: unknown, ...names: string[]) =>
+  isObject(v) &&
+  names.every((n, i) => i === 0 || Number(v[names[i - 1]]) <= Number(v[n]));
+
 const isListOf = (v: unknown, item: Check) =>
   Array.isArray(v) && v.length <= 1000 && v.every(item);
 const isOptionalText: Check = (v) => v === undefined || isText(v);
@@ -52,14 +57,16 @@ const isOptionalText: Check = (v) => v === undefined || isText(v);
 // or it is left out of the copy.
 const KINDS: Record<string, Check> = {
   sessions: (v) =>
-    isListOf(v, (s) =>
-      has(s, {
-        lessonId: isText,
-        startedAt: isTime,
-        endedAt: isTime,
-        firstTry: isCount,
-        total: isCount,
-      }),
+    isListOf(
+      v,
+      (s) =>
+        has(s, {
+          lessonId: isText,
+          startedAt: isTime,
+          endedAt: isTime,
+          firstTry: isCount,
+          total: (total) => isCount(total) && total !== 0,
+        }) && inOrder(s, "firstTry", "total"),
     ),
   progress: (v) => isObject(v) && Object.values(v).every(isTime),
   streak: (v) =>
@@ -75,7 +82,8 @@ const KINDS: Record<string, Check> = {
       noted_at: isTime,
     }),
   resume: (v) =>
-    has(v, { index: isCount, score: isCount, firstTry: isCount }),
+    has(v, { index: isCount, score: isCount, firstTry: isCount }) &&
+    inOrder(v, "firstTry", "score", "index"),
   plan: (v) =>
     isListOf(v, (item) =>
       has(item, {
@@ -156,7 +164,6 @@ export function parseBackup(text: string): Backup | null {
       child.id !== id ||
       typeof child.name !== "string" ||
       !child.name.trim() ||
-      child.name.length > MAX_NAME_LENGTH ||
       !INTERESTS.includes(child.interest_tag as InterestTag) ||
       !isTime(child.created_at)
     ) {
@@ -165,7 +172,8 @@ export function parseBackup(text: string): Backup | null {
     // only the known fields are kept
     children[id] = {
       id,
-      name: child.name.trim(),
+      // earlier versions of the app allowed longer names
+      name: child.name.trim().slice(0, MAX_NAME_LENGTH),
       interest_tag: child.interest_tag as InterestTag,
       created_at: child.created_at as string,
     };

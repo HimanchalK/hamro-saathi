@@ -8,6 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     lang: "ne",
     // goes on to onboarding when the device has no profile yet
+    // stays the same if start_url changes, so an installed app is updated
+    // instead of being treated as a different one
+    id: "/",
     start_url: "/dashboard",
     scope: "/",
     shortcuts: [

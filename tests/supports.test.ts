@@ -31,13 +31,19 @@ describe("day plan", () => {
   });
 
   it("moves items without losing any, and ignores moves off the end", () => {
-    expect(moveItem(items, 0, 1).map((i) => i.card).slice(0, 2)).toEqual(["toilet", "wake-up"]);
-    expect(moveItem(items, 0, -1)).toEqual(items);
-    expect(moveItem(items, items.length - 1, 1)).toEqual(items);
+    expect(moveItem(items, items[0].id, 1).map((i) => i.card).slice(0, 2)).toEqual(["toilet", "wake-up"]);
+    expect(moveItem(items, items[0].id, -1)).toEqual(items);
+    expect(moveItem(items, items[items.length - 1].id, 1)).toEqual(items);
+    expect(moveItem(items, "removed in another tab", 1)).toEqual(items);
   });
 
   it("ignores saved cards the app no longer has", () => {
-    savePlan("child", [...items, { id: "x", card: "gone" as never, done: false }]);
+    savePlan("child", [
+      ...items,
+      { id: "x", card: "gone" as never, done: false },
+      { id: "y", card: "gone" as never, text: "with words", done: false },
+      { id: "z", done: false },
+    ]);
     expect(getPlan("child")).toEqual(items);
   });
 });
@@ -62,5 +68,15 @@ describe("demo", () => {
     expect(getOwnChildId()).toBe("mine");
     exitDemo();
     expect(getActiveChildId()).toBe("mine");
+  });
+
+  it("keeps nothing an earlier visitor wrote", () => {
+    startDemo();
+    addOwnCard("demo", "someone's own words");
+    startDemo();
+    expect(getOwnCards("demo")).toEqual([]);
+    exitDemo();
+    expect(Object.keys(localStorage).filter((k) => k.endsWith(":demo"))).toEqual([]);
+    expect(localStorage.getItem("hamro:children")).toBe("{}");
   });
 });

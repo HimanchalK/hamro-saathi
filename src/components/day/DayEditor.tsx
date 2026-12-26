@@ -24,7 +24,7 @@ const EXAMPLES = Object.keys(EXAMPLE_DAYS) as (keyof typeof EXAMPLE_DAYS)[];
 
 interface DayEditorProps {
   items: PlanItem[];
-  onChange: (items: PlanItem[]) => void;
+  onChange: (edit: (saved: PlanItem[]) => PlanItem[]) => void;
   onFinish: () => void;
 }
 
@@ -36,12 +36,14 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
 
   function add(item: PlanItem) {
     if (full) return;
-    onChange([...items, item]);
+    onChange((saved) =>
+      saved.length < MAX_PLAN_ITEMS ? [...saved, item] : saved,
+    );
     setStatus(t.day.added(planLabel(item, language)));
   }
 
   function move(index: number, by: -1 | 1) {
-    onChange(moveItem(items, index, by));
+    onChange((saved) => moveItem(saved, items[index].id, by));
     setStatus(t.day.moved(planLabel(items[index], language), index + 1 + by));
   }
 
@@ -60,7 +62,13 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
               <Button
                 key={name}
                 variant="outline"
-                onClick={() => onChange(EXAMPLE_DAYS[name].map((card) => newItem({ card })))}
+                onClick={() =>
+                  onChange((saved) =>
+                    saved.length === 0
+                      ? EXAMPLE_DAYS[name].map((card) => newItem({ card }))
+                      : saved,
+                  )
+                }
               >
                 {t.day.example[name]}
               </Button>
@@ -103,7 +111,7 @@ export function DayEditor({ items, onChange, onFinish }: DayEditorProps) {
                       variant="outline"
                       aria-label={t.day.remove(label)}
                       onClick={() => {
-                        onChange(items.filter((i) => i.id !== item.id));
+                        onChange((saved) => saved.filter((i) => i.id !== item.id));
                         setStatus(t.day.removed(label));
                       }}
                     >

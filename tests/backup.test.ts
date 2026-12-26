@@ -8,6 +8,7 @@ import {
 } from "@/services/backup";
 import { listChildren, renameChild, saveChild } from "@/services/children";
 import { DEMO_CHILD_ID } from "@/services/demo";
+import { getPlan } from "@/services/plan";
 import { getActiveChildId, setActiveChildId } from "@/services/session";
 
 function child(id: string, name = id) {
@@ -28,7 +29,7 @@ function seed() {
   child("a", "आशा");
   recordSession("a", session);
   localStorage.setItem("hamro:resume:a:matching:2", '{"index":1,"score":1,"firstTry":1}');
-  localStorage.setItem("hamro:plan:a", '[{"id":"1","card":"wake","done":false}]');
+  localStorage.setItem("hamro:plan:a", '[{"id":"1","card":"wake-up","done":false}]');
   localStorage.setItem("hamro:cards:a", '[{"id":"1","text":"पानी"}]');
   setActiveChildId("a");
 }
@@ -43,6 +44,13 @@ describe("backup", () => {
     expect(restoreBackup(parseBackup(text)!)).toBe(true);
     expect(snapshot()).toBe(before);
     expect(getActiveChildId()).toBe("a");
+    expect(getPlan("a").map((item) => item.card)).toEqual(["wake-up"]);
+  });
+
+  it("shortens a long name from an earlier version instead of failing", () => {
+    child("a", "x".repeat(300));
+    const backup = parseBackup(JSON.stringify(createBackup()));
+    expect(backup?.children.a.name).toHaveLength(200);
   });
 
   it("replaces children in the file and keeps the others", () => {
@@ -102,6 +110,9 @@ describe("backup", () => {
       { ...good, data: { "hamro:sessions:other": [] } },
       { ...good, data: { "hamro:sessions:a": "no" } },
       { ...good, data: { "hamro:sessions:a": [{}] } },
+      { ...good, data: { "hamro:sessions:a": [{ ...session, firstTry: 0, total: 0 }] } },
+      { ...good, data: { "hamro:sessions:a": [{ ...session, firstTry: 5 }] } },
+      { ...good, data: { "hamro:resume:a:matching:1": { index: 1, score: 2, firstTry: 0 } } },
       { ...good, data: { "hamro:resume:a:matching": {} } },
       { ...good, data: { "hamro:plan:a": "text" } },
       { ...good, data: { "hamro:plan:a": [{ id: "1" }] } },

@@ -20,10 +20,13 @@ const key = (childId: string) => `hamro:plan:${childId}`;
 
 export function getPlan(childId: string): PlanItem[] {
   const saved = readJSON<PlanItem[]>(key(childId), []);
-  // ignore a card that a later version of the app no longer has
-  return Array.isArray(saved)
-    ? saved.filter((i) => i.text || (i.card && Object.hasOwn(DAY_CARDS, i.card)))
-    : [];
+  if (!Array.isArray(saved)) return [];
+  // ignore a card this version of the app does not have
+  return saved.filter((i) =>
+    i?.card === undefined
+      ? typeof i?.text === "string" && i.text.trim() !== ""
+      : Object.hasOwn(DAY_CARDS, i.card),
+  );
 }
 
 export function savePlan(childId: string, items: readonly PlanItem[]): void {
@@ -36,10 +39,11 @@ export function newItem(content: { card: DayCardId } | { text: string }): PlanIt
 
 export function moveItem(
   items: readonly PlanItem[],
-  index: number,
+  id: string,
   by: -1 | 1,
 ): PlanItem[] {
   const next = [...items];
+  const index = next.findIndex((item) => item.id === id);
   const target = index + by;
   if (!next[index] || !next[target]) return next;
   [next[index], next[target]] = [next[target], next[index]];

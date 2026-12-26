@@ -3,7 +3,7 @@
 // shows what is now and what comes next, and only changes when someone
 // changes it: there are no clock times, reminders or automatic resets.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pencil, Printer, RotateCcw } from "lucide-react";
 import { DayEditor } from "@/components/day/DayEditor";
 import { DayList } from "@/components/day/DayList";
@@ -17,10 +17,23 @@ export function DayPlan({ childId }: { childId: string }) {
   const [items, setItems] = useState(() => getPlan(childId));
   const [editing, setEditing] = useState(items.length === 0);
 
-  function change(next: PlanItem[]) {
+  // The plan can be open in two tabs, so every change starts from what is
+  // saved now, not from what this tab last showed.
+  function change(edit: (saved: PlanItem[]) => PlanItem[]) {
+    const next = edit(getPlan(childId));
     savePlan(childId, next);
     setItems(next);
   }
+
+  useEffect(() => {
+    function refresh() {
+      const saved = getPlan(childId);
+      setItems(saved);
+      if (saved.length === 0) setEditing(true);
+    }
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, [childId]);
 
   if (editing) {
     return (
@@ -29,7 +42,7 @@ export function DayPlan({ childId }: { childId: string }) {
   }
 
   const toggle = (id: string) =>
-    change(items.map((i) => (i.id === id ? { ...i, done: !i.done } : i)));
+    change((saved) => saved.map((i) => (i.id === id ? { ...i, done: !i.done } : i)));
 
   return (
     <div className="space-y-8">
@@ -43,7 +56,7 @@ export function DayPlan({ childId }: { childId: string }) {
         {items.some((i) => i.done) ? (
           <Button
             variant="outline"
-            onClick={() => change(items.map((i) => ({ ...i, done: false })))}
+            onClick={() => change((saved) => saved.map((i) => ({ ...i, done: false })))}
           >
             <RotateCcw aria-hidden="true" />
             {t.day.restart}
