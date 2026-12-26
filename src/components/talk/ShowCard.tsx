@@ -2,7 +2,7 @@
 // Responsibility: one card filling the screen, so a child can hold up the
 // device and someone else can read what they mean. It stays until closed.
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { ListenButton } from "@/components/speech/ListenButton";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,10 @@ export function ShowCard({ image, sentence, canListen, onClose }: ShowCardProps)
   const { t } = useLanguage();
 
   // A native dialog keeps the focus inside, closes with Escape, and returns
-  // the focus to the card that opened it.
+  // the focus to the card that opened it. A layout effect, because closing only
+  // returns the focus while the dialog is still on the page.
   const dialogRef = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
     return () => dialog?.close();

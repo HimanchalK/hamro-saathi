@@ -68,8 +68,10 @@ export function ProgressChart({
                 aria-hidden="true"
                 className="w-16 shrink-0 text-right text-sm tabular-nums text-muted-foreground"
               >
-                {formatNumber(p.correct, language)}/
-                {formatNumber(p.total, language)}
+                {/* a day off is not a score of nothing */}
+                {p.total > 0
+                  ? `${formatNumber(p.correct, language)}/${formatNumber(p.total, language)}`
+                  : "–"}
               </span>
               <span className="sr-only">
                 {t.parent.firstTryOf(p.correct, p.total)}

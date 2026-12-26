@@ -7,6 +7,7 @@ import { Hint } from "@/components/activity/Hint";
 import { ImageOption } from "@/components/activity/ImageOption";
 import { Prompt } from "@/components/activity/Prompt";
 import { useLanguage } from "@/i18n/useLanguage";
+import { cn } from "@/lib/utils";
 import { shuffle } from "@/lib/shuffle";
 import type { LessonItem } from "@/types/activity";
 
@@ -31,7 +32,12 @@ export function ChoiceActivity({
 
       {children}
 
-      <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
+      <div
+        className={cn(
+          "grid w-full max-w-sm grid-cols-2 gap-4",
+          options.length === 3 && "sm:max-w-xl sm:grid-cols-3",
+        )}
+      >
         {options.map((option) => (
           <ImageOption
             key={option}

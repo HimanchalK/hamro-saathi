@@ -222,7 +222,7 @@ html[data-high-contrast="on"] {
 html[data-colorblind-mode="on"] {
   --primary: oklch(0.5 0.18 30);
   --accent: oklch(0.7 0.18 200);
-  --secondary: oklch(0.78 0.14 60);
+  --secondary: oklch(0.92 0.045 70);
   --muted-foreground: oklch(0.45 0.02 230);
   --chart-1: oklch(0.55 0.2 30);
   --chart-2: oklch(0.7 0.18 200);
