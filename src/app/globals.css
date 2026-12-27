@@ -409,3 +409,15 @@ html[data-language-pending] body { visibility: hidden; }
 
 /* Letter spacing breaks the connected headline of Devanagari. */
 html:lang(ne) :is(.tracking-tight, .tracking-wide, .tracking-wider) { letter-spacing: normal; }
+
+/* Paper is white, so the dark background's light text would print too faint.
+   !important, because the colour settings can be combined. */
+@media print {
+  html[data-dark-mode="on"] {
+    --background: white !important;
+    --card: white !important;
+    --foreground: black !important;
+    --muted-foreground: oklch(0.4 0 0) !important;
+    --border: oklch(0.6 0 0) !important;
+  }
+}
