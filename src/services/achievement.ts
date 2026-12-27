@@ -33,7 +33,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
   {
     id: "streak_3",
-    title: { ne: "३ दिन निरन्तर", en: "3-Day Streak" },
+    title: { ne: "३ दिन लगातार", en: "3-Day Streak" },
     description: { ne: "लगातार तीन दिन सिक्नुहोस्", en: "Learn three days in a row" },
     icon: "flame",
     goal: 3,
@@ -41,7 +41,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
   {
     id: "perfect_score",
-    title: { ne: "उत्कृष्ट अङ्क", en: "Perfect Score" },
+    title: { ne: "सबै मिल्यो", en: "Perfect Score" },
     description: { ne: "सबै उत्तर पहिलो पटकमै मिलाउनुहोस्", en: "Find every answer on the first try" },
     icon: "sparkles",
     goal: 1,
@@ -49,8 +49,8 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   },
   {
     id: "explorer",
-    title: { ne: "अन्वेषक", en: "Explorer" },
-    description: { ne: "तीन प्रकारका गतिविधि गरेर हेर्नुहोस्", en: "Try three kinds of activity" },
+    title: { ne: "नयाँ कुरा खोज्ने", en: "Explorer" },
+    description: { ne: "तीन किसिमका गतिविधि गरेर हेर्नुहोस्", en: "Try three kinds of activity" },
     icon: "compass",
     goal: 3,
     kind: "activity_types",

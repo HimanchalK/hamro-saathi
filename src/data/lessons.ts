@@ -33,8 +33,8 @@ export const LESSONS: readonly Lesson[] = [
     id: "patterns",
     activity_type: "patterns",
     interest_tag: null,
-    title: { ne: "ढाँचा", en: "Patterns" },
-    description: { ne: "अब कुन चित्र आउँछ, छान्नुहोस्", en: "Choose what comes next" },
+    title: { ne: "अब कुन आउँछ", en: "Patterns" },
+    description: { ne: "खाली ठाउँमा आउने चित्र छान्नुहोस्", en: "Choose what comes next" },
     sort_order: 4,
   },
   {
