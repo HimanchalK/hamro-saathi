@@ -42,5 +42,5 @@ Each story: introduce the situation, say what might happen, describe choices the
 
 Describe possibilities ("I may see...", "I can..."), not demands ("I must..."). Never teach a child to hide distress, force eye contact, accept unwanted touch, or ignore their own limits.
 
-> **विद्यालय जाँदै / Going to School**
+> **स्कुल जाँदै / Going to School**
 > Today I am going to school. I may see my teacher and other children. I can put my bag in its place. I can start when I am ready. If I need help, I can ask someone I trust.

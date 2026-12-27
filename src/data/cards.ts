@@ -33,7 +33,7 @@ export const TALK_CARDS: Readonly<Record<TalkGroup, readonly TalkCard[]>> = {
     card("help", ["मद्दत", "मलाई मद्दत चाहियो।"], ["Help", "I need help."]),
     card("hurt", ["दुख्यो", "मलाई दुखेको छ।"], ["It hurts", "Something hurts."]),
     card("dont-want", ["चाहिँदैन", "मलाई यो चाहिँदैन।"], ["I don't want it", "I don't want this."]),
-    card("toilet", ["शौचालय", "मलाई शौचालय जानु छ।"], ["Toilet", "I need the toilet."]),
+    card("toilet", ["ट्वाइलेट", "मलाई ट्वाइलेट जानु छ।"], ["Toilet", "I need the toilet."]),
     card("no-touch", ["नछुनुहोस्", "कृपया मलाई नछुनुहोस्।"], ["Don't touch", "Please don't touch me."]),
   ],
   answers: [
@@ -46,10 +46,10 @@ export const TALK_CARDS: Readonly<Record<TalkGroup, readonly TalkCard[]>> = {
   needs: [
     card("water", ["पानी", "मलाई पानी चाहियो।"], ["Water", "I want water."]),
     card("rice", ["खाना", "मलाई खाना चाहियो।"], ["Food", "I want food."]),
-    card("rest", ["विश्राम", "मलाई विश्राम चाहियो।"], ["Rest", "I need a rest."]),
+    card("rest", ["आराम", "मलाई आराम चाहियो।"], ["Rest", "I need a rest."]),
     card("noise", ["धेरै आवाज", "यहाँ धेरै आवाज छ।"], ["Too loud", "It is too loud here."]),
-    card("alone", ["एक्लै", "म केही बेर एक्लै बस्न चाहन्छु।"], ["Alone", "I want to be alone for a while."]),
-    card("home", ["घर", "म घर जान चाहन्छु।"], ["Home", "I want to go home."]),
+    card("alone", ["एक्लै", "मलाई केही बेर एक्लै बस्नु छ।"], ["Alone", "I want to be alone for a while."]),
+    card("home", ["घर", "मलाई घर जानु छ।"], ["Home", "I want to go home."]),
   ],
   feelings: [
     card("tired", ["थकाइ", "मलाई थकाइ लागेको छ।"], ["Tired", "I am tired."]),
@@ -64,13 +64,13 @@ export const TALK_CARDS: Readonly<Record<TalkGroup, readonly TalkCard[]>> = {
 
 // Things that some children find calming. Choosing one shows it to an adult.
 export const CALM_CARDS: readonly TalkCard[] = [
-  card("quiet-place", ["शान्त ठाउँ", "म शान्त ठाउँमा जान चाहन्छु।"], ["Quiet place", "I want to go somewhere quiet."]),
-  card("headphones", ["हेडफोन", "म हेडफोन लगाउन चाहन्छु।"], ["Headphones", "I want to wear headphones."]),
+  card("quiet-place", ["शान्त ठाउँ", "मलाई शान्त ठाउँमा जानु छ।"], ["Quiet place", "I want to go somewhere quiet."]),
+  card("headphones", ["हेडफोन", "मलाई हेडफोन लगाउनु छ।"], ["Headphones", "I want to wear headphones."]),
   card("blanket", ["ओढ्ने", "मलाई ओढ्ने चाहियो।"], ["Blanket", "I want a blanket."]),
-  card("squeeze", ["हातले थिच्ने", "म नरम कुरा हातले थिच्न चाहन्छु।"], ["Squeeze", "I want something soft to squeeze."]),
-  card("stretch", ["शरीर तन्काउने", "म शरीर तन्काउन चाहन्छु।"], ["Stretch", "I want to stretch."]),
-  card("walk", ["हिँड्ने", "म एकछिन हिँड्न चाहन्छु।"], ["Walk", "I want to go for a walk."]),
-  card("music", ["सङ्गीत", "म सङ्गीत सुन्न चाहन्छु।"], ["Music", "I want to listen to music."]),
+  card("squeeze", ["हातले थिच्ने", "मलाई नरम कुरा हातले थिच्नु छ।"], ["Squeeze", "I want something soft to squeeze."]),
+  card("stretch", ["जिउ तन्काउने", "मलाई जिउ तन्काउनु छ।"], ["Stretch", "I want to stretch."]),
+  card("walk", ["हिँड्ने", "मलाई एकछिन हिँड्नु छ।"], ["Walk", "I want to go for a walk."]),
+  card("music", ["गीत", "मलाई गीत सुन्नु छ।"], ["Music", "I want to listen to music."]),
   card("hug", ["अँगालो", "मलाई अँगालो चाहियो।"], ["Hug", "I want a hug."]),
 ];
 
@@ -86,7 +86,7 @@ const day = (image: string, ne: string, en: string): DayCard => ({
 
 export const DAY_CARDS = {
   "wake-up": day("sequence/sequence1/sequence1", "उठ्ने", "Wake up"),
-  toilet: day("cards/toilet", "शौचालय जाने", "Use the toilet"),
+  toilet: day("cards/toilet", "ट्वाइलेट जाने", "Use the toilet"),
   "brush-teeth": day("sequence/sequence1/sequence2", "दाँत माझ्ने", "Brush teeth"),
   "wash-hands": day("sequence/sequence3/sequence14", "हात धुने", "Wash hands"),
   bathe: day("cards/bathe", "नुहाउने", "Have a bath"),
@@ -96,14 +96,14 @@ export const DAY_CARDS = {
   water: day("cards/water", "पानी पिउने", "Drink water"),
   medicine: day("cards/medicine", "औषधि खाने", "Take medicine"),
   bus: day("vehicle/vehicle6", "बसमा जाने", "Go by bus"),
-  school: day("cards/school", "विद्यालय", "School"),
-  homework: day("cards/homework", "गृहकार्य", "Homework"),
+  school: day("cards/school", "स्कुल", "School"),
+  homework: day("cards/homework", "होमवर्क", "Homework"),
   read: day("cards/read", "किताब पढ्ने", "Read a book"),
   draw: day("cards/draw", "चित्र बनाउने", "Draw"),
   play: day("cards/play", "खेल्ने", "Play"),
-  playground: day("cards/playground", "खेल मैदान", "Playground"),
+  playground: day("cards/playground", "खेल्ने ठाउँ", "Playground"),
   walk: day("cards/walk", "हिँड्न जाने", "Go for a walk"),
-  music: day("cards/music", "सङ्गीत सुन्ने", "Listen to music"),
+  music: day("cards/music", "गीत सुन्ने", "Listen to music"),
   television: day("cards/television", "टिभी हेर्ने", "Watch TV"),
   grandparents: day("cards/grandparents", "हजुरबा हजुरआमा", "Grandparents"),
   visit: day("cards/visit", "कसैलाई भेट्न जाने", "Visit someone"),
@@ -111,7 +111,7 @@ export const DAY_CARDS = {
   doctor: day("cards/doctor", "डाक्टरकहाँ जाने", "See the doctor"),
   haircut: day("cards/haircut", "कपाल काट्ने", "Haircut"),
   home: day("cards/home", "घर फर्कने", "Go home"),
-  rest: day("cards/rest", "विश्राम", "Rest"),
+  rest: day("cards/rest", "आराम", "Rest"),
   change: day("cards/change", "योजना फेरियो", "A change of plan"),
   sleep: day("cards/sleep", "सुत्ने", "Sleep"),
 } as const satisfies Record<string, DayCard>;
