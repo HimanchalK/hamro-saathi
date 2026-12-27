@@ -8,18 +8,28 @@ Reuse these so instructions stay the same across activities.
 | --- | --- | --- |
 | आउनुहोस्, सिकौँ! | Let's learn! | Starting |
 | एकदम राम्रो! | Well done! | Correct |
-| फेरि प्रयास गरौँ | Let's try again | Not matched yet |
+| फेरि कोसिस गरौँ | Let's try again | Not matched yet |
 | बिस्तारै गर्न सक्नुहुन्छ | Take your time | Reassurance |
 | गन्ती गरौँ | Let's count | Counting |
 | उस्तै चित्र कुन हो? | Which picture is the same? | Matching |
-| विश्राम लिऊँ | Take a break | Leaving |
-| सङ्केत हेर्नुहोस् | Show a hint | Hints |
+| आराम गरौँ | Take a break | Leaving |
+| सानो मद्दत हेर्नुहोस् | Show a hint | Hints |
 
-Address the child as तपाईं. Prefer everyday words to formal or Sanskrit-heavy ones. Write Nepali first instead of translating English sentence shapes.
+Address the child as तपाईं. Prefer everyday words to formal or Sanskrit-heavy ones. Write Nepali first instead of translating English sentence shapes. The tone is casual with a touch of formal: polite verbs (-नुहोस्), but the words a family says at home, and no slang.
 
 | Avoid | Write |
 | --- | --- |
-| Wrong! / गलत! | Let's try again / फेरि प्रयास गरौँ |
+| विश्राम | आराम |
+| विद्यालय, गृहकार्य | स्कुल, होमवर्क |
+| शौचालय | ट्वाइलेट |
+| प्रयास | कोसिस |
+| सङ्केत | सानो मद्दत |
+| म घर जान चाहन्छु | मलाई घर जानु छ |
+| पृष्ठ, प्रतिलिपि, सारांश | पेज, कपी, छोटो जानकारी |
+
+| Avoid | Write |
+| --- | --- |
+| Wrong! / गलत! | Let's try again / फेरि कोसिस गरौँ |
 | Hurry up and finish | You can take your time |
 | This one is easy | (leave it out) |
 | You lost your streak | (say nothing) |
