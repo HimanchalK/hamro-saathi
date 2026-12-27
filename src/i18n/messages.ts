@@ -87,7 +87,7 @@ const ne = {
       },
       talk: {
         title: "मलाई भन्नु छ",
-        body: "बोल्न मन नलाग्दा वा गाह्रो हुँदा चित्र देखाएर भन्न मिल्ने कार्ड।",
+        body: "बोल्न मन नलाग्दा वा गाह्रो हुँदा चित्र देखाएर भन्न मिल्ने कार्ड। छाप्न पनि मिल्ने।",
       },
       day: {
         title: "मेरो दिन",
@@ -150,20 +150,20 @@ const ne = {
   },
   onboarding: {
     title: "हाम्रो साथीमा स्वागत छ",
-    intro: "दुई चरणमा सिक्ने ठाउँ तयार गरौँ।",
+    intro: "यो भाग अभिभावक वा हेरचाह गर्ने व्यक्तिले भर्नुहोस्। दुई चरण मात्र छन्।",
     step: (current: number, total: number) => `चरण ${n(current)} / ${n(total)}`,
-    nameTitle: "तपाईंको नाम के हो?",
-    nameHint: "यो नाम तपाईंको सिक्ने ठाउँमा देखिन्छ।",
-    namePlaceholder: "नाम लेख्नुहोस्",
+    nameTitle: "बच्चाको नाम के हो?",
+    nameHint: "यो नाम बच्चाको स्क्रिनमा देखिन्छ र यही उपकरणमा रहन्छ। बोलाउने नाम राखे पनि हुन्छ।",
+    namePlaceholder: "बच्चाको नाम",
     changeName: "नाम बदल्नुहोस्",
-    interestTitle: "तपाईंलाई के मन पर्छ?",
-    interestHint: "एउटा छान्नुहोस्।",
+    interestTitle: "बच्चालाई के मन पर्छ?",
+    interestHint: "बच्चासँगै एउटा छान्नुहोस्। पछि बदल्न सकिन्छ।",
     interestBody: {
       dinosaur: "धेरै पहिलेका ठूला जीव",
       vehicle: "कार, ट्रक र रेल",
       animal: "साना र ठूला जनावर",
     },
-    creating: "तपाईंको सिक्ने ठाउँ बन्दै छ...",
+    creating: "बच्चाको सिक्ने ठाउँ बन्दै छ...",
     failed: "सुरु गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
   },
   demo: {
@@ -216,6 +216,11 @@ const ne = {
     added: (text: string) => `कार्ड थपियो: ${text}`,
     removed: (text: string) => `कार्ड हटाइयो: ${text}`,
     remove: (text: string) => `हटाउनुहोस्: ${text}`,
+    paper: "कागजका कार्ड",
+    paperIntro: "सबै कार्ड छापेर काट्न, भित्तामा टाँस्न वा झोलामा राख्न सकिन्छ।",
+    print: "कार्ड छाप्नुहोस्",
+    printCredit:
+      "चित्र: Sergio Palao / ARASAAC (arasaac.org), आरागोन सरकार (स्पेन) को सम्पत्ति, CC BY-NC-SA 4.0। गैरव्यावसायिक प्रयोगका लागि मात्र।",
   },
   day: {
     title: "मेरो दिन",
@@ -546,7 +551,7 @@ const en: Messages = {
       },
       talk: {
         title: "I want to say",
-        body: "Picture cards to show to someone, for when speaking is hard or not wanted.",
+        body: "Picture cards to show to someone, for when speaking is hard or not wanted. They can be printed too.",
       },
       day: {
         title: "My Day",
@@ -610,20 +615,20 @@ const en: Messages = {
   },
   onboarding: {
     title: "Welcome to Hamro Saathi",
-    intro: "Let's set up your learning space in two steps.",
+    intro: "This part is for a parent or caregiver. There are only two steps.",
     step: (current, total) => `Step ${current} of ${total}`,
-    nameTitle: "What's your name?",
-    nameHint: "It will appear in your learning space.",
-    namePlaceholder: "Enter your name",
+    nameTitle: "What is the child's name?",
+    nameHint: "It appears on the child's screen and stays on this device. A nickname is fine.",
+    namePlaceholder: "Child's name",
     changeName: "Change the name",
-    interestTitle: "What do you like most?",
-    interestHint: "Pick one.",
+    interestTitle: "What does the child like?",
+    interestHint: "Choose one together. It can be changed later.",
     interestBody: {
       dinosaur: "Giants from long ago",
       vehicle: "Cars, trucks and trains",
       animal: "Creatures big and small",
     },
-    creating: "Creating your learning space...",
+    creating: "Creating the child's learning space...",
     failed: "Unable to start learning. Please try again.",
   },
   demo: {
@@ -670,6 +675,11 @@ const en: Messages = {
     added: (text) => `Card added: ${text}`,
     removed: (text) => `Card removed: ${text}`,
     remove: (text) => `Remove: ${text}`,
+    paper: "Cards on paper",
+    paperIntro: "Print all the cards to cut out, put on a wall or keep in a bag.",
+    print: "Print the cards",
+    printCredit:
+      "Pictures: Sergio Palao / ARASAAC (arasaac.org), property of the Government of Aragon, CC BY-NC-SA 4.0. For non-commercial use only.",
   },
   day: {
     title: "My Day",

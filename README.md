@@ -50,7 +50,7 @@ Instead of overwhelming children with dozens of games, every activity follows th
 
 ### One-time Onboarding
 
-Children enter their name and choose an interest such as:
+A parent or caregiver enters the child's name, then they choose an interest together, such as:
 
 - 🦖 Dinosaurs
 - 🚗 Vehicles
@@ -92,7 +92,7 @@ This creates a predictable learning path and reduces confusion.
 
 These never lock, and nothing in them is scored.
 
-- **I want to say (मलाई भन्नु छ):** picture cards for needs, answers and feelings, with the most urgent ones ("Stop", "It hurts", "I don't want it") first. A card fills the screen so someone else can read it. Families can add cards in their own words.
+- **I want to say (मलाई भन्नु छ):** picture cards for needs, answers and feelings, with the most urgent ones ("Stop", "It hurts", "I don't want it") first. A card fills the screen so someone else can read it. Families can add cards in their own words, and print all the cards to cut out or put on a wall.
 - **My Day (मेरो दिन):** a picture plan showing what is now and what comes next. Families build it from 29 pictures or their own words, tick things off, and can print it. It uses no clock, reminders or automatic resets.
 - **Calm Corner (शान्त कुना):** a breathing circle that moves only when it is pressed, and pictures of things that may feel good, to show to an adult.
 

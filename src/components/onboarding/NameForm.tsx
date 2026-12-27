@@ -37,7 +37,8 @@ export function NameForm({ value, onChange, onContinue, returning }: NameFormPro
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.nativeEvent.isComposing) onContinue();
         }}
-        autoComplete="given-name"
+        // the browser would suggest the adult's own name
+        autoComplete="off"
       />
 
       <Button
