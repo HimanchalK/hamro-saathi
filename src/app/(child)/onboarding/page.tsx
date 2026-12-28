@@ -12,7 +12,7 @@ import { ProgressIndicator } from "@/components/onboarding/ProgressIndicator";
 import { NameForm } from "@/components/onboarding/NameForm";
 import { InterestSelector } from "@/components/onboarding/InterestSelector";
 import { LanguageToggle } from "@/components/language/LanguageToggle";
-import type { Interest } from "@/types";
+import type { InterestTag } from "@/types";
 import { createChild } from "@/services/children";
 import { setActiveChildId } from "@/services/session";
 
@@ -25,7 +25,7 @@ export default function OnboardingPage() {
 
   const [name, setName] = useState("");
 
-  const [interest, setInterest] = useState<Interest | null>(null);
+  const [interest, setInterest] = useState<InterestTag | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);

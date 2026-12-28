@@ -4,11 +4,7 @@ import type { Lesson } from "@/types/activity";
 // Common Types
 // -----------------------------
 
-export type Interest = "dinosaur" | "vehicle" | "animal";
-
 export type { ActivityType } from "@/types/activity";
-
-export type ProgressStatus = "locked" | "current" | "completed";
 
 // -----------------------------
 // Data Models

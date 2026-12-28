@@ -19,56 +19,26 @@ export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   darkMode: false,
 };
 
-function read(): AccessibilitySettings {
+function applySettings(settings: AccessibilitySettings): void {
+  if (typeof document === "undefined") return;
+  for (const key of Object.keys(DEFAULT_ACCESSIBILITY) as (keyof AccessibilitySettings)[]) {
+    // calmMode -> data-calm-mode
+    const name = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+    document.documentElement.setAttribute(`data-${name}`, settings[key] ? "on" : "off");
+  }
+}
+
+export function getAccessibility(): AccessibilitySettings {
   return {
     ...DEFAULT_ACCESSIBILITY,
     ...readJSON<Partial<AccessibilitySettings>>(STORAGE_KEY, {}),
   };
 }
 
-function write(settings: AccessibilitySettings): void {
-  writeJSON(STORAGE_KEY, settings);
-}
-
-const DATA_ATTRS = [
-  "data-calm-mode",
-  "data-dyslexia-font",
-  "data-colorblind-mode",
-  "data-large-text",
-  "data-reduce-motion",
-  "data-mute-sounds",
-  "data-high-contrast",
-  "data-dark-mode",
-] as const;
-
-const KEYS = [
-  "calmMode",
-  "dyslexiaFont",
-  "colorblindMode",
-  "largeText",
-  "reduceMotion",
-  "muteSounds",
-  "highContrast",
-  "darkMode",
-] as const;
-
-export function applySettings(settings: AccessibilitySettings): void {
-  if (typeof document === "undefined") return;
-  const html = document.documentElement;
-  for (let i = 0; i < KEYS.length; i += 1) {
-    const value = settings[KEYS[i]];
-    html.setAttribute(DATA_ATTRS[i], value ? "on" : "off");
-  }
-}
-
-export function getAccessibility(): AccessibilitySettings {
-  return read();
-}
-
 export function setAccessibility(
   settings: AccessibilitySettings,
 ): AccessibilitySettings {
-  write(settings);
+  writeJSON(STORAGE_KEY, settings);
   applySettings(settings);
   return settings;
 }

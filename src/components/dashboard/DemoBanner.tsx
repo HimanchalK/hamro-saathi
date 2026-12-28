@@ -21,15 +21,9 @@ export function DemoBanner({ view }: { view: "child" | "parent" }) {
         {t.demo.notice}
       </p>
       <div className="flex gap-5">
-        {view === "child" ? (
-          <Link href="/parent" className={LINK}>
-            {t.demo.parentView}
-          </Link>
-        ) : (
-          <Link href="/dashboard" className={LINK}>
-            {t.demo.childView}
-          </Link>
-        )}
+        <Link href={view === "child" ? "/parent" : "/dashboard"} className={LINK}>
+          {view === "child" ? t.demo.parentView : t.demo.childView}
+        </Link>
         <button
           type="button"
           className={LINK}
