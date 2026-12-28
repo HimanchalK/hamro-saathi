@@ -17,18 +17,17 @@ const inBoth = (text: (t: Messages) => string): Localized => ({
   en: text(messages.en),
 });
 
-export async function getLessonById(lessonId: string): Promise<Lesson> {
-  const lesson = LESSONS.find((l) => l.id === lessonId);
-  if (!lesson) throw new Error(`Unknown lesson: ${lessonId}`);
-  return lesson;
+export function getLessonById(lessonId: string): Lesson | undefined {
+  return LESSONS.find((l) => l.id === lessonId);
 }
 
-export async function getLessonItems(
+export function getLessonItems(
   lessonId: string,
   interestTag: string | null | undefined,
   level: Level,
-): Promise<LessonItem[]> {
-  const lesson = await getLessonById(lessonId);
+): LessonItem[] {
+  const lesson = getLessonById(lessonId);
+  if (!lesson) return [];
   const theme = interestTag ?? "animal";
 
   const toItem = (index: number, item: Omit<LessonItem, "id">): LessonItem => ({
