@@ -31,7 +31,6 @@ export async function getProgress(childId: string): Promise<ProgressLesson[]> {
       : lesson === current
         ? "current"
         : "locked",
-    completed_at: completions[lesson.id] ?? null,
     lessons: lesson,
   }));
 }

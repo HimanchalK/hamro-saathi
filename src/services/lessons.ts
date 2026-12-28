@@ -25,14 +25,9 @@ export async function getLessonItems(
   const lesson = await getLessonById(lessonId);
   const theme = interestTag ?? "animal";
 
-  const toItem = (
-    index: number,
-    item: Omit<LessonItem, "id" | "lesson_id" | "sort_order">,
-  ): LessonItem => ({
+  const toItem = (index: number, item: Omit<LessonItem, "id">): LessonItem => ({
     ...item,
     id: `${lessonId}-${theme}-${index + 1}`,
-    lesson_id: lessonId,
-    sort_order: index + 1,
   });
 
   switch (lesson.activity_type) {

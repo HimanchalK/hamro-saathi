@@ -19,11 +19,9 @@ export interface Achievement {
   readonly description: Localized;
   readonly icon: string;
   readonly goal: number;
-  readonly kind: "lesson_count" | "streak_days" | "perfect_score" | "themes" | "activity_types";
 }
 
 export interface AchievementProgressRow {
-  readonly achievement_id: AchievementId;
   readonly progress: number;
   readonly status: AchievementStatus;
 }

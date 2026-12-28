@@ -92,7 +92,6 @@ export function getParentInsights(childId: string): ParentInsights {
             lessonId: s.lessonId,
             title: lesson.title,
             activity_type: lesson.activity_type,
-            status: "completed" as const,
             score: s.firstTry,
             total: s.total,
             completedAt: s.endedAt,

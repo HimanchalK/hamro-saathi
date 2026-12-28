@@ -21,7 +21,6 @@ interface AchievementCardProps {
 
 const ICONS = {
   star: Star,
-  icon: Star,
   trophy: Trophy,
   flame: Flame,
   sparkles: Sparkles,

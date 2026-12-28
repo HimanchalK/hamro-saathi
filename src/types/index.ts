@@ -26,8 +26,6 @@ export interface Child {
 export interface ProgressLesson {
   lesson_id: string;
   status: "locked" | "current" | "completed";
-  completed_at: string | null;
-
   lessons: Lesson;
 }
 // -----------------------------

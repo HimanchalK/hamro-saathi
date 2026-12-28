@@ -9,7 +9,6 @@ export interface RecentLesson {
   readonly lessonId: string;
   readonly title: Localized;
   readonly activity_type: ActivityType;
-  readonly status: "completed" | "current" | "locked";
   readonly score?: number;
   readonly total?: number;
   readonly completedAt?: string | null;

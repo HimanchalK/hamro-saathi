@@ -21,7 +21,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "आफ्नो पहिलो पाठ सकाउनुहोस्", en: "Finish your first lesson" },
     icon: "star",
     goal: 1,
-    kind: "lesson_count",
   },
   {
     id: "completed_theme",
@@ -29,7 +28,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "तीन फरक पाठ सकाउनुहोस्", en: "Finish three different lessons" },
     icon: "trophy",
     goal: 3,
-    kind: "themes",
   },
   {
     id: "streak_3",
@@ -37,7 +35,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "लगातार तीन दिन सिक्नुहोस्", en: "Learn three days in a row" },
     icon: "flame",
     goal: 3,
-    kind: "streak_days",
   },
   {
     id: "perfect_score",
@@ -45,7 +42,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "सबै उत्तर पहिलो पटकमै मिलाउनुहोस्", en: "Find every answer on the first try" },
     icon: "sparkles",
     goal: 1,
-    kind: "perfect_score",
   },
   {
     id: "explorer",
@@ -53,7 +49,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "तीन किसिमका गतिविधि गरेर हेर्नुहोस्", en: "Try three kinds of activity" },
     icon: "compass",
     goal: 3,
-    kind: "activity_types",
   },
   {
     id: "all_lessons",
@@ -61,7 +56,6 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     description: { ne: "हरेक पाठ सकाउनुहोस्", en: "Finish every lesson" },
     icon: "trophy",
     goal: LESSONS.length,
-    kind: "lesson_count",
   },
 ] as const;
 
@@ -91,7 +85,6 @@ export function getAchievementProgress(
   for (const { id, goal } of ACHIEVEMENTS) {
     const progress = Math.min(values[id], goal);
     rows[id] = {
-      achievement_id: id,
       progress,
       status: statusFromProgress(progress, goal),
     };
