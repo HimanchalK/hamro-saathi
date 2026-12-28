@@ -1,7 +1,7 @@
 // components/emotion/EmotionCheck.tsx
 // Responsibility: optional question about how the child feels. Skippable.
 // Big, gentle tap targets (>=48px), reduced-motion aware, and screen-reader
-// friendly. Calls back with the chosen emotion.
+// friendly. The answer is not saved: it is only a moment to stop and notice.
 
 import { useLanguage } from "@/i18n/useLanguage";
 import { useState } from "react";
@@ -10,16 +10,14 @@ import { cn } from "@/lib/utils";
 import type { Emotion } from "@/types/emotion";
 
 interface EmotionCheckProps {
-  onChoose: (emotion: Emotion) => void;
-  onSkip: () => void;
+  onDone: () => void;
   className?: string;
 }
 
 const OPTIONS: readonly Emotion[] = ["happy", "neutral", "sad"];
 
 export function EmotionCheck({
-  onChoose,
-  onSkip,
+  onDone,
   className,
 }: EmotionCheckProps) {
   const { t } = useLanguage();
@@ -67,17 +65,14 @@ export function EmotionCheck({
         <button
           type="button"
           disabled={!selected}
-          onClick={() => {
-            if (!selected) return;
-            onChoose(selected);
-          }}
+          onClick={onDone}
           className="h-14 min-w-56 rounded-2xl bg-primary px-6 text-lg font-medium text-primary-foreground transition-all hover:bg-primary/95 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-px disabled:opacity-50"
         >
           {t.common.continue}
         </button>
         <button
           type="button"
-          onClick={onSkip}
+          onClick={onDone}
           className="h-12 min-w-56 rounded-2xl px-6 text-base text-foreground underline underline-offset-4 transition-all hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30"
         >
           {t.activity.skip}

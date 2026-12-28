@@ -53,6 +53,17 @@ describe("backup", () => {
     expect(backup?.children.a.name).toHaveLength(200);
   });
 
+  it("opens a file from an earlier version without the mood in it", () => {
+    seed();
+    const good = createBackup();
+    const mood = { emotion: "sad", noted_at: "2026-01-02T00:00:00.000Z" };
+    const old = { ...good, data: { ...good.data, "hamro:mood:a": mood } };
+    expect(parseBackup(JSON.stringify(old))?.data).toEqual(good.data);
+
+    localStorage.setItem("hamro:mood:a", JSON.stringify(mood));
+    expect(createBackup().data).toEqual(good.data);
+  });
+
   it("replaces children in the file and keeps the others", () => {
     seed();
     const backup = parseBackup(JSON.stringify(createBackup()))!;

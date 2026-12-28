@@ -76,11 +76,6 @@ const KINDS: Record<string, Check> = {
     Object.values(v).every((l) =>
       has(l, { level: (n) => n === 1 || n === 2 || n === 3, since: isText }),
     ),
-  mood: (v) =>
-    has(v, {
-      emotion: (e) => e === "happy" || e === "neutral" || e === "sad",
-      noted_at: isTime,
-    }),
   resume: (v) =>
     has(v, { index: isCount, score: isCount, firstTry: isCount }) &&
     inOrder(v, "firstTry", "score", "index"),
@@ -179,7 +174,11 @@ export function parseBackup(text: string): Backup | null {
     };
   }
 
-  for (const [key, value] of Object.entries(file.data)) {
+  // Files from earlier versions can hold a mood, which is no longer kept.
+  const data = Object.fromEntries(
+    Object.entries(file.data).filter(([key]) => !key.startsWith("hamro:mood:")),
+  );
+  for (const [key, value] of Object.entries(data)) {
     const parsed = parseKey(key);
     if (
       !parsed ||
@@ -200,7 +199,7 @@ export function parseBackup(text: string): Backup | null {
         ? active
         : null,
     children,
-    data: file.data,
+    data,
   };
 }
 
