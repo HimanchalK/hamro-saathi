@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Inter, Lexend, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
+import { ForgetMoods } from "@/components/layout/ForgetMoods";
 import { LanguageReady } from "@/components/language/LanguageReady";
 import { DEFAULT_LANGUAGE, LANGUAGE_SCRIPT } from "@/i18n/language";
 import { DEVELOPER, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -115,6 +116,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <LanguageReady />
+        <ForgetMoods />
         {children}
       </body>
     </html>

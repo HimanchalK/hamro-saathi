@@ -217,7 +217,7 @@ There is no backend. Everything is saved in the browser's Local Storage:
 - Child profiles and the active child
 - The day plan and the family's own talk cards
 - Lesson progress and session history
-- Learning streak and latest mood
+- Learning streak
 - Chosen activity levels
 - Accessibility settings
 

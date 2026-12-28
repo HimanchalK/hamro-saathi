@@ -33,7 +33,7 @@ If a request conflicts with a rule, say so, explain who it affects, and suggest 
 - Nothing moves on by itself. Screens, questions and celebrations wait for a tap. No countdowns, time limits or timed messages.
 - A child can leave at any moment without a warning, guilt or lost progress. Unfinished lessons resume where they stopped.
 - Finished lessons can always be replayed. Lessons open in order, but are never locked because of performance.
-- Questions about the child (such as mood) are optional and skippable.
+- Questions about the child (such as mood) are optional and skippable. The mood answer is not saved.
 - Hints are offered, never forced, and using one costs nothing.
 
 ### Levels

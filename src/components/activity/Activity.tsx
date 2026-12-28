@@ -13,7 +13,6 @@ import { useActiveChildId } from "@/hooks/useActiveChildId";
 import { LessonPlayer } from "@/components/activity/LessonPlayer";
 import { LoadingScreen } from "@/components/activity/LoadingScreen";
 import { EmotionCheck } from "@/components/emotion/EmotionCheck";
-import { recordEmotion } from "@/services/emotion";
 import { getInterest } from "@/services/children";
 import { getLessonById, getLessonItems } from "@/services/lessons";
 import { getLevel } from "@/services/level";
@@ -77,15 +76,7 @@ function ActivityForChild({
   }
 
   if (!emotionDone) {
-    return (
-      <EmotionCheck
-        onChoose={async (emotion) => {
-          await recordEmotion(childId, emotion, lessonId);
-          setEmotionDone(true);
-        }}
-        onSkip={() => setEmotionDone(true)}
-      />
-    );
+    return <EmotionCheck onDone={() => setEmotionDone(true)} />;
   }
 
   return (

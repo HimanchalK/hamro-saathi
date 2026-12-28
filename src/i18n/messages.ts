@@ -363,7 +363,7 @@ const ne = {
     label: "अभिभावक ड्यासबोर्ड",
     dataTitle: "राखिएको जानकारी",
     dataBody:
-      "यही ब्राउजरमा मात्र यी कुरा राखिन्छन्: बच्चाको नाम, मन पर्ने कुरा, पूरा गरेका पाठ, उत्तर र समय, लगातार सिकेका दिन, छानेको तह, पाठमा रोकिएको ठाउँ, अन्तिम पटक छानेको मुड, दिनको योजना र आफैँ बनाएका बोल्ने कार्ड। यो कतै पठाइँदैन।",
+      "यही ब्राउजरमा मात्र यी कुरा राखिन्छन्: बच्चाको नाम, मन पर्ने कुरा, पूरा गरेका पाठ, उत्तर र समय, लगातार सिकेका दिन, छानेको तह, पाठमा रोकिएको ठाउँ, दिनको योजना र आफैँ बनाएका बोल्ने कार्ड। यो कतै पठाइँदैन।",
     dataDelete: "राखिएको जानकारी मेटाउनुहोस्",
     dataConfirm: "यस उपकरणमा भएका सबै बच्चाको जानकारी मेटिनेछ। यो फिर्ता ल्याउन सकिँदैन।",
     dataKeep: "नमेटाउनुहोस्",
@@ -820,7 +820,7 @@ const en: Messages = {
     label: "Parent Dashboard",
     dataTitle: "Saved data",
     dataBody:
-      "These are kept only in this browser: your child's name, interest, finished lessons, answers and times, streak, chosen levels, the place where a lesson was paused, last chosen mood, day plan and your own talk cards. They are never sent anywhere.",
+      "These are kept only in this browser: your child's name, interest, finished lessons, answers and times, streak, chosen levels, the place where a lesson was paused, day plan and your own talk cards. They are never sent anywhere.",
     dataDelete: "Delete saved data",
     dataConfirm: "This erases every child's data on this device. It cannot be undone.",
     dataKeep: "Keep it",
