@@ -38,6 +38,10 @@ async function getAssets(): Promise<Record<string, string>> {
   const publicFolder = join(process.cwd(), "public");
   const staticFolder = join(process.cwd(), ".next", "static");
   const assets: Record<string, string> = {};
+  // for browsers too old to run this worker
+  const { polyfillFiles }: { polyfillFiles: string[] } = JSON.parse(
+    await readFile(join(process.cwd(), ".next", "build-manifest.json"), "utf8"),
+  );
 
   for (const file of (await listFiles(publicFolder)).sort()) {
     const path = file.slice(publicFolder.length).replaceAll("\\", "/");
@@ -49,6 +53,7 @@ async function getAssets(): Promise<Record<string, string>> {
   // the preloaded ones (".p.") hold the Nepali and Latin letters the app uses.
   for (const file of (await listFiles(staticFolder)).sort()) {
     const path = `/_next/static${file.slice(staticFolder.length).replaceAll("\\", "/")}`;
+    if (polyfillFiles.includes(path.replace("/_next/", ""))) continue;
     if (/\/chunks\/.+\.(js|css)$/.test(path) || /\.p\.[^/]+\.woff2$/.test(path)) {
       assets[path] = path;
     }
