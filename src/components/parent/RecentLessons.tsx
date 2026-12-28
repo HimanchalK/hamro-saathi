@@ -3,10 +3,9 @@
 // Pure presentational; takes already-shaped data.
 
 import { useLanguage } from "@/i18n/useLanguage";
-import { CheckCircle, Play, Lock } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDate } from "@/i18n/format";
-import { cn } from "@/lib/utils";
 import type { RecentLesson } from "@/types/parent";
 
 interface RecentLessonsProps {
@@ -33,22 +32,9 @@ export function RecentLessons({ lessons }: RecentLessonsProps) {
               >
                 <div
                   aria-hidden="true"
-                  className={cn(
-                    "grid size-9 place-items-center rounded-xl",
-                    l.status === "completed"
-                      ? "bg-primary/10 text-primary"
-                      : l.status === "current"
-                        ? "bg-foreground/5 text-foreground"
-                        : "bg-muted text-muted-foreground",
-                  )}
+                  className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary"
                 >
-                  {l.status === "completed" ? (
-                    <CheckCircle className="size-5" strokeWidth={1.5} />
-                  ) : l.status === "current" ? (
-                    <Play className="size-5" strokeWidth={1.5} />
-                  ) : (
-                    <Lock className="size-5" strokeWidth={1.5} />
-                  )}
+                  <CheckCircle className="size-5" strokeWidth={1.5} />
                 </div>
                 <div className="grid min-w-0 flex-1 gap-x-4 sm:grid-cols-[1fr_auto]">
                   <p className="text-base font-medium text-foreground">

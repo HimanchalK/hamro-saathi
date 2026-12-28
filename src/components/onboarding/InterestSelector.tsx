@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { INTERESTS } from "@/data/interests";
 import { focusOnOpen } from "@/lib/focusOnOpen";
 import { useLanguage } from "@/i18n/useLanguage";
-import type { Interest } from "@/types";
+import type { InterestTag } from "@/types";
 
 interface InterestSelectorProps {
-  selected: Interest | null;
-  onSelect: (interest: Interest) => void;
+  selected: InterestTag | null;
+  onSelect: (interest: InterestTag) => void;
   onContinue: () => void;
   onBack: () => void;
 }

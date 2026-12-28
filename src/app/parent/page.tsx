@@ -65,7 +65,7 @@ export default function ParentPage() {
       const shown = child
         ? {
             child,
-            progress: await getProgress(child.id),
+            progress: getProgress(child.id),
             insights: getParentInsights(child.id),
             streak: getStreak(child.id),
           }

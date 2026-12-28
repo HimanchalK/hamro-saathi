@@ -3,7 +3,7 @@
 // tucked away, so the screen shows what was done rather than what is missing.
 
 import { Star } from "lucide-react";
-import { AchievementGrid } from "@/components/achievement/AchievementGrid";
+import { AchievementCard } from "@/components/achievement/AchievementCard";
 import { useLanguage } from "@/i18n/useLanguage";
 import { ACHIEVEMENTS, getAchievementProgress } from "@/services/achievement";
 
@@ -39,7 +39,11 @@ export function Achievements({ childId, streak }: { childId: string; streak: num
         <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-2xl px-1 text-base text-foreground underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring">
           {t.dashboard.allAchievements}
         </summary>
-        <AchievementGrid achievements={ACHIEVEMENTS} progress={progress} className="mt-3" />
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ACHIEVEMENTS.map((a) => (
+            <AchievementCard key={a.id} achievement={a} {...progress[a.id]} />
+          ))}
+        </div>
       </details>
     </section>
   );

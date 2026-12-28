@@ -9,15 +9,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/useLanguage";
 import { buttonVariants } from "@/components/ui/button";
-import { useLesson } from "@/hooks/useLesson";
 import { useActiveChildId } from "@/hooks/useActiveChildId";
 import { LessonPlayer } from "@/components/activity/LessonPlayer";
 import { LoadingScreen } from "@/components/activity/LoadingScreen";
 import { EmotionCheck } from "@/components/emotion/EmotionCheck";
 import { recordEmotion } from "@/services/emotion";
-import { getChild } from "@/services/children";
+import { getInterest } from "@/services/children";
+import { getLessonById, getLessonItems } from "@/services/lessons";
 import { getLevel } from "@/services/level";
-import type { Level } from "@/types/activity";
 
 export function Activity({ lessonId }: { lessonId: string }) {
   const router = useRouter();
@@ -30,7 +29,13 @@ export function Activity({ lessonId }: { lessonId: string }) {
   if (!childId) return <LoadingScreen />;
   // The key starts the lesson afresh if another tab switches to a different
   // child, so one child's answers are never saved for another.
-  return <ActivityForChild key={childId} childId={childId} lessonId={lessonId} />;
+  return (
+    <ActivityForChild
+      key={`${childId}/${lessonId}`}
+      childId={childId}
+      lessonId={lessonId}
+    />
+  );
 }
 
 function ActivityForChild({
@@ -45,41 +50,24 @@ function ActivityForChild({
   const [emotionDone, setEmotionDone] = useState(false);
   // Read once on opening, so choosing another level at the end of a lesson
   // applies to the next one and not to the screen the child is looking at.
-  const [setup, setSetup] = useState<{
-    interestTag: string | null;
-    level: Level;
-  } | null>(null);
+  const [{ interest, level, items }] = useState(() => {
+    const interest = getInterest(childId);
+    const level = getLevel(childId, lessonId);
+    return { interest, level, items: getLessonItems(lessonId, interest, level) };
+  });
+  const lesson = getLessonById(lessonId);
 
+  // no such child on this device
   useEffect(() => {
-    let cancelled = false;
-    getChild(childId).then((child) => {
-      if (cancelled) return;
-      if (child) {
-        setSetup({
-          interestTag: child.interest_tag,
-          level: getLevel(childId, lessonId),
-        });
-      } else {
-        router.replace("/onboarding");
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [childId, lessonId, router]);
+    if (!interest) router.replace("/onboarding");
+  }, [interest, router]);
 
-  const { lesson, items, loading, error } = useLesson(
-    lessonId,
-    setup?.interestTag,
-    setup?.level ?? 1,
-  );
-
-  if (loading || !setup) return <LoadingScreen />;
-  if (error || !lesson || items.length === 0) {
+  if (!interest) return <LoadingScreen />;
+  if (!lesson || items.length === 0) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">
         <h1 className="text-xl font-semibold">
-          {error || !lesson ? t.activity.failed : t.activity.empty}
+          {!lesson ? t.activity.failed : t.activity.empty}
         </h1>
         <Link href="/dashboard" className={buttonVariants({ size: "lg" })}>
           {t.activity.toDashboard}
@@ -104,7 +92,7 @@ function ActivityForChild({
     <LessonPlayer
       childId={childId}
       lesson={lesson}
-      level={setup.level}
+      level={level}
       items={items}
     />
   );

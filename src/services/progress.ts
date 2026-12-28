@@ -20,7 +20,7 @@ export function saveCompletions(childId: string, value: Completions): void {
   writeJSON(key(childId), value);
 }
 
-export async function getProgress(childId: string): Promise<ProgressLesson[]> {
+export function getProgress(childId: string): ProgressLesson[] {
   const completions = getCompletions(childId);
   const current = LESSONS.find((l) => !completions[l.id]);
 
@@ -31,7 +31,6 @@ export async function getProgress(childId: string): Promise<ProgressLesson[]> {
       : lesson === current
         ? "current"
         : "locked",
-    completed_at: completions[lesson.id] ?? null,
     lessons: lesson,
   }));
 }
