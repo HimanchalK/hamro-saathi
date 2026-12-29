@@ -64,6 +64,8 @@ export function DayPlan({ childId }: { childId: string }) {
         }}
       />
       <DayList items={items} onToggle={toggle} />
+      {/* the pictures' licence asks for this on paper too */}
+      <p className="hidden text-xs print:block">{t.talk.printCredit}</p>
       <div className="no-print flex flex-wrap gap-3">
         <Button variant="outline" onClick={() => {
             focusNext("day-edit");
